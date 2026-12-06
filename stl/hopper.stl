@@ -1,0 +1,142 @@
+solid hopper
+  facet normal -1 0 0
+    outer loop
+      vertex 0 0 0
+      vertex 0 0 80
+      vertex 0 60 80
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 0 0 0
+      vertex 0 60 80
+      vertex 0 60 0
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 80 0 0
+      vertex 80 60 0
+      vertex 80 60 80
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 80 0 0
+      vertex 80 60 80
+      vertex 80 0 80
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0 0 0
+      vertex 0 60 0
+      vertex 80 60 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0 0 0
+      vertex 80 60 0
+      vertex 80 0 0
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0 0 80
+      vertex 80 0 80
+      vertex 80 60 80
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0 0 80
+      vertex 80 60 80
+      vertex 0 60 80
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 3 0 3
+      vertex 3 57 3
+      vertex 3 57 77
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 3 0 3
+      vertex 3 57 77
+      vertex 3 0 77
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 77 0 77
+      vertex 77 57 77
+      vertex 77 57 3
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex 77 0 77
+      vertex 77 57 3
+      vertex 77 0 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 3 0 3
+      vertex 77 0 3
+      vertex 77 57 3
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 3 0 3
+      vertex 77 57 3
+      vertex 3 57 3
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 3 0 77
+      vertex 3 57 77
+      vertex 77 57 77
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 3 0 77
+      vertex 77 57 77
+      vertex 77 0 77
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 60 0
+      vertex 0 60 80
+      vertex 80 60 80
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 60 0
+      vertex 80 60 80
+      vertex 80 60 0
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 3 57 3
+      vertex 77 57 3
+      vertex 77 57 77
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 3 57 3
+      vertex 77 57 77
+      vertex 3 57 77
+    endloop
+  endfacet
+endsolid hopper
