@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>知识自测 · 机电知识全典</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .quiz-box { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px 20px; margin:14px 0; }
+  .quiz-box h3 { margin-top:0; }
+  .opt { display:block; background:#21262d; border:1px solid #30363d; color:#c9d1d9; border-radius:6px; padding:8px 14px; margin:6px 0; cursor:pointer; font-size:14px; text-align:left; }
+  .opt:hover { border-color:#58a6ff; }
+  .opt.right { border-color:#3fb950; background:#12261e; color:#3fb950; }
+  .opt.wrong { border-color:#f85149; background:#2d1b1e; color:#f85149; }
+  .explain { display:none; background:#1c2128; border-left:3px solid #e3b341; padding:8px 14px; font-size:13px; margin-top:8px; }
+  .explain.show { display:block; }
+  .score { position:sticky; top:0; background:#0d1117; padding:8px 0; color:#e3b341; font-weight:bold; }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">机电知识全典<small>自测中心</small></div>
+  <nav>
+    <a href="../index.html">← 课程总览</a>
+    <a href="../README.md">站点说明</a>
+    <div class="group">自测</div>
+    <a href="#" style="color:#e3b341">力学与电路</a>
+    <a href="#" style="color:#e3b341">机械类</a>
+    <a href="#" style="color:#e3b341">控制类</a>
+  </nav>
+</aside>
+<main class="content">
+<h1>知识自测（19 课要点快测）</h1>
+<p class="sub">答完自动判分+显示解析。答错的题 = 对应课页回炉（侧边栏直达）。</p>
+<div class="score" id="score">得分：0 / 0</div>
+<div id="quizzes"></div>
+<script>
+"use strict";
+const quizzes = [
+{ q:"工程力学：推杆受压应力公式 σ=?", opts:["σ=F×A（力除面积）","σ=F×A（力乘面积）","σ=E×ε","σ=M×y/I"], a:0,
+  ex:"σ=F/A：应力=力/面积。推杆选 45 钢时校核 σ 是否低于许用应力 [σ]，安全系数 1.5 起步。详见 01-工程力学.html" },
+{ q:"电路分析：RC 暂态三要素法的三要素是?", opts:["初始值/时间常数/稳态值","电阻/电容/电感","电压/电流/功率","幅频/相频/带宽"], a:0,
+  ex:"三要素法：f(t)=f(∞)+(f(0)-f(∞))e^(-t/τ)。τ=RC 是时间常数。传感器滤波延时设计同源。" },
+{ q:"机械精度：H7/g6 是什么配合？间隙方向?", opts:["间隙配合，轴小于孔","过盈配合，轴大于孔","过渡配合","g6 上偏差为正"], a:0,
+  ex:"g6 上偏差 -0.009 负偏差 → 轴小孔大 → 间隙配合 0.009-0.025mm。推杆导向用。详见 08-机械精度设计.html" },
+{ q:"电机拖动：步进失步的三个主因?", opts:["启动频率过高/惯量超限/衰减档过高","电压太低/温度太高/灰尘太大","接线松动/接地没做/屏蔽没做","齿隙/背隙/爬行"], a:0,
+  ex:"启动频率超突跳频率、负载惯量超限、驱动器电流衰减档过高。对策：加减速参数+低速验证+余量 8 倍。" },
+{ q:"传感器：光电对射误触发最多的场景是?", opts:["对射光路被异物/工件堆遮挡","环境光太亮","工件颜色太深","电压波动"], a:0,
+  ex:"对射式靠光路遮断，遮挡=触发——安装位置避开工件堆叠区；反射式怕亮物漫反射骗触发。" },
+{ q:"气动：挡气缸出口节流的作用?", opts:["伸出减速防工件弹出","排气加速省时间","进气节流保压力","无作用随便装"], a:0,
+  ex:"出口节流=排气侧节流→伸出变慢→工件被推入仓位时减速防弹出。机构设计不是随便拧。" },
+{ q:"PLC：状态机 vs 顺序逻辑的本质区别?", opts:["状态不可跳级 vs 可穿状态","速度更快","代码更短","不需要定时器"], a:0,
+  ex:"CASE 结构语言层面杜绝跳级（上料没完成不可能进输送）；顺序逻辑 if-else 大海会穿状态，排障靠猜。" },
+{ q:"电气控制：急停为什么必须常闭?", opts:["断线时系统感知停机（安全侧）","常开更灵敏","常闭更便宜","无所谓都一样"], a:0,
+  ex:"常闭：线断/触点熔=信号消失=停机报警（故障安全）；常开：线断=以为正常=危险。" },
+{ q:"机电一体化：节拍 4.6s 怎么算的?", opts:["0.5+2.3+1+0.3+0.5（送料+输送+识别+分拣+复位）","8×0.6","60÷13","2×2.3"], a:0,
+  ex:"各状态动作时间加总：送料 0.5s+输送 2.3s+识别 1s+分拣 0.3s+复位 0.5s=4.6s，目标 8s 含余量。" },
+{ q:"机器视觉：误识别第一排查方向?", opts:["查光（80% 视觉问题根因）","换相机","上深度学习","调阈值碰运气"], a:0,
+  ex:"光源亮度/反光/环境光先查——08 故障 B 就是环形光高光 RGB 漂移，加扩散罩解决。" },
+];
+let answered = 0, correct = 0;
+const box = document.getElementById("quizzes");
+quizzes.forEach((qz, qi) => {
+  const d = document.createElement("div"); d.className = "quiz-box";
+  let h = `<h3>Q${qi+1} · ${qz.q}</h3>`;
+  qz.opts.forEach((o, oi) => { h += `<button class="opt" data-q="${qi}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`; });
+  h += `<div class="explain" id="ex-${qi}">✓ 正确答案：${String.fromCharCode(65+qz.a)}. ${qz.opts[qz.a]}<br>${qz.ex}</div>`;
+  d.innerHTML = h; box.appendChild(d);
+});
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".opt"); if (!btn || btn.classList.contains("right") || btn.classList.contains("wrong")) return;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  const qz = quizzes[qi];
+  const opts = document.querySelectorAll(`.opt[data-q="${qi}"]`);
+  opts.forEach((o, i) => { if (i === qz.a) o.classList.add("right"); else if (i === oi) o.classList.add("wrong"); });
+  document.getElementById("ex-" + qi).classList.add("show");
+  answered++; if (oi === qz.a) correct++;
+  document.getElementById("score").textContent = `得分：${correct} / ${answered}（共 ${quizzes.length} 题）`;
+});
+</script>
+</main>
+</body>
+</html>
