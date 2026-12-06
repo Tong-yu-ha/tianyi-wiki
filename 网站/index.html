@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机电集成实验室 · 机械电子工程技术知识集成站</title>
+<style>
+:root{
+  --bg:#0a0e14; --panel:#11161f; --panel2:#161d29; --line:#232d3d;
+  --txt:#d6e0ee; --dim:#8b98ad; --acc:#4f8cff; --acc2:#22d3a7;
+  --gold:#e8b64c; --red:#ff6b6b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.7}
+::selection{background:var(--acc);color:#fff}
+/* ===== 导航 ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 40px;background:rgba(10,14,20,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .brand{font-size:17px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+nav .links a{color:var(--dim);text-decoration:none;font-size:13.5px;margin-left:22px;transition:.2s}
+nav .links a:hover{color:#fff}
+/* ===== Hero ===== */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:120px 20px 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,140,255,.14),transparent 65%);top:-280px;left:50%;transform:translateX(-50%)}
+.hero .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 18px;font-size:13px;color:var(--gold);margin-bottom:26px;background:rgba(232,182,76,.06)}
+.hero h1{font-size:clamp(30px,5.4vw,60px);font-weight:900;letter-spacing:2px;line-height:1.25}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:16.5px;margin:20px auto 0;max-width:640px}
+.hero .cta{display:flex;gap:14px;margin-top:38px}
+.hero .cta a{border-radius:10px;padding:12px 30px;font-size:15px;text-decoration:none;transition:.25s;font-weight:600}
+.hero .cta .main{background:linear-gradient(90deg,var(--acc),#3a6fe0);color:#fff}
+.hero .cta .main:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(79,140,255,.35)}
+.hero .cta .ghost{border:1px solid var(--line);color:var(--txt)}
+.hero .cta .ghost:hover{border-color:var(--acc2);color:var(--acc2)}
+/* ===== 数据带 ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 auto;max-width:1180px}
+.stats .cell{background:var(--panel);padding:30px 18px;text-align:center}
+.stats .num{font-size:30px;font-weight:900;color:var(--acc2);font-family:Consolas,monospace}
+.stats .num small{font-size:15px;font-weight:400;color:var(--dim)}
+.stats .lab{font-size:13px;color:var(--dim);margin-top:6px}
+/* ===== 通用区块 ===== */
+section{padding:90px 24px;max-width:1180px;margin:0 auto}
+h2.sec{font-size:28px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+h2.sec span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.secdesc{color:var(--dim);font-size:14.5px;margin-bottom:34px}
+/* ===== 流程图 ===== */
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;justify-content:center}
+.flow .step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);padding:20px 16px;text-align:center;position:relative;transition:.25s}
+.flow .step:hover{border-color:var(--acc);transform:translateY(-4px)}
+.flow .step .ico{font-size:26px;margin-bottom:8px}
+.flow .step b{display:block;font-size:15px;margin-bottom:4px}
+.flow .step small{color:var(--dim);font-size:12px}
+.flow .step::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:18px;z-index:2}
+.flow .step:last-child::after{content:""}
+/* ===== 状态机 ===== */
+.sm-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+@media(max-width:900px){.sm-wrap{grid-template-columns:1fr}}
+.sm-canvas{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.sm-node{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel2);transition:.3s;cursor:pointer}
+.sm-node.on{border-color:var(--acc2);background:rgba(34,211,167,.08);box-shadow:0 0 24px rgba(34,211,167,.15)}
+.sm-node .n{width:34px;height:34px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--dim);flex:none}
+.sm-node.on .n{background:var(--acc2);color:#04120d}
+.sm-node .t b{font-size:14.5px}
+.sm-node .t small{display:block;color:var(--dim);font-size:12px}
+.sm-side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.sm-side h3{font-size:16px;color:var(--gold);margin-bottom:12px}
+.sm-side button{width:100%;border:none;border-radius:10px;padding:12px;background:linear-gradient(90deg,var(--acc),#3a6fe0);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;margin-bottom:10px;transition:.2s}
+.sm-side button:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(79,140,255,.3)}
+.sm-side .log{font-family:Consolas,monospace;font-size:12.5px;color:var(--dim);max-height:180px;overflow-y:auto}
+.sm-side .log div{padding:3px 0;border-bottom:1px dashed var(--line)}
+/* ===== 课程 Wiki ===== */
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.course{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s}
+.course:hover{border-color:var(--acc);transform:translateY(-3px)}
+.course .head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;cursor:pointer}
+.course .head .no{font-family:Consolas,monospace;color:var(--acc);font-weight:800;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.course .head b{font-size:15.5px;margin-left:10px}
+.course .head .tags{font-size:11.5px;color:var(--gold)}
+.course .body{display:none;padding:0 18px 18px;color:var(--dim);font-size:13.5px}
+.course.open .body{display:block}
+.course .body h4{color:var(--acc2);font-size:13.5px;margin:14px 0 6px}
+.course .body .f{background:var(--panel2);border-left:3px solid var(--acc);padding:8px 12px;font-family:Consolas,monospace;color:var(--gold);margin:8px 0;font-size:13px}
+.course .body ul{padding-left:18px}
+.course .body li{margin:4px 0}
+.pill{display:inline-block;background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.35);color:var(--acc);border-radius:999px;padding:1px 10px;font-size:11px;margin:2px 4px 2px 0}
+/* ===== Demo ===== */
+.demo-frame{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+iframe{width:100%;height:540px;border:none;border-radius:10px;background:#161b22}
+.demo-note{color:var(--dim);font-size:13px;margin-top:12px}
+/* ===== Quiz ===== */
+.quiz{max-width:760px;margin:0 auto}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+.q h3{font-size:15.5px;margin-bottom:14px}
+.q h3 i{font-style:normal;color:var(--acc);font-family:Consolas,monospace;margin-right:8px}
+.q .opts{display:grid;gap:8px}
+.q .opt{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 15px;cursor:pointer;font-size:14px;transition:.2s;text-align:left;color:var(--txt)}
+.q .opt:hover{border-color:var(--acc)}
+.q .opt.ok{border-color:var(--acc2);background:rgba(34,211,167,.1);color:var(--acc2)}
+.q .opt.no{border-color:var(--red);background:rgba(255,107,107,.08);color:var(--red)}
+.q .expl{display:none;margin-top:12px;font-size:13px;color:var(--dim);background:var(--panel2);border-left:3px solid var(--gold);padding:10px 14px;border-radius:6px}
+.q .expl.show{display:block}
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;color:var(--dim);font-size:13px}
+footer b{color:var(--txt)}
+@media(max-width:640px){nav{padding:12px 18px}nav .links a{margin-left:12px;font-size:12px}section{padding:60px 16px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">机电集成实验室 ⚙ MECHATRONICS LAB</div>
+  <div class="links">
+    <a href="#project">项目</a><a href="#wiki">知识库</a><a href="#demo">演示</a><a href="#quiz">自测</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="tag">机械电子工程技术专业 · 知识集成作品集</div>
+  <h1>把 19 门专业课<br><em>集成进一台真实机器</em></h1>
+  <p class="sub">桌面级机电一体化分拣产线 —— 从方案设计、机械装配、电气控制到视觉识别与故障复盘，90 天独立完成，16 门课程知识全部落到实物。</p>
+  <div class="cta">
+    <a class="main" href="#demo">▶ 现场演示数字孪生</a>
+    <a class="ghost" href="#wiki">浏览 19 门课知识库</a>
+  </div>
+</div>
+
+<!-- ============ 数据带 ============ -->
+<div class="stats">
+  <div class="cell"><div class="num" data-t="0.09">0<small>N·m</small></div><div class="lab">负载扭矩（余量 8 倍）</div></div>
+  <div class="cell"><div class="num" data-t="126">0<small>N</small></div><div class="lab">气缸推力（余量 6 倍）</div></div>
+  <div class="cell"><div class="num" data-t="4.6">0<small>s</small></div><div class="lab">理论节拍</div></div>
+  <div class="cell"><div class="num" data-t="955">0<small>Hz</small></div><div class="lab">PTO 脉冲频率</div></div>
+  <div class="cell"><div class="num" data-t="19">0<small>门</small></div><div class="lab">课程知识集成</div></div>
+  <div class="cell"><div class="num" data-t="10">0<small>项</small></div><div class="lab">故障注入测试全过</div></div>
+</div>
+
+<!-- ============ 项目 ============ -->
+<section id="project">
+  <h2 class="sec">分拣产线 · <span>全流程</span></h2>
+  <p class="secdesc">面试时这一屏就是你的开场白：每个环节都有选型计算、图纸与真实调试记录。</p>
+  <div class="flow">
+    <div class="step"><div class="ico">📦</div><b>料仓上料</b><small>光电检测 · 送料气缸 16mm</small></div>
+    <div class="step"><div class="ico">🎡</div><b>步进传送</b><small>57 步进 · 0.15 m/s</small></div>
+    <div class="step"><div class="ico">📷</div><b>视觉识别</b><small>USB 相机 · HSV 阈值</small></div>
+    <div class="step"><div class="ico">🚧</div><b>三仓位分拣</b><small>挡气缸 ×3 · 缸径 20mm</small></div>
+    <div class="step"><div class="ico">🚨</div><b>满仓停机</b><small>接近开关 · 报警独立通道</small></div>
+  </div>
+
+  <h2 class="sec" style="margin-top:80px">状态机 · <span>PLC 程序核心</span></h2>
+  <p class="secdesc">S7-1200 六状态机：状态不可跳级，卡哪一目了然 —— 这是程序架构的面试必问题。</p>
+  <div class="sm-wrap">
+    <div class="sm-canvas" id="smCanvas">
+      <div class="sm-node" data-s="0"><div class="n">S0</div><div class="t"><b>待料</b><small>等料仓有料 I0.0 → S1</small></div></div>
+      <div class="sm-node" data-s="1"><div class="n">S1</div><div class="t"><b>上料</b><small>送料气缸伸出 TON 500ms → S2</small></div></div>
+      <div class="sm-node" data-s="2"><div class="n">S2</div><div class="t"><b>输送</b><small>步进使能 PTO0 · 等到位 I0.1 → S3</small></div></div>
+      <div class="sm-node" data-s="3"><div class="n">S3</div><div class="t"><b>识别</b><small>等视觉结果 cls → S4（2s 超时报警码 2）</small></div></div>
+      <div class="sm-node" data-s="4"><div class="n">S4</div><div class="t"><b>分拣</b><small>挡气缸 cls 映射 · TON 300ms → S5</small></div></div>
+      <div class="sm-node" data-s="5"><div class="n">S5</div><div class="t"><b>复位</b><small>延时 500ms → S0</small></div></div>
+      <div class="sm-node" data-s="6"><div class="n">S6</div><div class="t"><b>停机报警</b><small>满仓/急停 → 蜂鸣器 Q0.5，等复位上升沿</small></div></div>
+    </div>
+    <div class="sm-side">
+      <h3>▶ 交互演示（与真机程序一致）</h3>
+      <button id="smRun">▶ 自动运行</button>
+      <button id="smFull" style="background:linear-gradient(90deg,#e8b64c,#d19a2e)">🚨 模拟满仓报警</button>
+      <div class="log" id="smLog"><div>[系统] 状态机就绪，S0 待料</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 知识库 ============ -->
+<section id="wiki">
+  <h2 class="sec">19 门课 · <span>知识集成知识库</span></h2>
+  <p class="secdesc">每门课：理论精讲 + 核心公式 + 易错警示 + 项目落点。点击卡片展开。</p>
+  <div class="course-grid" id="courseGrid"></div>
+</section>
+
+<!-- ============ Demo ============ -->
+<section id="demo">
+  <h2 class="sec">数字孪生 · <span>现场可演示</span></h2>
+  <p class="secdesc">状态机与真机 PLC 程序一致：自动运行看状态流转，模拟满仓触发报警码 1。</p>
+  <div class="demo-frame">
+    <iframe src="../digital-twin/index.html" title="数字孪生"></iframe>
+    <div class="demo-note">iframe 直开即可运行（同目录部署时）。本地双击打开请用 digital-twin/start.cmd 启动。</div>
+  </div>
+</section>
+
+<!-- ============ Quiz ============ -->
+<section id="quiz">
+  <h2 class="sec">知识自测 · <span>10 题快测</span></h2>
+  <p class="secdesc">答完自动判分。答错的题回知识库对应卡片补课。</p>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<footer>
+  <b>桌面级机电一体化分拣产线</b> · 独立完成 · 90 天 · 机械电子工程技术专业<br>
+  完整工程包（54 份文档）· GitHub Tong-yu-ha/sorting-line · B站 6 期建造视频
+</footer>
+
+<script>
+"use strict";
+/* ---------- 数字滚动 ---------- */
+const nums = document.querySelectorAll(".stats .num");
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; const el=e.target; const target=+el.dataset.t;
+  const small=el.querySelector("small"); let cur=0; const step=target/40;
+  const tm=setInterval(()=>{cur+=step; if(cur>=target){cur=target;clearInterval(tm)}
+    el.innerHTML=(target%1===0?Math.round(cur):cur.toFixed(2))+(small?small.outerHTML:"");},25);
+  io.unobserve(el);
+}),{threshold:.4});
+nums.forEach(n=>io.observe(n));
+
+/* ---------- 状态机 ---------- */
+const NODES=[...document.querySelectorAll(".sm-node")];
+let smState=0, smTimer=null, smRun=false;
+const smLog=document.getElementById("smLog");
+function smSet(s){smState=s;NODES.forEach(n=>n.classList.toggle("on",+n.dataset.s===s));
+  const names=["S0 待料","S1 上料","S2 输送","S3 识别","S4 分拣","S5 复位","S6 停机报警"];
+  smLog.insertAdjacentHTML("afterbegin",`<div>[T+${(performance.now()/1000).toFixed(1)}s] → ${names[s]}</div>`);}
+function smStep(){ if(smState===6){smRun=false;clearInterval(smTimer);smLog.insertAdjacentHTML("afterbegin",`<div>[系统] 报警锁定，等复位</div>`);return;}
+  smSet((smState+1)%6); }
+document.getElementById("smRun").onclick=()=>{
+  if(smRun){smRun=false;clearInterval(smTimer);smLog.insertAdjacentHTML("afterbegin",`<div>[系统] 暂停</div>`);return;}
+  smRun=true; smLog.insertAdjacentHTML("afterbegin",`<div>[系统] 自动运行启动</div>`);
+  smTimer=setInterval(smStep,900); };
+document.getElementById("smFull").onclick=()=>{smRun=false;clearInterval(smTimer);smSet(6);
+  smLog.insertAdjacentHTML("afterbegin",`<div>[故障注入] 仓位满 → 报警码 1 · 蜂鸣器 Q0.5</div>`);};
+smSet(0);
+
+/* ---------- 课程数据 ---------- */
+const COURSES=[
+{no:"01",name:"工程力学",tags:"★应力 ★安全系数",ico:"🏗️",
+ body:`<h4>核心理论</h4><ul><li>静力平衡：ΣF=0、ΣM=0 —— 机构固定件校核</li><li>拉伸压缩 σ=F/A；扭转 τ=Tr/Ip；弯曲 σ=My/I</li><li>胡克定律 σ=Eε（弹性段）</li></ul>
+ <div class="f">σ = F / A　　τ = T·r / Ip</div>
+ <h4>易错警示</h4><ul><li>应力集中：阶梯轴根部按疲劳系数放大</li><li>安全系数别拍脑袋：静载 1.5-2.0，冲击/疲劳 2.0-3.0</li><li>压杆稳定性：细长件先校核失稳再校强度</li></ul>
+ <h4>项目落点</h4><span class="pill">02 机构受力</span><span class="pill">推杆校核 σ=F/A</span><span class="pill">滚筒轴扭转</span>`},
+{no:"02",name:"电路分析",tags:"★三要素法 ★KCL/KVL",ico:"⚡",
+ body:`<h4>核心理论</h4><ul><li>直流：欧姆定律、串并联等效</li><li>KCL/KVL：节点电流/回路电压守恒</li><li>暂态：三要素法 f(t)=f∞+(f0−f∞)e^(−t/τ)</li></ul>
+ <div class="f">τ = R·C　　U = I·R</div>
+ <h4>易错警示</h4><ul><li>三要素法只适用一阶 RC/RL——别套二阶</li><li>电容充电电流按指数衰减，别当恒流</li><li>星三角转换：等效电阻别忘分母</li></ul>
+ <h4>项目落点</h4><span class="pill">24V 母线电流计算</span><span class="pill">传感器滤波延时</span><span class="pill">电源选型 P=UI</span>`},
+{no:"03",name:"模拟电子技术",tags:"★三极管三区 ★虚短虚断",ico:"🔬",
+ body:`<h4>核心理论</h4><ul><li>三极管：放大/饱和/截止三区——开关应用看饱和</li><li>运放：虚短虚断 → 反相比例 Vout=−(Rf/Rin)Vin</li><li>整流滤波：桥式+电容，纹波与负载电阻成反比</li></ul>
+ <div class="f">Rb = (U−0.7)/Ib　　Vout = −(Rf/Rin)·Vin</div>
+ <h4>易错警示</h4><ul><li>基极限流电阻漏算 → 三极管饱和失效</li><li>运放虚短前提是负反馈——开环不适用</li><li>整流二极管压降 0.7V 别忽略</li></ul>
+ <h4>项目落点</h4><span class="pill">传感器信号调理</span><span class="pill">继电器驱动</span><span class="pill">光耦隔离</span>`},
+{no:"04",name:"数字电子技术",tags:"★D触发器 ★组合vs时序",ico:"🔢",
+ body:`<h4>核心理论</h4><ul><li>数制：二/十六进制转换（PLC 地址 LAD 底层）</li><li>门电路：与非门构造一切</li><li>D 触发器：边沿触发，特性表 Qn+1=D</li></ul>
+ <div class="f">Q(n+1) = D　（时钟上升沿采样）</div>
+ <h4>易错警示</h4><ul><li>组合逻辑无记忆——计数必须触发器/时序</li><li>竞争冒险：关键路径加滤波</li><li>BCD→七段译码别忘灭零</li></ul>
+ <h4>项目落点</h4><span class="pill">PLC 数字量本质</span><span class="pill">cls 类别编码</span>`},
+{no:"05",name:"机械制图与CAD",tags:"★剖视图 ★公差标注",ico:"📐",
+ body:`<h4>核心理论</h4><ul><li>三视图：长对正、高平齐、宽相等</li><li>视图表达：全剖/半剖/局部放大按内部结构复杂程度选</li><li>公差标注：H7/g6 直接标在尺寸后</li></ul>
+ <div class="f">H7/g6：孔 H7（+0.022/0）× 轴 g6（−0.009/−0.025）</div>
+ <h4>易错警示</h4><ul><li>剖视图选择原则：表达优先，不是越多越好</li><li>尺寸标注按加工基准链，别标成测量链</li><li>明细栏序号与装配图序号必须一致</li></ul>
+ <h4>项目落点</h4><span class="pill">02 图纸规范</span><span class="pill">装配图爆炸图</span><span class="pill">SolidWorks 出图</span>`},
+{no:"06",name:"机械设计基础",tags:"★齿轮模数 ★死点",ico:"⚙️",
+ body:`<h4>核心理论</h4><ul><li>螺纹连接：预紧+防松（防松选工况：振动用锁紧螺母）</li><li>齿轮：模数 m=d/z——传动比 i=z₂/z₁</li><li>凸轮运动循环：推程-远休-回程-近休</li></ul>
+ <div class="f">i = z₂/z₁ = n₁/n₂　　m = d/z</div>
+ <h4>易错警示</h4><ul><li>连杆死点：从动件不能驱动主动——避死点加飞轮</li><li>带传动打滑临界：紧边拉力别超临界值</li><li>凸轮从动件运动规律选错 → 柔性冲击</li></ul>
+ <h4>项目落点</h4><span class="pill">同步带 1:2 选型</span><span class="pill">送料机构</span><span class="pill">凸轮分拣备选</span>`},
+{no:"07",name:"机械制造技术",tags:"★公差链 ★六点定则",ico:"🏭",
+ body:`<h4>核心理论</h4><ul><li>六点定则：定位消除 6 自由度</li><li>公差链：封闭环=设计要求，组成环=各段误差</li><li>极值法 vs 概率法：批量小用极值法</li></ul>
+ <div class="f">封闭环 = Σ组成环（极值法最坏叠加）</div>
+ <h4>易错警示</h4><ul><li>同轴度要求：一次装夹加工（基准统一）</li><li>补偿环：垫片组选配把误差压进补偿</li><li>基准重合原则：测量基准=定位基准</li></ul>
+ <h4>项目落点</h4><span class="pill">滚筒轴同轴度 0.02</span><span class="pill">实训车间加工</span><span class="pill">垫片补偿方案</span>`},
+{no:"08",name:"机械精度设计",tags:"★基孔制 ★公差带图解",ico:"📏",
+ body:`<h4>核心理论</h4><ul><li>基孔制：轴变动孔固定——国标默认（孔加工难，轴加工易调）</li><li>配合三分类：间隙（动）/过渡（定）/过盈（固）</li><li>几何公差：形状/方向/位置/跳动四类 14 符号</li></ul>
+ <div class="f">间隙 X = ES孔 − EI轴（H7/g6：0.009~0.025mm）</div>
+ <h4>易错警示</h4><ul><li>g6 上偏差是负的——孔要加大，别搞反</li><li>公差带图解：孔带在上轴带在下，间隙=带间隙</li><li>独立原则 vs 包容原则：位置公差别乱标</li></ul>
+ <h4>项目落点</h4><span class="pill">推杆导向 H7/g6</span><span class="pill">实测间隙 0.009-0.025</span><span class="pill">轴承位 H7/js6</span>`},
+{no:"09",name:"电机与拖动",tags:"★矩频特性 ★失步",ico:"🏃",
+ body:`<h4>核心理论</h4><ul><li>步进：保持扭矩为额定，低速可用高速衰减（矩频特性）</li><li>失步三因：启动频率超突跳/惯量超限/衰减档过高</li><li>伺服三闭环：位置-速度-电流</li></ul>
+ <div class="f">T=F×r　　n=v/(πd)×60　　T选=1.5T负</div>
+ <h4>易错警示</h4><ul><li>选型只看功率不看扭矩=常见错误</li><li>步进丢步是开环天生短板——闭环靠编码器</li><li>伺服增益整定：刚性/响应/稳定性三角平衡</li></ul>
+ <h4>项目落点</h4><span class="pill">57 步进选型</span><span class="pill">0.09N·m 余量 8 倍</span><span class="pill">伺服升级路线</span>`},
+{no:"10",name:"传感器与检测",tags:"★光电三型 ★延时确认",ico:"👁️",
+ body:`<h4>核心理论</h4><ul><li>光电三型：对射（抗干扰）/反射（怕亮物）/漫反射（受颜色影响）</li><li>接近开关：安装距离按检测体材质定（铁/铝不同）</li><li>编码器 A/B/Z 相：Z 相每转一脉冲做原点</li></ul>
+ <div class="f">延时确认 50~200ms（防抖动误触发）</div>
+ <h4>易错警示</h4><ul><li>对射装成反射=误触发重灾区</li><li>漏电流让输入端误亮——公共端分组</li><li>接近开关被工件振动误触发 → 加延时确认</li></ul>
+ <h4>项目落点</h4><span class="pill">到位光电 I0.1</span><span class="pill">仓位满检测 I0.2-4</span><span class="pill">误触发排查</span>`},
+{no:"11",name:"液压气压传动",tags:"★气源三件套 ★缸径计算",ico:"💨",
+ body:`<h4>核心理论</h4><ul><li>气源三件套：过滤-减压-油雾（顺序不可反）</li><li>双作用缸面积差：杆腔推力小——计算用无杆腔</li><li>节流调速：出口节流=伸出慢（防弹出）</li></ul>
+ <div class="f">F = ΔP × A = ΔP × πD²/4</div>
+ <h4>易错警示</h4><ul><li>缸径计算用工作压力 0.4MPa 不是表压 0.7</li><li>五通二控阀：两位五通两个电控口</li><li>油雾器油杯注 ISO VG32，节流调到几分钟一滴</li></ul>
+ <h4>项目落点</h4><span class="pill">挡气缸 20mm 推力 126N</span><span class="pill">出口节流防弹出</span><span class="pill">DM542 拨码</span>`},
+{no:"12",name:"PLC应用技术",tags:"★状态机 ★TON",ico:"🖥️",
+ body:`<h4>核心理论</h4><ul><li>扫描周期：输入采样→执行→输出刷新</li><li>状态机 vs 顺序逻辑：CASE 结构防状态跳级</li><li>TON 接通延时：动作延时；R_TRIG 上升沿：按钮单次</li></ul>
+ <div class="f">TON(IN:=1, PT:=T#500ms)；用完 IN:=0 复位</div>
+ <h4>易错警示</h4><ul><li>TON 忘了复位 IN → 下次进状态直接跳步</li><li>报警藏主流程里 → 排查找不到，报警独立通道</li><li>强制功能：只强制输入测输出，别强制输出驱真实负载</li></ul>
+ <h4>项目落点</h4><span class="pill">六状态机源码</span><span class="pill">故障诊断子程序</span><span class="pill">41 指令速查卡</span>`},
+{no:"13",name:"电气控制技术",tags:"★联锁 ★急停常闭",ico:"🔌",
+ body:`<h4>核心理论</h4><ul><li>继电器自锁：启动按钮+自锁触点并联</li><li>正反转联锁：电气（辅助常闭互锁）+机械（机械联锁）双保险</li><li>热继电器整定：电机额定×1.1</li></ul>
+ <div class="f">急停常闭串进控制回路总开关（故障安全）</div>
+ <h4>易错警示</h4><ul><li>急停必须常闭——常开断线时系统以为正常</li><li>联锁只电气没机械 → 触点熔结照样正反同时通</li><li>自锁触点虚接 → 启动即停，查端子</li></ul>
+ <h4>项目落点</h4><span class="pill">正反转电路</span><span class="pill">急停回路设计</span><span class="pill">复位自锁</span>`},
+{no:"14",name:"机电一体化系统",tags:"★节拍 ★故障注入",ico:"🔗",
+ body:`<h4>核心理论</h4><ul><li>感知-决策-执行三层架构</li><li>时序设计：节拍=各状态动作时间加总+余量</li><li>故障注入四原则：单变量/基线/预期先行/复现验证</li></ul>
+ <div class="f">节拍 = Σ各状态时间（本项目 4.6s 理论 / 8s 目标）</div>
+ <h4>易错警示</h4><ul><li>软硬联锁都要：程序互锁+接触器触点互锁</li><li>故障注入一次两个 → 归因全错</li><li>报警码先行：先写预期行为再注入</li></ul>
+ <h4>项目落点</h4><span class="pill">07 故障注入矩阵</span><span class="pill">53 调试日志</span><span class="pill">排查五步法</span>`},
+{no:"15",name:"数控技术",tags:"★插补 ★脉冲当量",ico:"🛠️",
+ body:`<h4>核心理论</h4><ul><li>数控三件：数控装置+伺服+检测</li><li>插补：逐点比较法——数据采样插补的简化理解</li><li>脉冲当量：最小位移单位——步进+丝杆决定</li></ul>
+ <div class="f">f = v × k（k=脉冲当量，如 6366 脉冲/m）</div>
+ <h4>易错警示</h4><ul><li>脉冲当量算错 → 定位全错（别忘减速箱）</li><li>插补误差：步长越小轨迹越准但速度越慢</li><li>G54 工件坐标系别跟 G90 绝对/增量混</li></ul>
+ <h4>项目落点</h4><span class="pill">PTO 955Hz 推导</span><span class="pill">脉冲当量 6366/m</span>`},
+{no:"16",name:"机器人技术",tags:"★逆运动学 ★示教",ico:"🤖",
+ body:`<h4>核心理论</h4><ul><li>构型：关节/直角/SCARA——按工况选</li><li>逆运动学：正解唯一，逆解多解（选构型解）</li><li>示教：摆姿态学路径 vs 离线编程算轨迹</li></ul>
+ <div class="f">θ₂ = asin(x/L)（二连杆逆解，多解取构型）</div>
+ <h4>易错警示</h4><ul><li>逆解多解没选构型 → 奇异点卡死</li><li>示教点间距太大 → 轨迹不平滑</li><li>拖动示教要拖动模式+力控开关</li></ul>
+ <h4>项目落点</h4><span class="pill">60 路线图 D 线</span><span class="pill">桌面协作臂进阶</span>`},
+{no:"17",name:"C语言与单片机",tags:"★串口帧 ★中断",ico:"💻",
+ body:`<h4>核心理论</h4><ul><li>寄存器思维：每个外设=一组内存地址</li><li>中断：事件驱动，别忙等轮询</li><li>串口帧设计：帧头+长度+数据+校验</li></ul>
+ <div class="f">帧 = AA | len | data... | checksum</div>
+ <h4>易错警示</h4><ul><li>帧头太普通（0x00）→ 误同步，加 magic</li><li>中断里干重活 → 主循环饥饿</li><li>波特率两端不一致 → 乱码</li></ul>
+ <h4>项目落点</h4><span class="pill">42 串口帧格式</span><span class="pill">视觉发 PLC</span>`},
+{no:"18",name:"机器视觉",tags:"★视野公式 ★先查光",ico:"📸",
+ body:`<h4>核心理论</h4><ul><li>视野=2h·tan(θ/2)：安装高度决定视野宽</li><li>HSV 比 RGB 鲁棒：色相分离光照变化</li><li>标定：像素↔世界坐标（9 点标定）</li></ul>
+ <div class="f">视野 = 2h × tan(θ/2)　　HSV 三区间阈值</div>
+ <h4>易错警示</h4><ul><li>80% 视觉问题根因是光照——先查光再查算法</li><li>阈值现场标定：固定光源→拍标准件→取中位数</li><li>曝光拖影：曝光时间 < 工件移动 1 像素时间</li></ul>
+ <h4>项目落点</h4><span class="pill">06 视觉方案</span><span class="pill">HSV 标定 10 分钟</span><span class="pill">故障 B 红判橙</span>`},
+{no:"19",name:"组态与HMI",tags:"★变量表 ★报警分级",ico:"📱",
+ body:`<h4>核心理论</h4><ul><li>四画面：主监控/手动点动/报警历史/参数</li><li>变量表四要素：地址/类型/读写/注释</li><li>报警分级：警告（不停机）/停机（报警码+蜂鸣）</li></ul>
+ <div class="f">分级报警：警告=记录；停机=记录+声光+冻结</div>
+ <h4>易错警示</h4><ul><li>变量没注释 → 组态变天书</li><li>报警不分级 → 狼来了（真停机被忽略）</li><li>手动点动没写死互锁 → 误操作砸设备</li></ul>
+ <h4>项目落点</h4><span class="pill">05 HMI 设计</span><span class="pill">10 条报警列表</span>`},
+];
+const grid=document.getElementById("courseGrid");
+COURSES.forEach(c=>{
+  const d=document.createElement("div"); d.className="course";
+  d.innerHTML=`<div class="head"><div><span class="no">${c.no}</span><b>${c.ico} ${c.name}</b></div><span class="tags">${c.tags}</span></div><div class="body">${c.body}</div>`;
+  d.querySelector(".head").onclick=()=>d.classList.toggle("open");
+  grid.appendChild(d);
+});
+
+/* ---------- Quiz ---------- */
+const QS=[
+{q:"工程力学：推杆受压应力公式？",o:["σ=F/A（力除面积）","σ=F×A","σ=E×ε","σ=My/I"],a:0,e:"σ=F/A：应力=力/面积。安全系数 1.5 起步校核。"},
+{q:"电路分析：RC 暂态三要素法？",o:["初始值/时间常数/稳态值","电阻/电容/电感","电压/电流/功率","幅频/相频/带宽"],a:0,e:"f(t)=f∞+(f0−f∞)e^(−t/τ)，τ=RC。"},
+{q:"精度设计：H7/g6 间隙范围？",o:["0.009~0.025mm","0.022~0.041mm","过盈配合","g6 上偏差为正"],a:0,e:"g6 上偏差 −0.009 → 间隙配合。推杆导向用。"},
+{q:"电机拖动：步进失步三个主因？",o:["启动频率过高/惯量超限/衰减档过高","电压低/温度高/灰尘大","线松/地没接/屏蔽没做","背隙/爬行/共振"],a:0,e:"对策：加减速参数+低速验证+余量 8 倍。"},
+{q:"传感器：光电对射误触发首查？",o:["光路被异物/堆料遮挡","环境光太亮","工件颜色深","电压波动"],a:0,e:"对射式靠遮断触发——安装避开工件堆叠区。"},
+{q:"气动：挡气缸出口节流作用？",o:["伸出减速防工件弹出","排气加速","保压力","无作用"],a:0,e:"出口节流=排气侧节流→伸出慢→防弹出。"},
+{q:"PLC：状态机 vs 顺序逻辑本质？",o:["状态不可跳级 vs 可穿状态","更快","更短","不需定时器"],a:0,e:"CASE 语言层面杜绝跳级；顺序逻辑穿状态排障靠猜。"},
+{q:"电气控制：急停为什么常闭？",o:["断线=停机（故障安全）","更灵敏","更便宜","都一样"],a:0,e:"常闭：线断=信号消失=停机报警。"},
+{q:"机电一体化：节拍 4.6s 怎么算？",o:["0.5+2.3+1+0.3+0.5","8×0.6","60÷13","2×2.3"],a:0,e:"送料+输送+识别+分拣+复位加总。"},
+{q:"机器视觉：误识别第一排查方向？",o:["查光（80% 根因）","换相机","上深度学习","碰运气调阈值"],a:0,e:"光源亮度/反光/环境光先查——故障 B 教训。"},
+];
+const qb=document.getElementById("quizBox"); let ans=0,cor=0;
+QS.forEach((q,i)=>{
+  const d=document.createElement("div"); d.className="q";
+  let h=`<h3><i>Q${i+1}</i>${q.q}</h3><div class="opts">`;
+  q.o.forEach((o,oi)=>h+=`<button class="opt">${String.fromCharCode(65+oi)}. ${o}</button>`);
+  h+=`</div><div class="expl">✓ ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}<br>${q.e}</div>`;
+  d.innerHTML=h; qb.appendChild(d);
+  d.addEventListener("click",e=>{
+    const btn=e.target.closest(".opt"); if(!btn||btn.classList.contains("ok")||btn.classList.contains("no"))return;
+    const oi=[...d.querySelectorAll(".opt")].indexOf(btn);
+    d.querySelectorAll(".opt").forEach((o,k)=>{if(k===q.a)o.classList.add("ok");else if(k===oi)o.classList.add("no")});
+    d.querySelector(".expl").classList.add("show"); ans++; if(oi===q.a)cor++;
+    document.querySelector("#quiz").insertAdjacentHTML("afterbegin",
+      `<div style="display:none"></div>`);
+    const sib=[...document.querySelectorAll(".q")].indexOf(d);
+    if(!document.getElementById("qscore")){const s=document.createElement("div");s.id="qscore";
+      s.style.cssText="position:sticky;top:70px;text-align:center;color:var(--gold);font-weight:800;padding:8px";
+      document.getElementById("quiz").prepend(s);}
+    document.getElementById("qscore").textContent=`当前得分：${cor} / ${ans}`;
+  });
+});
+</script>
+</body>
+</html>
