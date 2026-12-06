@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学习进度看板 · 分拣线项目</title>
+<style>
+  body { margin:0; background:#0d1117; color:#c9d1d9; font-family:"Microsoft YaHei",sans-serif; padding:20px; }
+  h1 { font-size:20px; color:#58a6ff; }
+  .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:16px 0; }
+  .stage { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px; }
+  .stage h3 { margin:0 0 8px; font-size:14px; color:#e3b341; }
+  .lesson { font-size:12px; padding:3px 0; color:#8b949e; }
+  .lesson.done { color:#3fb950; }
+  .lesson.done::before { content:"✓ "; }
+  .lesson.now { color:#58a6ff; font-weight:bold; }
+  .lesson.now::before { content:"▶ "; }
+  .bar { height:8px; background:#21262d; border-radius:4px; margin-top:8px; overflow:hidden; }
+  .bar>i { display:block; height:100%; background:#3fb950; }
+  table { border-collapse:collapse; width:100%; font-size:13px; margin-top:10px; }
+  td,th { border:1px solid #30363d; padding:6px 10px; text-align:left; }
+  th { background:#161b22; color:#e3b341; }
+  .warn { color:#f85149; }
+  .ok { color:#3fb950; }
+</style>
+</head>
+<body>
+<h1>分拣线项目 · 学习进度看板（数据源：22-学习进度跟踪表）</h1>
+<div class="grid" id="stages"></div>
+<table id="matrix"></table>
+<p style="font-size:12px;color:#8b949e">用法：每周日归档后编辑本文件，把对应 lesson 的 class 换成 done/now。
+数据纪律：只写事实（做了没做），不写感想。</p>
+<script>
+"use strict";
+// ---- 数据区（每阶段末更新）----
+const stages = [
+  { name: "阶段一 方案图纸", week: "W1-2", pct: 25, lessons: [
+    ["第1课 电机选型", "now"], ["第2课 送料机构", ""], ["第3课 出图", ""], ["第4课 IO表", ""] ] },
+  { name: "阶段二 装配公差", week: "W3-4", pct: 0, lessons: [
+    ["第5课 公差配合", ""], ["第6课 装配顺序", ""], ["第7课 盘车联调", ""] ] },
+  { name: "阶段三 电气控制", week: "W5-7", pct: 0, lessons: [
+    ["第8课 接线", ""], ["第9课 PLC调试", ""], ["第10课 传感器", ""], ["第11课 变频器", ""] ] },
+  { name: "阶段四 系统联调", week: "W8-10", pct: 0, lessons: [
+    ["第12课 状态机", ""], ["第13课 HMI", ""], ["第14课 视觉", ""] ] },
+  { name: "阶段五 故障文档", week: "W11-12", pct: 0, lessons: [
+    ["第15课 故障注入", ""], ["第16课 报告", ""], ["第17课 公开化", ""] ] },
+];
+const courses = [
+  ["机械制图与CAD","□","□","□"], ["机械设计基础","□","□","□"], ["机械制造技术","□","□","□"],
+  ["机械精度设计","□","□","□"], ["电工电子技术","□","□","□"], ["电机与拖动","□","□","□"],
+  ["传感器与检测","□","□","□"], ["液压气压传动","□","□","□"], ["PLC应用技术","□","□","□"],
+  ["电气控制技术","□","□","□"], ["机电一体化系统","□","□","□"], ["数控技术","□","□","□"],
+  ["机器人技术","□","□","□"], ["C语言/单片机","□","□","□"], ["机器视觉","□","□","□"],
+  ["组态与HMI","□","□","□"],
+];
+// ---- 渲染 ----
+const stageBox = document.getElementById("stages");
+stages.forEach(s => {
+  const d = document.createElement("div"); d.className = "stage";
+  let h = `<h3>${s.name} <span style="color:#8b949e">(${s.week})</span></h3>`;
+  s.lessons.forEach(([n, st]) => {
+    const cls = st === "done" ? "done" : st === "now" ? "now" : "";
+    h += `<div class="lesson ${cls}">${n}</div>`;
+  });
+  h += `<div class="bar"><i style="width:${s.pct}%"></i></div>`;
+  d.innerHTML = h; stageBox.appendChild(d);
+});
+const mt = document.getElementById("matrix");
+let t = "<tr><th>课程</th><th>浅</th><th>中</th><th>深</th></tr>";
+courses.forEach(c => t += `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`);
+mt.innerHTML = t;
+</script>
+</body>
+</html>
