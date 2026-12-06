@@ -246,7 +246,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
 /* ===== 数字滚动 ===== */
 const nums=document.querySelectorAll(".stats .num");
-constnio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.t,small=el.querySelector("small");
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.t,small=el.querySelector("small");
   let cur=0;const tm=setInterval(()=>{cur+=target/45;if(cur>=target){cur=target;clearInterval(tm)}
     el.innerHTML=(target%1?cur.toFixed(2):Math.round(cur))+(small?small.outerHTML:"")},22);nio.unobserve(el)}),{threshold:.5});
 nums.forEach(n=>nio.observe(n));
