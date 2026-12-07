@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>12 PLC应用技术 · 天翼知识库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">天翼知识库<small>机械电子工程技术 · 19 门课</small></div>
+  <nav>
+    <a href="../index.html">← 首页</a>
+    <div class="group">力学与电路</div>
+    <a href="01-工程力学.html">01 工程力学</a>
+    <a href="02-电路分析.html">02 电路分析</a>
+    <a href="03-模拟电子技术.html">03 模拟电子技术</a>
+    <a href="04-数字电子技术.html">04 数字电子技术</a>
+    <div class="group">机械类</div>
+    <a href="05-机械制图与CAD.html">05 机械制图与 CAD</a>
+    <a href="06-机械设计基础.html">06 机械设计基础</a>
+    <a href="07-机械制造技术.html">07 机械制造技术</a>
+    <a href="08-机械精度设计.html">08 机械精度设计</a>
+    <div class="group">驱动与检测</div>
+    <a href="09-电机与拖动.html">09 电机与拖动</a>
+    <a href="10-传感器与检测.html">10 传感器与检测</a>
+    <a href="11-液压气压传动.html">11 液压气压传动</a>
+    <div class="group">控制类</div>
+    <a class="cur" href="12-PLC应用技术.html">12 PLC 应用技术</a>
+    <a href="13-电气控制技术.html">13 电气控制技术</a>
+    <a href="14-机电一体化系统.html">14 机电一体化系统</a>
+    <a href="15-数控技术.html">15 数控技术</a>
+    <a href="16-机器人技术.html">16 机器人技术</a>
+    <div class="group">计算与智能</div>
+    <a href="17-C语言与单片机.html">17 C 语言/单片机</a>
+    <a href="18-机器视觉.html">18 机器视觉</a>
+    <a href="19-组态与HMI.html">19 组态与 HMI</a>
+  </nav>
+  <div class="side-note">分拣线项目落点见每页末「项目结合」节</div>
+</aside>
+<main class="content">
+<div class="course-head">
+  <span class="tag">12</span><span class="tag">PLC 应用技术</span>
+  <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
+</div>
+
+<h2>一、教材依据</h2>
+<div class="textbook">
+<b>主教材</b>：西门子 S7-1200 官方培训教材 + 《PLC 应用技术》——机电专业控制核心课，64 学时。<br>
+<b>参考教材</b>：《PLC 原理及应用》、Codesys 编程手册。<br>
+<b>课程定位</b>：本课是"决策层"的理论与实操——把 10 号传感器的信号按逻辑处理，输出给 09/11 号执行器。项目里 S7-1200 六状态机源码、定时器、故障诊断子程序全在这门课。面试必问题最多的课：程序结构、状态机、定时器。
+</div>
+
+<h2>二、课程目标</h2>
+<ul>
+<li><b>知识目标</b>：掌握扫描周期三步（输入采样→程序执行→输出刷新）、位逻辑/定时器/计数器指令、状态机设计五步、结构化文本 CASE</li>
+<li><b>能力目标</b>：能独立编写状态机程序（TON/R_TRIG/CASE 熟练运用）、完成 PLC 硬件组态与 IO 表设计</li>
+<li><b>素养目标</b>：建立"报警独立通道"的工程观——故障不藏主流程，状态机卡哪一目了然</li>
+</ul>
+
+<h2>三、知识体系</h2>
+<table>
+<tr><th>章</th><th>节</th><th>知识点</th><th>标注</th></tr>
+<tr><td>第 1 章</td><td>PLC 概述</td><td>发展/结构/★扫描周期三步详解</td><td>★</td></tr>
+<tr><td>第 2 章</td><td>S7-1200 硬件</td><td>CPU 1212C/IO/PTO/PROFINET</td><td>▲</td></tr>
+<tr><td>第 3 章</td><td>位逻辑</td><td>常开常闭/置位复位/立即刷新</td><td>▲</td></tr>
+<tr><td>第 4 章</td><td>定时器</td><td>★TON/TOF/TP、时基格式 S5T#</td><td>★</td></tr>
+<tr><td>第 5 章</td><td>计数器与比较</td><td>CU/CD/R、比较指令</td><td>▲</td></tr>
+<tr><td>第 6 章</td><td>★状态机</td><td>顺序逻辑缺陷/设计五步/CASE 实现</td><td>★▲</td></tr>
+<tr><td>第 7 章</td><td>结构化文本</td><td>CASE/IF/FOR 语法</td><td>▲</td></tr>
+<tr><td>第 8 章</td><td>通信基础</td><td>PROFINET/Modbus TCP 概念</td><td>▲</td></tr>
+</table>
+
+<h2>四、核心理论精讲</h2>
+
+<h3>4.1 扫描周期：PLC 的"心跳"</h3>
+<p>PLC 不像计算机那样"事件驱动"，它按固定节奏循环执行程序——这个节奏叫<b>扫描周期</b>。每个周期三步：<b>输入采样</b>（读取所有输入点的当前值锁存到输入过程映像区）→<b>程序执行</b>（按梯形图从左到右、从上到下逐条执行）→<b>输出刷新</b>（把输出过程映像区的值写到物理输出点）。三步循环往复——这就是 PLC 的"心跳"。</p>
+<p>关键理解：程序里读到的 I0.0 是<b>本周期开头</b>锁存的值，不是实时值。如果传感器信号在周期中间变化，PLC 要等下一个周期才能看到——高速信号（&lt;扫描周期）要用中断或高速计数器处理。扫描周期一般 1-10ms，程序越长周期越长——所以 PLC 程序要精简，别在循环里干重活。</p>
+<div class="formula">扫描周期三步：输入采样 → 程序执行 → 输出刷新
+程序读到的 I 点 = 本周期开头的锁存值（非实时）
+高速信号（&lt;周期）用中断/高速计数器</div>
+
+<h3>4.2 位逻辑：梯形图的基本砖块</h3>
+<p>位逻辑是梯形图的基础：<b>常开触点</b>（I0.0 信号为 1 时导通）、<b>常闭触点</b>（NOT I0.7 信号为 0 时导通——急停常闭）、<b>线圈输出</b>（Q0.0 得电）。<b>置位/复位</b>（S/R）：S Q0.0 使 Q0.0 保持 1（自锁），R Q0.0 清零——比自锁触点更直观。<b>立即刷新</b>（I 指令）：绕过过程映像区直接读写物理点——用于要求实时性的场合（模拟量），但破坏扫描一致性，慎用。</p>
+<div class="formula">常开 I0.0：信号=1 导通　　常闭 NOT I0.7：信号=0 导通
+置位 S Q0.0（保持）/ 复位 R Q0.0（清零）
+立即刷新 I%Q0.0：直读物理点（破坏一致性，慎用）</div>
+
+<h3>4.3 定时器：TON/TOF/TP 三兄弟</h3>
+<p><b>TON 接通延时</b>：IN=1 开始计时，PT 时间到 Q=1——动作延时（送料气缸伸出 500ms）。<b>TOF 断开延时</b>：IN=0 开始计时——撤离延时（气缸缩回确认）。<b>TP 脉冲</b>：固定宽度输出脉冲。时基格式：<b>S5T#1s</b> 表示 1 秒（时基 100ms×系数 10 或直接写 S5T#2s）。定时器编号 T0-T255。</p>
+<p><b>TON 的铁律</b>：用毕必须 <b>IN:=0 复位</b>——不复位的话，下次进入状态定时器直接输出 Q=1（跳步）。这是新手最常见的 bug：状态机里 TON 没复位，流程乱跳。</p>
+<div class="formula">TON：IN=1 计时，PT 到 Q=1（动作延时）用毕 IN:=0 复位！
+TOF：IN=0 计时（撤离延时）　　TP：固定脉冲
+时基：S5T#500ms = 500ms　　编号 T0-T255</div>
+
+<h3>4.4 计数器与比较</h3>
+<p><b>计数器</b>：CU 加计数（脉冲上升沿 cnt+1）、CD 减计数、R 复位。编号 C0-C255。本项目分拣计数：每次分拣完成 cnt+1，满 50 件可触发报表。<b>比较指令</b>：== != &gt; &lt; &gt;= &lt;=——用于条件判断（cnt&gt;=50 报警）。数据类型：BOOL（位）/ INT（16 位整数）/ DINT（32 位）/ REAL（浮点）。</p>
+<div class="formula">CU：上升沿 cnt+1　　CD：下降沿 cnt−1　　R：复位
+比较：cnt &gt;= 50 → 触发事件
+类型：BOOL / INT / DINT / REAL</div>
+
+<h3>4.5 状态机：为什么不用顺序逻辑</h3>
+<p><b>顺序逻辑的缺陷</b>：if-else 顺序执行时，条件不满足就跳过——<b>状态可穿级</b>（上料没完成也能进输送），故障定位靠猜。状态机把全流程拆成离散状态（S0 待料/S1 上料/S2 输送/…），每个状态只干一件事，转移条件前置校验——<b>CASE 结构从语言层面杜绝跳级</b>：S1 没完成就不可能进 S2。</p>
+<p><b>状态机设计五步</b>：① 定义状态清单（本课六状态+报警）② 写转移条件（每个状态到下一状态的条件）③ 分配各状态动作（输出+定时器）④ 设计报警状态（满仓/急停独立通道）⑤ 复位逻辑（复位按钮上升沿回 S0）。</p>
+<div class="formula">顺序逻辑：状态可穿级，排障靠猜
+状态机：CASE 结构，状态不可跳级，卡哪一目了然
+设计五步：状态清单 → 转移条件 → 动作 → 报警 → 复位</div>
+
+<h3>4.6 六状态分拣机设计实例</h3>
+<p>S0 待料（等 I0.0 料仓有料）→ S1 上料（Q0.1 送料气缸伸出，TON 500ms）→ S2 输送（Q0.0 步进使能+PTO，等 I0.1 到位）→ S3 识别（等视觉结果 cls，2s 超时报警码 2）→ S4 分拣（CASE cls：1→Q0.2 / 2→Q0.3 / 3→Q0.4，TON 300ms）→ S5 复位（延时 500ms 回 S0）；S6 报警独立通道（满仓 I0.2-4 或急停 → Q0.5 蜂鸣器，等复位上升沿回 S0）。</p>
+<p>梯形图实现：每个状态一个中间继电器 M0.0-M0.6，当前状态线圈得电，转移时复位自己置位下一个。ST 实现：CASE state OF 0:… 1:… END_CASE——更简洁，本项目源码即此结构。</p>
+<div class="formula">S0 待料 → S1 上料（Q0.1, TON 500ms）→ S2 输送（Q0.0+PTO）
+→ S3 识别（等 cls，2s 超时报警）→ S4 分拣（CASE cls 挡气缸, TON 300ms）
+→ S5 复位 → S0；S6 报警独立通道（蜂鸣器 Q0.5）</div>
+
+<h3>4.7 结构化文本：批量逻辑的利器</h3>
+<p>梯形图擅长位逻辑与控制流，<b>结构化文本（ST）</b>擅长批量逻辑与数据处理。ST 语法：CASE（状态机核心——比梯形图置位复位法简洁）、IF/ELSE（条件分支）、FOR/WHILE（循环——慎用，扫描周期）。变量声明 VAR…END_VAR。函数功能块 FB：封装可复用逻辑（本项目故障诊断子程序即 FB）。分工原则：控制逻辑用梯形图（直观易查）、批量/算法用 ST（紧凑可读）。</p>
+<div class="formula">ST 核心：CASE state OF … END_CASE（状态机）
+IF/ELSE 条件 / FOR WHILE 循环（慎用）
+FB 封装复用逻辑　　分工：控制梯形图、批量 ST</div>
+
+<h3>4.8 通信基础：PROFINET 与 Modbus TCP</h3>
+<p><b>PROFINET</b>：工业以太网（西门子系），HMI/驱动器/分布式 IO 都用它——控制器与 IO 设备组态后即插即用。<b>Modbus TCP</b>：应用层协议（跨品牌通用），视觉程序发 PLC 用它——帧格式简单（功能码+数据），主从模式。选型：西门子生态用 PROFINET、跨品牌集成用 Modbus。</p>
+<div class="formula">PROFINET：工业以太网（西门子系，IO/HMI/驱动）
+Modbus TCP：跨品牌通用协议（视觉→PLC 通信）
+选型：同生态 PROFINET / 跨品牌 Modbus</div>
+
+<h2>五、典型例题</h2>
+<p><b>例 1</b>：扫描周期 5ms，传感器脉冲宽度 2ms，PLC 能捕获吗？——<b>不能</b>（2ms&lt;5ms，周期中间变化下周期才看到）。用高速计数器或中断捕获。</p>
+<p><b>例 2</b>：TON 定时器 S5T#500ms，IN=1 持续 3s，Q 何时为 1？——500ms 后 Q=1；IN 变 0 再变 1，Q 重新计时（未复位时 IN 持续 1，Q 保持 1——<b>这就是不复位的 bug</b>）。正确做法：进状态置 IN=1，出状态 IN=0。</p>
+<p><b>例 3</b>：状态机 S2 输送状态，10s 无到位信号报警。用什么指令？——S2 进时启动 TON 10s（I0.1 到来清定时器），定时器到时报警码 3+冻结。</p>
+<p><b>例 4</b>：视觉结果 cls（1/2/3）如何映射挡气缸？——CASE cls OF 1:Q0.2 2:Q0.3 3:Q0.4——编码映射防单 bit 干扰直接触发错误仓位。</p>
+<p><b>例 5</b>：复位按钮按住 3s 触发 3 次复位逻辑？——R_TRIG 上升沿（按住 3s 只有一个上升沿）——边沿触发保证一次。</p>
+
+<h2>六、课后作业</h2>
+<div class="hw-box">
+<ol>
+<li>画出六状态分拣机状态流转图（S0-S5+S6 报警）</li>
+<li>写 S1 上料状态的梯形图（Q0.1+TON 500ms+转移条件）</li>
+<li>为什么 TON 用毕要复位 IN？不复位什么现象？</li>
+<li>顺序逻辑（if-else）与状态机（CASE）的本质区别？</li>
+<li>扫描周期 10ms，脉冲 15ms 能否捕获？为什么？</li>
+<li>报警为什么要独立通道（不藏主流程）？</li>
+<li>用 ST 写六状态机骨架（CASE 结构）</li>
+<li>PROFINET 与 Modbus TCP 各适用什么场景？</li>
+<li>R_TRIG 与电平判断按钮的区别？</li>
+<li>设计"输送超时报警"子程序（输入：状态+到位信号；输出：报警码）</li>
+</ol>
+<div class="ans"><b>答案要点</b>：①S0→S1→S2→S3→S4→S5→S0，S6 满仓/急停独立 ②Q0.1 得电+TON(IN:=1,PT:=T#500ms)，I0.0 消失或 500ms 到回 S0 ③不复位→下次进状态 Q 直接 1（跳步）④顺序可穿级 vs CASE 不可跳级 ⑤能（15&gt;10）——但周期中段变化要下周期看到，要精确时基用定时器中断 ⑥报警藏主流程=排查找不到，独立通道=报警码定位锚点 ⑦CASE state OF 0:… 1:… END_VAR state ⑧PROFINET=西门子生态、Modbus=跨品牌 ⑨电平按住多次触发、R_TRIG 上升沿一次 ⑩TON 10s 无 I0.1→报警码 3。</div>
+</div>
+
+<h2>七、视频资源</h2>
+<div class="video-box">
+<div class="v"><i>▶ 1</i> S7-1200 入门完整（B站搜"1200 入门 完整"）<span class="kw">——跟一个 UP 主走完</span></div>
+<div class="v"><i>▶ 2</i> 定时器指令详解（B站搜"TON TOF 定时器"）<span class="kw">——三指令区别</span></div>
+<div class="v"><i>▶ 3</i> 状态机编程（B站搜"PLC 状态机 编程"）<span class="kw">——核心架构思维</span></div>
+<div class="v"><i>▶ 4</i> 结构化文本入门（B站搜"结构化文本 ST 入门"）<span class="kw">——CASE 语法</span></div>
+<div class="v"><i>▶ 5</i> PLC 调试实录（B站搜"PLC 调试 排故"）<span class="kw">——实战排查</span></div>
+</div>
+
+<h2>八、易错警示</h2>
+<div class="warn"><b>坑 1</b>：TON 忘了复位 IN → 下次进状态直接跳步（最高频 bug）。</div>
+<div class="warn"><b>坑 2</b>：报警藏主流程 → 排查找不到，独立通道。</div>
+<div class="warn"><b>坑 3</b>：强制输出驱真实负载调试 → 烧驱动器，只强制输入测输出。</div>
+<div class="warn"><b>坑 4</b>：R_TRIG 没每扫描调用 → 边沿漏检。</div>
+<div class="warn"><b>坑 5</b>：中断里干重活 → 主循环饥饿。</div>
+<div class="warn"><b>坑 6</b>：程序里读 I 点当实时值 → 周期锁存，高速信号用中断。</div>
+<div class="warn"><b>坑 7</b>：状态机写成顺序逻辑 → 状态穿级排障靠猜。</div>
+<div class="warn"><b>坑 8</b>：循环里干重活 → 扫描周期膨胀，实时性崩。</div>
+<div class="warn"><b>坑 9</b>：IO 表没冻结就开发 → 信号对不上返工。</div>
+<div class="warn"><b>坑 10</b>：梯形图与 ST 混用无分工 → 代码风格混乱难维护。</div>
+
+<h2>九、考点与面试</h2>
+<table>
+<tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
+<tr><td>扫描周期</td><td>原理</td><td>输入采样→程序执行→输出刷新，读到的是周期开头锁存值</td></tr>
+<tr><td>TON vs TOF</td><td>指令辨析</td><td>TON 信号在才计时，TOF 信号断才计时，用毕复位 IN</td></tr>
+<tr><td>状态机</td><td>架构设计</td><td>CASE 结构状态不可跳级，卡哪一目了然（vs 顺序逻辑穿状态）</td></tr>
+<tr><td>R_TRIG</td><td>按钮处理</td><td>上升沿单次触发——按住 3s 一次（电平会触发 3 次）</td></tr>
+<tr><td>报警独立通道</td><td>设计原则</td><td>蜂鸣器+报警码独立，排查有锚点</td></tr>
+<tr><td>强制功能</td><td>调试规范</td><td>只强制输入测输出，禁止强制输出驱真实负载</td></tr>
+</table>
+
+<div class="project-box">
+<h3>✦ 与分拣线项目结合（面试讲法）</h3>
+<ul>
+<li><span class="pill">04-PLC程序.md 状态机源码</span><span class="pill">41-指令速查卡</span><span class="pill">故障诊断子程序</span></li>
+<li>面试被问"你的程序结构"答："六状态 CASE 状态机——状态不可跳级，卡哪一目了然；TON 用毕复位；报警独立通道（报警码定位锚点）；10 项故障注入验证过。"</li>
+</ul>
+</div>
+</main>
+
+<div class="theme-switch" id="themeSwitch">
+  <span class="ts-label">🎨</span>
+  <button data-t="theme-paper" class="on"><span class="dot"></span>羊皮纸</button>
+  <button data-t="theme-green"><span class="dot"></span>护眼绿</button>
+  <button data-t="theme-sakura"><span class="dot"></span>樱花粉</button>
+  <button data-t="theme-ocean"><span class="dot"></span>海盐蓝</button>
+  <button data-t="theme-latte"><span class="dot"></span>拿铁棕</button>
+  <button data-t="theme-newsprint"><span class="dot"></span>复古报</button>
+  <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
+  <button data-t="theme-dark"><span class="dot"></span>深夜</button>
+</div>
+<script>
+"use strict";
+(function(){
+  const apply=t=>{document.body.className=document.body.className.replace(/theme-\w+/g,"").trim();
+    if(t!=="theme-paper"&&t!=="")document.body.classList.add(t);
+    document.querySelectorAll("#themeSwitch button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+    try{localStorage.setItem("mk-theme",t)}catch(e){}};
+  let t0="theme-paper";try{t0=localStorage.getItem("mk-theme")||"theme-paper"}catch(e){}
+  apply(t0);
+  document.querySelectorAll("#themeSwitch button").forEach(b=>b.onclick=()=>apply(b.dataset.t));
+})();
+</script>
+</body>
+</html>
