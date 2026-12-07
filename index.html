@@ -88,6 +88,12 @@ p.secdesc{color:var(--dim);font-size:14.5px;margin-bottom:36px}
 .course .head .tags{font-size:11.5px;color:var(--gold);text-align:right}
 .course .peek{padding:0 19px 17px;color:var(--dim);font-size:12.5px}
 .course .peek .f{background:var(--panel2);border-left:3px solid var(--acc);padding:6px 11px;font-family:Consolas,monospace;color:var(--gold);margin-top:8px;font-size:12px;border-radius:0 6px 6px 0}
+/* 简洁学习路径条 */
+.path-simple{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.path-simple .ps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--txt);transition:.3s;backdrop-filter:blur(8px);display:block}
+.path-simple .ps:hover{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 14px 34px var(--shadow)}
+.path-simple .ps b{display:block;font-size:15.5px;margin-bottom:4px}
+.path-simple .ps small{color:var(--dim);font-size:12.5px}
 .course .go{display:block;text-align:center;padding:10px;color:var(--acc2);font-size:13px;font-weight:700;border-top:1px solid var(--line);transition:.3s}
 .course:hover .go{background:rgba(61,122,79,.08)}
 .demo-frame{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(10px)}
@@ -139,51 +145,12 @@ footer b{color:var(--txt)}
     <div class="step" data-href="courses/12-PLC应用技术.html" title="点击进入 PLC 课程"><div class="ico">🚨</div><b>满仓停机</b><small>接近开关 · 报警独立通道</small></div>
   </div>
 
-  <h2 class="sec" style="margin-top:84px">学习路径 · <span>从这开始</span></h2>
-  <p class="secdesc">不知道从哪看起？按这条路径走：补课 → 动手 → 自测 → 求职。</p>
-  <div class="path">
-    <div class="p" data-href="#courses" title="点击跳到知识库">
-      <div class="circ">1</div><b>补课</b><br><small>19 门课知识库 · 卡哪点哪</small>
-      <div class="res"><b>📚 课程页内容</b><ul>
-        <li><i>·</i>教材依据（南工职大标准教材）</li>
-        <li><i>·</i>知识体系章-节 + 理论精讲带推导</li>
-        <li><i>·</i>典型例题 3-8 道（真实可算）</li>
-        <li><i>·</i>课后作业 5-13 题带答案要点</li>
-        <li><i>·</i>B站视频资源 + 易错警示 + 考点面试表</li>
-      </ul><a href="#courses">🚀 前往 19 门课知识库 →</a></div>
-    </div>
-    <div class="p" data-href="动手.html" title="点击进动手实验室">
-      <div class="circ">2</div><b>动手</b><br><small>采购 → 装配 → 接线 → 调试</small>
-      <div class="res"><b>🔧 动手项目（动手.html 完整清单）</b><ul>
-        <li><i>·</i>分拣产线（本项目）：¥2915 / 90 天 / 全栈</li>
-        <li><i>·</i>自平衡小车：¥300 / 30 天 / PID 实战</li>
-        <li><i>·</i>桌面机械臂：¥3000+ / 120 天 / 运动学</li>
-        <li><i>·</i>ESP32 物联网站：¥150 / 20 天 / 上云</li>
-        <li><i>·</i>STL 六个直接打印 + 开源出处表</li>
-      </ul><a href="动手.html">🚀 进动手实验室（6 个项目）→</a></div>
-    </div>
-    <div class="p" data-href="quiz.html" title="点击去自测">
-      <div class="circ">3</div><b>自测</b><br><small>学完就测，答错回炉</small>
-      <div class="res"><b>✅ 自测体系（quiz + 37/20/44 号文档）</b><ul>
-        <li><i>·</i>10 题快测：力学/电路/公差/电机/传感器…（本页 quiz.html）</li>
-        <li><i>·</i>每周自测卷：五阶段各 10 题闭卷 + 答案要点</li>
-        <li><i>·</i>阶段验收题库：15 题（老师批改用，已含答案）</li>
-        <li><i>·</i>面试模拟卷：项目深挖/压力测试/反问三轮</li>
-        <li><i>·</i>能力树：16 项能力勾选对照岗位</li>
-      </ul><a href="quiz.html">🚀 去做 10 题快测 →</a></div>
-    </div>
-    <div class="p" data-href="interview.html" title="点击去面试题库">
-      <div class="circ">4</div><b>求职</b><br><small>从简历到 offer</small>
-      <div class="res"><b>💼 求职包（23/26/54/56 号文档）</b><ul>
-        <li><i>·</i>自我介绍三版：30s / 1min / 3min 背熟稿</li>
-        <li><i>·</i>简历模板：集成商/设备厂/视觉三版本</li>
-        <li><i>·</i>20 题面试题库：项目/机械/电气/控制/复盘/深度</li>
-        <li><i>·</i>压力题预案：套件质疑/经验质疑/诚实应答</li>
-        <li><i>·</i>白板画图题：电路/状态机/机构/逻辑四题型</li>
-        <li><i>·</i>offer 谈判 + 入职 30-60-90 天目标</li>
-      </ul><a href="interview.html">🚀 去 20 题面试题库 →</a></div>
-    </div>
-    <div class="hint">点击任意卡片展开材料清单 · 再点跳转</div>
+  <h2 class="sec" style="margin-top:60px">学习路径 · <span>从这开始</span></h2>
+  <div class="path-simple">
+    <a class="ps" href="#courses"><b>📚 补课</b><small>19 门课知识库</small></a>
+    <a class="ps" href="动手.html"><b>🔧 动手</b><small>6 个动手项目</small></a>
+    <a class="ps" href="quiz.html"><b>✅ 自测</b><small>50 题学科题库</small></a>
+    <a class="ps" href="interview.html"><b>💼 求职</b><small>20 题面试题库</small></a>
   </div>
 </section>
 
