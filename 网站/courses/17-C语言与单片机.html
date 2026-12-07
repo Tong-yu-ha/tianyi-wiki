@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>17 C 语言与单片机 · 机电知识全典</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
+  <nav>
+    <a href="../index.html">← 课程总览</a>
+    <div class="group">力学与电路</div>
+    <a href="01-工程力学.html">01 工程力学</a>
+    <a href="02-电路分析.html">02 电路分析</a>
+    <a href="03-模拟电子技术.html">03 模拟电子技术</a>
+    <a href="04-数字电子技术.html">04 数字电子技术</a>
+    <div class="group">机械类</div>
+    <a href="05-机械制图与CAD.html">05 机械制图与 CAD</a>
+    <a href="06-机械设计基础.html">06 机械设计基础</a>
+    <a href="07-机械制造技术.html">07 机械制造技术</a>
+    <a href="08-机械精度设计.html">08 机械精度设计</a>
+    <div class="group">驱动与检测</div>
+    <a href="09-电机与拖动.html">09 电机与拖动</a>
+    <a href="10-传感器与检测.html">10 传感器与检测</a>
+    <a href="11-液压气压传动.html">11 液压气压传动</a>
+    <div class="group">控制类</div>
+    <a href="12-PLC应用技术.html">12 PLC 应用技术</a>
+    <a href="13-电气控制技术.html">13 电气控制技术</a>
+    <a href="14-机电一体化系统.html">14 机电一体化系统</a>
+    <a href="15-数控技术.html">15 数控技术</a>
+    <a href="16-机器人技术.html">16 机器人技术</a>
+    <div class="group">计算与智能</div>
+    <a href="17-C语言与单片机.html">17 C 语言/单片机</a>
+    <a href="18-机器视觉.html">18 机器视觉</a>
+    <a href="19-组态与HMI.html">19 组态与 HMI</a>
+  </nav>
+</aside>
+<main class="content">
+<div class="course-head">
+  <span class="tag">17</span><span class="tag">C 语言与单片机</span>
+  <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
+</div>
+
+<h2>一、课程概览</h2>
+<p>这门课是"给机电系统写大脑"的课：C 语言是嵌入式固件的母语，单片机（STM32）是执行载体。学完你能设计"帧协议"让上位机（视觉/PLC）与下位机（单片机）可靠对话——这正是 42 视觉程序骨架里视觉与 PLC 通信的核心。它与 04 数字电子（总线时序）、12 PLC（通信链路）互补，是 18 机器视觉与 19 HMI 的底层依赖。</p>
+
+<h2>二、知识体系</h2>
+<ul>
+  <li>★ C 基础：数据类型、指针概念、数组与字符串、函数指针</li>
+  <li>★ 单片机架构：寄存器模型、中断机制、定时器</li>
+  <li>★ 串口通信：UART 帧设计（帧头+长度+数据+校验）、波特率</li>
+  <li>▲ STM32 外设：PWM、ADC、IO 模式（推挽/开漏/浮空）</li>
+  <li>▲ 固件框架：main 循环 + 中断分离、状态机</li>
+  <li>▲ 通信可靠性：超时重传、CRC 校验、丢包处理</li>
+</ul>
+
+<h2>三、核心理论精讲</h2>
+<h3>3.1 C 语言基础（★指针概念）</h3>
+<p>指针是 C 的灵魂：变量存值，指针存地址。`int *p = &a;` 中 p 指向 a 的地址，`*p` 解引用取 a 的值。数组名退化为首元素指针，所以数组传参实际传的是指针——这也是数组越界不报错的根源。单片机上指针常用于寄存器映射：`#define GPIOA_ODR (*(volatile unsigned int *)0x48000014)`，直接读写硬件地址。</p>
+<div class="formula">指针：p = &a（取地址）；*p（解引用）；数组名 a == &a[0]（退化为指针）</div>
+
+<h3>3.2 单片机架构（★寄存器/中断/定时器）</h3>
+<p>单片机 = CPU + Flash + RAM + 外设，全部靠寄存器编程。启动流程：复位向量 → 时钟初始化 → GPIO/外设初始化 → main 循环。中断是"打断当前去干急事再回来"：外部引脚、定时器、串口都会触发中断服务函数（ISR），ISR 里只做标志位设置，重活放主循环。定时器用来产生周期任务（1ms 心跳）与 PWM。</p>
+<div class="formula">定时器计数频率 = APB 定时器时钟 / (预分频+1) / (ARR+1)；PWM 占空比 = CCR / (ARR+1)</div>
+
+<h3>3.3 串口通信（★帧设计核心）</h3>
+<p>UART 是最常用的单片机通信方式：TX/RX 两根线，异步串行。可靠性靠帧设计：帧头（0xAA 0x55 识别起始）+ 长度（数据字节数）+ 数据 + 校验（和校验或 CRC8）。接收端先等帧头，再按长度收数据，最后校验。仲裁：波特率必须两端一致（常见 115200），校验位可配（8N1/8E1）。</p>
+<div class="formula">帧结构：[帧头 AA 55][长度 L][数据 D0..D(L-1)][校验 = D0+…+D(L-1) mod 256]</div>
+
+<h3>3.4 STM32 外设（▲项目用到）</h3>
+<p>PWM 输出：定时器产生方波，占空比控制电机转速/舵机角度；ADC 输入：12 位精度读电位器/电压，需做滤波（滑动平均）；IO 模式：推挽输出（驱动 LED/蜂鸣器）、开漏输出（I2C/电平转换）、浮空输入（按键读取需上拉）。</p>
+
+<h3>3.5 固件框架（▲项目用到）</h3>
+<p>好固件 = main 循环（慢逻辑：状态机、协议解析）+ 中断（快事件：串口收字节、定时器 tick）。状态机把"等待→收到帧→解析→执行→回复"拆成明确状态，避免回调地狱。通信可靠性：超时（收帧 50ms 没结束就丢弃）、重传（ACK 机制）、校验失败重请求。</p>
+
+<h3>3.6 常见总线与选型（▲项目用到）</h3>
+<p>单片机对外通信不止串口：I²C（两线 SDA/SCL，慢但线少，接传感器 EEPROM）、SPI（四线全高速，接 Flash/ADC）、CAN（差分抗干扰，工业设备互联）、Modbus RTU（RS485 组网，PLC 常用）。选型口诀：板上短距用 SPI/I²C，线长抗干扰用 CAN/RS485，与 PLC 对话用 Modbus RTU/TCP。</p>
+<div class="formula">I²C: SCL 时钟 + SDA 数据，速率 100k/400k；SPI: MOSI/MISO/SCK/CS，速率可达数十 MHz</div>
+
+<h3>3.7 看门狗与固件可靠性（▲项目用到）</h3>
+<p>看门狗定时器（WDT）是固件的最后防线：主循环定期"喂狗"，若固件死循环超过阈值，硬件自动复位。配合心跳（每 1s 翻转 IO）可让上位机判断下位机死活。固件可靠性三件套：看门狗复位 + 心跳上报 + 关键参数掉电保存。</p>
+
+<h2>四、典型例题</h2>
+<p><b>题目：</b>设计串口帧解析函数：帧头 0xAA 0x55，长度 1 字节，和校验。写出解析逻辑并说明校验失败如何处理。</p>
+<p><b>解：</b>伪代码如下：</p>
+<pre>
+uint8_t buf[64]; uint8_t idx = 0; uint8_t state = WAIT_HEAD1;
+void on_rx(uint8_t b) {
+  switch (state) {
+    case WAIT_HEAD1: if (b==0xAA) state=WAIT_HEAD2; break;
+    case WAIT_HEAD2: if (b==0x55) { state=WAIT_LEN; idx=0; } else state=WAIT_HEAD1; break;
+    case WAIT_LEN:   len=b; buf[0]=b; state=(len>0)?WAIT_DATA:WAIT_CK; idx=1; break;
+    case WAIT_DATA:  buf[idx++]=b; if (idx==len) state=WAIT_CK; break;
+    case WAIT_CK: {
+      uint8_t sum=0; for(int i=0;i<len;i++) sum+=buf[i];
+      if (sum==b) { process(buf,len); state=WAIT_HEAD1; }
+      else { error_cnt++; state=WAIT_HEAD1; }  // 校验失败：丢弃+计数
+      break; }
+  }
+}
+</pre>
+<p>结论：状态机收帧，校验失败丢弃当前帧并计数，连续失败超阈值则上报通信故障。</p>
+
+<h2>五、易错警示</h2>
+<div class="warn">坑1：数组越界不报错——C 不检查边界，buf 写满会踩内存，必须手动判 len 上限（如 64）。</div>
+<div class="warn">坑2：波特率两端不一致——收到的全是乱码，先核对 8N1 与 115200，别急着改代码。</div>
+<div class="warn">坑3：中断里干重活——ISR 里做协议解析/打印会拖慢实时性，只置标志位，重活放主循环。</div>
+<div class="warn">坑4：volatile 缺失——编译器优化掉对寄存器/共享变量的读取，必须加 volatile 防缓存。</div>
+<div class="warn">坑5：帧头误判——数据里恰好出现 0xAA 0x55 会触发假帧头，需加"长度合理性"校验（len 超上限即丢弃）。</div>
+
+<h2>六、考点与面试</h2>
+<table>
+  <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
+  <tr><td>指针</td><td>写解引用/数组传参</td><td>指针存地址，数组退化为首元素指针</td></tr>
+  <tr><td>寄存器编程</td><td>写 GPIO 翻转</td><td>#define 映射地址 + volatile 直写</td></tr>
+  <tr><td>中断机制</td><td>问 ISR 原则</td><td>快标志慢主循环，ISR 只做置位</td></tr>
+  <tr><td>定时器</td><td>算 PWM 频率/占空比</td><td>f=clk/(PSC+1)/(ARR+1)，占空比=CCR/(ARR+1)</td></tr>
+  <tr><td>串口帧设计</td><td>设计帧结构</td><td>帧头+长度+数据+校验，状态机解析</td></tr>
+  <tr><td>固件框架</td><td>问架构</td><td>main 循环状态机 + 中断分离</td></tr>
+</table>
+
+<div class="project-box">
+<h3>✦ 与分拣线项目结合（面试讲法）</h3>
+<ul>
+  <li>本课知识在项目里的落点：<b>42-视觉程序骨架.md</b> 的串口帧——视觉 PC 与 PLC/单片机之间用"帧头+长度+数据+校验"协议传工件坐标，解析函数就是本课的串口帧解析。</li>
+  <li>面试被问"这门课你学到多深"时的答法："我能手写状态机串口解析器、能算定时器 PWM 参数、能讲中断与主循环分工，并且在项目里用这个帧协议让视觉坐标可靠下发到执行机构。"</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
