@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>02 电路分析 · 机电知识全典</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
+  <nav>
+    <a href="../index.html">← 课程总览</a>
+    <div class="group">力学与电路</div>
+    <a href="01-工程力学.html">01 工程力学</a>
+    <a href="02-电路分析.html">02 电路分析</a>
+    <a href="03-模拟电子技术.html">03 模拟电子技术</a>
+    <a href="04-数字电子技术.html">04 数字电子技术</a>
+    <div class="group">机械类</div>
+    <a href="05-机械制图与CAD.html">05 机械制图与 CAD</a>
+    <a href="06-机械设计基础.html">06 机械设计基础</a>
+    <a href="07-机械制造技术.html">07 机械制造技术</a>
+    <a href="08-机械精度设计.html">08 机械精度设计</a>
+    <div class="group">驱动与检测</div>
+    <a href="09-电机与拖动.html">09 电机与拖动</a>
+    <a href="10-传感器与检测.html">10 传感器与检测</a>
+    <a href="11-液压气压传动.html">11 液压气压传动</a>
+    <div class="group">控制类</div>
+    <a href="12-PLC应用技术.html">12 PLC 应用技术</a>
+    <a href="13-电气控制技术.html">13 电气控制技术</a>
+    <a href="14-机电一体化系统.html">14 机电一体化系统</a>
+    <a href="15-数控技术.html">15 数控技术</a>
+    <a href="16-机器人技术.html">16 机器人技术</a>
+    <div class="group">计算与智能</div>
+    <a href="17-C语言与单片机.html">17 C 语言/单片机</a>
+    <a href="18-机器视觉.html">18 机器视觉</a>
+    <a href="19-组态与HMI.html">19 组态与 HMI</a>
+  </nav>
+</aside>
+<main class="content">
+<div class="course-head">
+  <span class="tag">02</span><span class="tag">电路分析</span>
+  <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
+</div>
+
+<h2>一、课程概览</h2>
+<p>电路分析是所有电子技术课（03 模电、04 数电、13 电气控制）的基础。学完本课后，你能分析直流电路的电流电压分布、计算电容电感充放电暂态过程、理解交流有效值与阻抗概念。在分拣线项目中，24V 电源母线给 5 个传感器、PLC、继电器供电，需要精确计算总电流、线径和功耗，三要素法是分析传感器上电时 RC 充电曲线的核心工具。</p>
+
+<h2>二、知识体系</h2>
+<ul>
+  <li><b>电路基本概念</b> ★ 电流、电压、参考方向、功率 P=UI</li>
+  <li><b>直流电路分析</b> ★ 欧姆定律 U=IR、串并联等效、KCL/KVL 节点电压法/网孔电流法</li>
+  <li><b>电容</b> ▲ 电容 C=Q/U、储能 W=½CU²、串联 C<sub>eq</sub>=1/(Σ1/C<sub>i</sub>)、并联 C<sub>eq</sub>=ΣC<sub>i</sub></li>
+  <li><b>电感</b> ▲ 电感 L=ψ/I、储能 W=½LI²、串联 L<sub>eq</sub>=ΣL<sub>i</sub>、并联 1/L<sub>eq</sub>=Σ1/L<sub>i</sub></li>
+  <li><b>暂态分析</b> ★ 三要素法 f(t)=f(∞)+(f(0)-f(∞))e<sup>-t/τ</sup>、RC/RL 时间常数</li>
+  <li><b>交流基础</b> ★ 有效值、峰值、角频率 ω=2πf、阻抗 Z=R+jX</li>
+  <li><b>功率计算</b> ★ 有功 P=UIcosφ、无功 Q=UIsinφ、视在 S=UI、功率因数 cosφ</li>
+  <li><b>三相电路</b> ▲ 星形/三角形连接、线电压=√3×相电压、对称三相功率</li>
+  <li><b>受控源</b> ★ VCCS/CCCS/VCVS/CCVS、运算放大器模型中的受控源</li>
+  <li><b>网络定理</b> ★ 叠加定理、戴维南/诺顿等效、最大功率传输</li>
+</ul>
+
+<h2>三、核心理论精讲</h2>
+
+<h3>3.1 直流电路：欧姆定律与串并联</h3>
+<p>欧姆定律 U=IR 是电路分析的基石。串联电路电流相同、电压分配（U<sub>i</sub>=IR<sub>i</sub>）；并联电路电压相同、电流分配（I<sub>i</sub>=U/R<sub>i</sub>）。等效电阻：串联 R=ΣR<sub>i</sub>，并联 1/R=Σ1/R<sub>i</sub>。基尔霍夫定律是通用法则：KCL（节点电流代数和为零）和 KVL（回路电压代数和为零），可解任意复杂电路。</p>
+<div class="formula">U = I · R　（欧姆定律）</div>
+<div class="formula">P = U · I = I²R = U²/R　（功率三种形式）</div>
+
+<h3>3.2 电容：充放电与储能</h3>
+<p>电容是储能元件，充电时电流逐渐减小、电压按指数上升到电源电压；放电时电压按指数衰减。RC 电路时间常数 τ=RC，决定充放电速度：t=τ 时充电到 63.2%，t=5τ 视为充满。电容串联用于提高耐压（电压分配与电容成反比），并联用于增大容量。</p>
+<div class="formula">W = ½ · C · U²　（电容储能，单位焦耳）</div>
+<div class="formula">τ = R · C　（RC 时间常数，τ=RC 时充电到 63.2%）</div>
+
+<h3>3.3 电感：储能与磁能</h3>
+<p>电感储能于磁场中，W=½LI²。电感"通直流阻交流"（直流稳态时相当于短路），电容"隔直通交"。电感串联 L=ΣL<sub>i</sub>（理想无互感），并联 1/L=Σ1/L<sub>i</sub>。电感电流不能突变（否则产生无穷大电压），电容电压不能突变（否则产生无穷大电流）——这是暂态分析的物理根源。</p>
+<div class="formula">W = ½ · L · I²　（电感储能）</div>
+<div class="formula">u<sub>L</sub> = L · di/dt　（电感电压 = 电感 × 电流变化率）</div>
+
+<h3>3.4 暂态分析：三要素法</h3>
+<p>一阶 RC 或 RL 电路的零输入/零状态响应都可用三要素法统一写出：f(t)=f(∞)+(f(0<sup>-</sup>)-f(∞))e<sup>-t/τ</sup>。三个要素：初始值 f(0<sup>-</sup>)、稳态值 f(∞)、时间常数 τ。电容串联时 τ=R<sub>eq</sub>C<sub>eq</sub>，电感串联时 τ=L<sub>eq</sub>/R<sub>eq</sub>。三要素法省去解微分方程，直接写出任意时刻响应。</p>
+<div class="formula">f(t) = f(∞) + [f(0⁻) - f(∞)] · e<sup>-t/τ</sup>　（三要素法）</div>
+<div class="formula">τ = R<sub>eq</sub> · C<sub>eq</sub>　（RC 电路时间常数）</div>
+
+<h3>3.5 交流基础：有效值与阻抗</h3>
+<p>交流电压有效值 U=U<sub>m</sub>/√2（正弦波），与直流等效（同一电阻产生相同热功率）。阻抗 Z=R+jX，复阻抗的模 |Z|=√(R²+X²)，阻抗角 φ=arctan(X/R)。电容阻抗 X<sub>C</sub>=1/(ωC)（容抗随频率增大而减小），电感阻抗 X<sub>L</sub>=ωL（感抗随频率增大而增大）。RLC 串联谐振时 X<sub>L</sub>=X<sub>C</sub>，阻抗最小，纯电阻。</p>
+<div class="formula">U = U<sub>m</sub> / √2　（正弦交流有效值）</div>
+<div class="formula">Z = R + j(ωL - 1/ωC)　（RLC 串联复阻抗）</div>
+<div class="formula">X<sub>C</sub> = 1/(ωC)，X<sub>L</sub> = ωL　（容抗与感抗）</div>
+
+<h3>3.6 功率计算与功率因数</h3>
+<p>有功功率 P=UIcosφ（实际做功），无功功率 Q=UIsinφ（储能元件吞吐），视在功率 S=UI（总容量）。功率因数 cosφ=P/S，提高功率因数可减少线路损耗、节省电费。感性负载（电机）功率因数低，并联电容可补偿。星形连接：U<sub>线</sub>=√3·U<sub>相</sub>，I<sub>线</sub>=I<sub>相</sub>；三角形连接：U<sub>线</sub>=U<sub>相</sub>，I<sub>线</sub>=√3·I<sub>相</sub>。</p>
+<div class="formula">P = U·I·cosφ　（有功功率）</div>
+<div class="formula">S = √(P² + Q²)　（视在功率）</div>
+
+<h3>3.7 网络定理：戴维南与最大功率传输</h3>
+<p>戴维南定理把任意线性含源二端网络等效为一个电压源 U<sub>oc</sub> 串联电阻 R<sub>0</sub>（开路电压除以短路电流）。诺顿定理等效为电流源并联电阻。最大功率传输条件：负载电阻 R<sub>L</sub>=R<sub>0</sub> 时最大功率 P<sub>max</sub>=U<sub>oc</sub>²/(4R<sub>0</sub>)，此时效率仅 50%——匹配用于信号传输，电源供电不取匹配。叠加定理：多电源作用的响应等于各电源单独作用响应之和（电压源置零=短路，电流源置零=开路）。</p>
+<div class="formula">R<sub>0</sub> = U<sub>oc</sub> / I<sub>sc</sub>　（戴维南等效电阻 = 开路电压 / 短路电流）</div>
+<div class="formula">P<sub>max</sub> = U<sub>oc</sub>² / (4·R<sub>0</sub>)　（最大功率传输条件 R<sub>L</sub>=R<sub>0</sub>）</div>
+
+<h2>四、典型例题</h2>
+<h3>例题 1：24V 电源带 5 个传感器——线径与功耗计算</h3>
+<p><b>题目</b>：24V 直流母线给 5 个传感器供电，每个传感器工作电流 15 mA，求总电流、总功耗，并选线径（铜线，长度 3 m，允许压降 ≤0.5 V）。</p>
+<p><b>解</b>：</p>
+<p>① 总电流：I = 5 × 15 mA = 75 mA = 0.075 A</p>
+<div class="formula">P = U × I = 24 × 0.075 = 1.8 W</div>
+<p>② 线径选择：允许压降 ΔU=0.5 V，线路总长 L=2×3=6 m（往返）</p>
+<div class="formula">R<sub>max</sub> = ΔU / I = 0.5 / 0.075 = 6.67 Ω</div>
+<div class="formula">ρ<sub>Cu</sub> = 0.0175 Ω·mm²/m，A = ρL/R = 0.0175×6/6.67 = 0.0158 mm²</div>
+<p>③ 取标准线径 AWG24（0.205 mm²）或 0.2 mm² 线，实际压降 ΔU=I·ρL/A=0.075×0.0175×6/0.2=0.039 V，远满足。</p>
+<p><b>结论</b>：总电流 75 mA，功耗 1.8 W，选 0.2 mm² 铜线即可，压降仅 0.039 V。</p>
+
+<h3>例题 2：三要素法算 RC 充电</h3>
+<p><b>题目</b>：RC 串联电路，R=10 kΩ，C=100 μF，电源 U<sub>s</sub>=12 V，初始电容电压 0。求 t=0.5 s 时电容电压和电路电流。</p>
+<p><b>解</b>：</p>
+<p>① 时间常数：τ = R·C = 10000 × 100×10⁻⁶ = 1 s</p>
+<p>② 三要素：f(0⁻)=0，f(∞)=12 V，τ=1 s</p>
+<div class="formula">u<sub>C</sub>(t) = 12 + (0 - 12)·e<sup>-t/1</sup> = 12(1 - e<sup>-t</sup>) V</div>
+<div class="formula">u<sub>C</sub>(0.5) = 12(1 - e<sup>-0.5</sup>) = 12(1 - 0.6065) = 4.72 V</div>
+<div class="formula">i(t) = (U<sub>s</sub>/R)·e<sup>-t/τ</sup> = (12/10000)·e<sup>-0.5</sup> = 1.2×0.6065 = 0.728 mA</div>
+<p><b>结论</b>：t=0.5 s 时电容电压 4.72 V（充电到 39.3%），电流 0.728 mA（衰减到 60.7%）。</p>
+
+<h2>五、易错警示</h2>
+<div class="warn"><b>坑1：电容串联电压分配搞反</b> — 串联电容电压与电容成反比（U<sub>i</sub>=Q/C<sub>i</sub>），小电容分大电压，不是正比。防法：串联先算总电荷 Q=C<sub>eq</sub>U<sub>总</sub>，再 U<sub>i</sub>=Q/C<sub>i</sub>。</div>
+<div class="warn"><b>坑2：三要素法初始值取错</b> — f(0<sup>-</sup>) 是换路前瞬间值（电容电压、电感电流不能突变），不是稳态值。防法：画换路前后电路分别求 f(0<sup>-</sup>) 和 f(∞)。</div>
+<div class="warn"><b>坑3：有效值与峰值混淆</b> — 交流电压有效值 U=U<sub>m</sub>/√2，但功率计算用有效值（P=UI），不是峰值。防法：万用表测交流读数就是有效值，示波器读峰值。</div>
+<div class="warn"><b>坑4：线径压降只算单程</b> — 线路压降要算往返总长（2L），不是单程 L。防法：电源到负载再回到电源，电流走完整回路。</div>
+<div class="warn"><b>坑5：星三角线电压关系记反</b> — 星形 U<sub>线</sub>=√3·U<sub>相</sub>，三角形 U<sub>线</sub>=U<sub>相</sub>。防法：星形每相绕组接在线与零线之间，线电压跨两相故 √3 倍。</div>
+
+<h2>六、考点与面试</h2>
+<table>
+  <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
+  <tr><td>三要素法</td><td>公式+应用</td><td>f(t)=f(∞)+(f(0⁻)-f(∞))e<sup>-t/τ</sup>，三个要素：初值、稳态值、时间常数，适用于一阶 RC/RL</td></tr>
+  <tr><td>星三角连接</td><td>线相关系</td><td>星形 U<sub>线</sub>=√3U<sub>相</sub>、I<sub>线</sub>=I<sub>相</sub>；三角形 U<sub>线</sub>=U<sub>相</sub>、I<sub>线</sub>=√3I<sub>相</sub></td></tr>
+  <tr><td>电容储能</td><td>公式+应用</td><td>W=½CU²，串联提高耐压（小电容分大电压）、并联增大容量</td></tr>
+  <tr><td>功率因数</td><td>定义+提高方法</td><td>cosφ=P/S/S，感性负载低功率因数，并联电容补偿</td></tr>
+  <tr><td>KCL/KVL</td><td>应用</td><td>KCL 节点电流代数和为零，KVL 回路电压代数和为零，通用分析法</td></tr>
+  <tr><td>阻抗</td><td>复阻抗+谐振</td><td>Z=R+j(ωL-1/ωC)，RLC 串联谐振时 X<sub>L</sub>=X<sub>C</sub>，阻抗最小纯电阻</td></tr>
+</table>
+
+<div class="project-box">
+<h3>✦ 与分拣线项目结合（面试讲法）</h3>
+<ul>
+  <li><b>本课知识在项目里的落点</b>：03-电气设计.md 中 24V 母线电流计算——5 个传感器各 15 mA，总 75 mA，功耗 1.8 W。传感器上电时 RC 充电曲线用三要素法分析，确定去抖时间常数。PLC 输入滤波电容、继电器线圈续流二极管都涉及暂态分析。</li>
+  <li><b>面试被问"电路分析学到多深"时的答法</b>：我能用 KCL/KVL 解任意直流电路，用三要素法分析一阶 RC 暂态，理解交流有效值与阻抗。在分拣线项目中，我计算了 24V 母线总电流 75 mA 并选定了线径，用三要素法分析了传感器上电去抖时间。</li>
+  <li><b>延伸</b>：面试官问"为什么传感器要并联去抖电容"时说：机械开关抖动产生窄脉冲，RC 滤波把脉冲积分平滑，τ=RC 决定去抖时间，取 τ&gt;抖动时间即可。</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
