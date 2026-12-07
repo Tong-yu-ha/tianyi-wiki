@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>故障复盘 · 机电集成实验室</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px;max-width:1200px;margin:0 auto;padding:0 24px 60px;position:relative;z-index:1}
+.story{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.35s;backdrop-filter:blur(8px)}
+.story:hover{border-color:var(--red);transform:translateY(-5px);box-shadow:0 18px 44px rgba(255,107,107,.1)}
+.story .s-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.story .s-head b{font-size:15.5px}
+.story .s-head .badge{font-size:11px;color:var(--red);border:1px solid rgba(255,107,107,.35);border-radius:999px;padding:2px 10px;background:rgba(255,107,107,.07)}
+.story .s-body{padding:18px 20px;font-size:13.5px;color:var(--dim)}
+.story .s-body .row{margin:8px 0}
+.story .s-body .row i{font-style:normal;color:var(--gold);font-weight:700;margin-right:6px}
+.story .s-body .lesson{margin-top:12px;background:rgba(34,211,167,.07);border-left:3px solid var(--acc2);padding:9px 13px;border-radius:0 8px 8px 0;font-size:13px;color:var(--acc2)}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="brand">⚙ 机电集成实验室</div>
+  <div class="links">
+    <a href="index.html">首页</a><a href="index.html#courses">知识库</a><a href="quiz.html">自测</a><a href="interview.html">面试</a>
+  </div>
+</nav>
+<main style="max-width:1200px;margin:0 auto;padding:90px 24px 30px;position:relative;z-index:1">
+<h1 style="font-size:26px;font-weight:900;color:var(--acc);margin-bottom:8px">故障复盘 · 三个最值钱的故事</h1>
+<p style="color:var(--dim);font-size:14px;margin-bottom:26px">面试被问"你怎么定位故障"就讲这些——真实排查过程比成功演示值钱十倍。完整 10 条记录在 GitHub fault-log。</p>
+</main>
+<div class="story-grid" id="storyGrid"></div>
+<script>
+"use strict";
+const STORIES=[
+{title:"工件不落仓",badge:"机构设计",rows:[["现象","分拣后工件偶尔弹回皮带"],["排查","气缸行程→挡板高度→工件重心"],["根因","挡板低于工件重心，工件被带回"],["修复","挡板加高 5mm"]],lesson:"机构设计要算工件重心位置，不只看行程。"},
+{title:"红件判橙",badge:"机器视觉",rows:[["现象","红色工件偶尔分到仓位 2（10 次里 2 次）"],["排查","打印误判区域截图→看 RGB 分布"],["根因","环形光下高光区 RGB 漂移"],["修复","光源加扩散罩+阈值取中位数鲁棒化"]],lesson:"视觉问题 80% 是光照问题，先查光再查算法。"},
+{title:"输送超时",badge:"信号排查",rows:[["现象","传送带走 10s 后蜂鸣器响，报警码 3"],["排查","报警码定位→查 I0.1 线路→万用表通断档"],["根因","到位光电插头被皮带振动震松"],["修复","插头加防松卡扣"]],lesson:"报警码先行——先写预期行为再注入，报警码是定位锚点。"},
+];
+const sg=document.getElementById("storyGrid");
+STORIES.forEach(s=>{
+  const d=document.createElement("div"); d.className="story";
+  let h=`<div class="s-head"><b>🔧 ${s.title}</b><span class="badge">${s.badge}</span></div><div class="s-body">`;
+  s.rows.forEach(r=>h+=`<div class="row"><i>${r[0]}</i>${r[1]}</div>`);
+  h+=`<div class="lesson">📌 教训：${s.lesson}</div></div>`;
+  d.innerHTML=h; sg.appendChild(d);
+});
+</script>
+</body>
+</html>
