@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面试题库 · 机电集成实验室</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.iquiz{max-width:860px;margin:0 auto}
+.iq{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;backdrop-filter:blur(8px);transition:.3s}
+.iq.answered{border-color:rgba(34,211,167,.35)}
+.iq .iq-head{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer}
+.iq .iq-head .no{font-family:Consolas,monospace;color:var(--acc);font-weight:800;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;flex:none}
+.iq .iq-head .cat{font-size:11px;color:var(--gold);border:1px solid rgba(232,182,76,.3);border-radius:999px;padding:1px 10px;flex:none}
+.iq .iq-head b{font-size:14.5px;flex:1}
+.iq .iq-head .arrow{color:var(--dim);transition:.3s}
+.iq.answered .iq-head .arrow{transform:rotate(90deg);color:var(--acc2)}
+.iq .a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.3,1);font-size:13.5px;color:var(--dim);padding:0 20px}
+.iq.answered .a{max-height:300px;padding-bottom:16px}
+.iq .a::before{content:"💡 参考要点　";color:var(--acc2);font-weight:700}
+#iscore{position:sticky;top:74px;text-align:center;color:var(--gold);font-weight:800;padding:9px;border-radius:10px;background:rgba(232,182,76,.08);border:1px solid rgba(232,182,76,.25);margin-bottom:14px}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="brand">⚙ 机电集成实验室</div>
+  <div class="links">
+    <a href="index.html">首页</a><a href="index.html#courses">知识库</a><a href="quiz.html">自测</a><a href="stories.html">复盘</a>
+  </div>
+</nav>
+<main style="max-width:1200px;margin:0 auto;padding:90px 24px 60px;position:relative;z-index:1">
+<h1 style="font-size:26px;font-weight:900;color:var(--acc);margin-bottom:8px">面试题库 · 20 题实战</h1>
+<p style="color:var(--dim);font-size:14px;margin-bottom:26px">每题先自己答，再点开看参考要点。分类：项目 / 机械 / 电气 / 控制 / 复盘 / 深度 / 方法。</p>
+<div id="iscore" style="display:none">已答：0 / 20</div>
+<div class="iquiz" id="iqBox"></div>
+</main>
+<script>
+"use strict";
+const IQS=[
+{cat:"项目",q:"介绍一下你这个项目。",a:"桌面分拣产线：料仓上料→步进传送→视觉识别→三仓位分拣→满仓停机。挂上全部专业课；故障注入 10 项全过；GitHub 私有仓库+B站视频。要说成\"自学集成项目\"而不是\"课程设计\"。"},
+{cat:"项目",q:"为什么做这个项目？",a:"学校课浅→项目补深。每干一个模块暴露的欠账回看对应章节，知识点落到实物，不只是背过。"},
+{cat:"项目",q:"预算多少？哪里超支？",a:"≈3800。电气件一次买齐，机械件分批。超支项写真实经历最值钱。"},
+{cat:"机械",q:"送料机构行程怎么定的？",a:"工件 20mm+推出余量 5mm=25mm 有效行程；气缸 30mm 行程扣安装空间。"},
+{cat:"机械",q:"哪里用了 H7/g6？为什么？",a:"推杆与导向孔——间隙配合保证运动灵活又不大旷；滚筒轴与轴承位同理。"},
+{cat:"机械",q:"装配顺序为什么先里后外？",a:"避免后装件遮挡已装件操作空间；先调好的精度面最后装不被磕碰。"},
+{cat:"电气",q:"急停回路怎么设计？",a:"蘑菇头常闭串进主回路（硬件切断）+PLC 反馈 I0.7（软件感知）；复位自锁防误复位。"},
+{cat:"电气",q:"NPN/PNP 混用会怎样？",a:"公共端电平冲突，信号读反或读不到。统一选型+公共端分组是本项目规矩。"},
+{cat:"电气",q:"接线分色为什么重要？",a:"红24V+/黑0V/蓝信号/绿安全——排查时颜色就是文档；线号管=图纸。"},
+{cat:"控制",q:"程序结构是什么？为什么不用顺序逻辑？",a:"状态机六状态；CASE 结构语言层面杜绝状态跳级；顺序逻辑 if-else 大海会穿状态，故障定位靠猜。"},
+{cat:"控制",q:"节拍 8s 怎么算的？",a:"送料0.5+输送2.3+识别1+分拣0.3+复位0.5≈4.6s 加余量。"},
+{cat:"控制",q:"视觉超时报警怎么实现？",a:"S3 状态进定时器 2s 无结果→报警码 2+冻结状态机；排查：相机供电→光源→识别日志。"},
+{cat:"控制",q:"气缸动作超时怎么判断？",a:"定时器到时检查到位反馈→无反馈报警码 4；排查：气压→电磁阀→漏气。"},
+{cat:"复盘",q:"讲一个定位最快的故障。",a:"用 fault-log 真实记录：现象→假设→验证→根因。强调\"先查光路再查算法\"这类经验结论。"},
+{cat:"复盘",q:"满仓误报过一次怎么查的？",a:"接近开关被工件振动误触发→加 200ms 延时确认+调整安装位置。"},
+{cat:"深度",q:"步进丢步怎么保证不发生？",a:"保证不了——开环天生短板。做降风险：加减速参数、低速验证、余量 8 倍；真要 100% 保证升伺服闭环（升级方案已写）。"},
+{cat:"深度",q:"节拍要提到 3s 改哪里？",a:"输送段缩短/双工位并行；识别并行化；气缸动作压缩。诚实答\"结构改动大，二期做\"。"},
+{cat:"深度",q:"视觉换批相近颜色工件？",a:"HSV 空间重标定；加样本训练分类器；光照固定是前提。"},
+{cat:"方法",q:"学校学的够用吗？怎么补的？",a:"学校给定位、项目给深度；知识集成地图按课程挂模块；每个故障复盘都是补课证据。"},
+{cat:"方法",q:"自学最大的坑？",a:"真实坑——接线不分色返工/梯形图没注释自己看不懂/视觉光照没固定误判三天。坑说具体了比\"坚持不懈\"值钱十倍。"},
+];
+const ib=document.getElementById("iqBox"); let ians=0;
+const iscore=document.getElementById("iscore");
+IQS.forEach((q,i)=>{
+  const d=document.createElement("div"); d.className="iq";
+  d.innerHTML=`<div class="iq-head"><span class="no">Q${i+1}</span><span class="cat">${q.cat}</span><b>${q.q}</b><span class="arrow">▸</span></div><div class="a">${q.a}</div>`;
+  ib.appendChild(d);
+  d.querySelector(".iq-head").onclick=()=>{if(d.classList.contains("answered"))return;d.classList.add("answered");ians++;
+    iscore.style.display="block";iscore.textContent=`已答：${ians} / ${IQS.length}`};
+});
+</script>
+</html>
