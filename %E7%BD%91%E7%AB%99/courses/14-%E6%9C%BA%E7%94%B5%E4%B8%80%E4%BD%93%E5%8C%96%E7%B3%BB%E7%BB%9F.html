@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>14 机电一体化系统 · 天翼知识库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">天翼知识库<small>机械电子工程技术 · 19 门课</small></div>
+  <nav>
+    <a href="../index.html">← 首页</a>
+    <div class="group">力学与电路</div>
+    <a href="01-工程力学.html">01 工程力学</a>
+    <a href="02-电路分析.html">02 电路分析</a>
+    <a href="03-模拟电子技术.html">03 模拟电子技术</a>
+    <a href="04-数字电子技术.html">04 数字电子技术</a>
+    <div class="group">机械类</div>
+    <a href="05-机械制图与CAD.html">05 机械制图与 CAD</a>
+    <a href="06-机械设计基础.html">06 机械设计基础</a>
+    <a href="07-机械制造技术.html">07 机械制造技术</a>
+    <a href="08-机械精度设计.html">08 机械精度设计</a>
+    <div class="group">驱动与检测</div>
+    <a href="09-电机与拖动.html">09 电机与拖动</a>
+    <a href="10-传感器与检测.html">10 传感器与检测</a>
+    <a href="11-液压气压传动.html">11 液压气压传动</a>
+    <div class="group">控制类</div>
+    <a class="cur" href="14-机电一体化系统.html">14 机电一体化系统</a>
+    <a href="12-PLC应用技术.html">12 PLC 应用技术</a>
+    <a href="13-电气控制技术.html">13 电气控制技术</a>
+    <a href="15-数控技术.html">15 数控技术</a>
+    <a href="16-机器人技术.html">16 机器人技术</a>
+    <div class="group">计算与智能</div>
+    <a href="17-C语言与单片机.html">17 C 语言/单片机</a>
+    <a href="18-机器视觉.html">18 机器视觉</a>
+    <a href="19-组态与HMI.html">19 组态与 HMI</a>
+  </nav>
+  <div class="side-note">分拣线项目落点见每页末「项目结合」节</div>
+</aside>
+<main class="content">
+<div class="course-head">
+  <span class="tag">14</span><span class="tag">机电一体化系统</span>
+  <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
+</div>
+
+<h2>一、教材依据</h2>
+<div class="textbook">
+<b>主教材</b>：《机电一体化系统技术》（高等教育出版社）——机电专业核心集成课，64 学时。<br>
+<b>参考教材</b>：《机电一体化系统设计》《机电系统集成案例》、西门子 S7-1200 官方培训讲义。<br>
+<b>课程定位</b>：本课是全部专业课的"汇合层"——机械（05-08）、驱动（09-11）、控制（12-13）在此集成为一台完整机器。分拣线项目就是本课的实物作业。
+</div>
+
+<h2>二、课程目标</h2>
+<ul>
+<li><b>知识目标</b>：理解机电一体化三层架构（感知-决策-执行）；掌握时序设计、软硬联锁、故障注入方法论</li>
+<li><b>能力目标</b>：能把单门课知识集成为完整系统——需求分析→方案→详细设计→调试测试全流程</li>
+<li><b>素养目标</b>：建立工程系统观——单点失效不停机、故障可定位、文档即证据</li>
+</ul>
+
+<h2>三、知识体系</h2>
+<table>
+<tr><th>章</th><th>节</th><th>知识点</th><th>标注</th></tr>
+<tr><td>第 1 章 概论</td><td>1.1 概念与特征</td><td>机电一体化定义（机械+电子+信息三技术融合）</td><td>▲</td></tr>
+<tr><td></td><td>1.2 系统组成</td><td>★感知层：传感器/检测信号链</td><td>★▲</td></tr>
+<tr><td></td><td>1.3 系统组成</td><td>★决策层：控制器/逻辑/时序</td><td>★▲</td></tr>
+<tr><td></td><td>1.4 系统组成</td><td>★执行层：电机/气动/传动</td><td>★▲</td></tr>
+<tr><td>第 2 章 机械技术</td><td>2.1 传动系统</td><td>齿轮/同步带/丝杆选型（06/07 落点）</td><td>▲</td></tr>
+<tr><td></td><td>2.2 导向与精度</td><td>导轨/导向副/精度链（08 落点）</td><td>▲</td></tr>
+<tr><td>第 3 章 检测传感</td><td>3.1 传感器选型</td><td>光电/接近/编码器（10 落点）</td><td>▲</td></tr>
+<tr><td></td><td>3.2 信号调理</td><td>滤波/延时确认/抗干扰</td><td>★▲</td></tr>
+<tr><td>第 4 章 执行系统</td><td>4.1 驱动选型</td><td>步进/伺服/气缸（09/11 落点）</td><td>▲</td></tr>
+<tr><td>第 5 章 控制系统</td><td>5.1 时序设计</td><td>★节拍计算（各状态时间加总）</td><td>★▲</td></tr>
+<tr><td></td><td>5.2 软硬联锁</td><td>★程序互锁+硬件互锁双保险</td><td>★▲</td></tr>
+<tr><td></td><td>5.3 状态机架构</td><td>六状态机（12 落点）</td><td>★▲</td></tr>
+<tr><td>第 6 章 系统集成</td><td>6.1 集成流程</td><td>需求→方案→详细→调试（★方法论）</td><td>★▲</td></tr>
+<tr><td></td><td>6.2 测试分层</td><td>★L1 单元→L2 流程→L3 全流程→L4 故障注入</td><td>★▲</td></tr>
+<tr><td></td><td>6.3 故障诊断</td><td>★排查五步：现象→假设→验证→根因→复现</td><td>★▲</td></tr>
+</table>
+
+<h2>四、核心理论精讲</h2>
+
+<h3>4.1 三层架构（感知-决策-执行）</h3>
+<p>机电系统的骨架：感知层（传感器把物理量变电信号）→决策层（控制器按逻辑处理）→执行层（电机/气缸把电信号变机械动作）。三层之间靠 IO 表和时序咬合——分拣线：光电+接近（感知）→ S7-1200 状态机（决策）→ 步进+气缸（执行）。</p>
+<div class="formula">感知 → 决策 → 执行　　接口 = IO 表 + 时序 + 帧格式</div>
+
+<h3>4.2 时序设计与节拍</h3>
+<p>节拍=单件产出时间=各状态动作时间加总+余量。设计时序先画状态流转图，再给每个状态分配动作时间，最后加 50-100% 余量定目标——理论节拍是设计值，目标节拍是验收值。</p>
+<div class="formula">节拍 = Σ各状态时间　　本项目：0.5+2.3+1+0.3+0.5 = 4.6s（目标 8s）</div>
+
+<h3>4.3 软硬联锁</h3>
+<p>软联锁=程序里的互锁逻辑（状态机转移条件校验）；硬联锁=接触器辅助常闭触点串联（物理切断）。双保险的意义：程序 bug 有硬件兜底，触点熔结有程序报警——单点失效不停机。</p>
+
+<h3>4.4 故障注入方法论</h3>
+<p>机器在正常状态下永远暴露不了设计缺陷，故障注入=故意弄坏它。四原则：①一次只注入一个故障（多变量混淆归因）②注入前记录基线③预期行为先行（先写报警码再注入）④修复后复现验证（修好≠修对）。</p>
+<div class="formula">故障注入四原则：单变量 / 基线 / 预期先行 / 复现验证</div>
+
+<h3>4.5 测试分层</h3>
+<p>L1 单元（单传感器/气缸动作）→L2 流程（单流程跑通）→L3 全流程（连续 50 件）→L4 故障注入（10 项矩阵）。分层的好处：每层验收点清晰，L1 没过不进 L2，排查成本低一个量级。</p>
+
+<h2>五、典型例题</h2>
+<p><b>例 1：节拍计算</b>——送料 0.5s+输送 2.3s（0.34m÷0.15m/s）+识别 1s+分拣 0.3s+复位 0.5s=4.6s。目标 8s 含 74% 余量。哪段可压缩：输送段缩短、识别并行化。</p>
+<p><b>例 2：软硬联锁设计</b>——传送带正反转：软联锁=状态机转移条件校验（上料完成才进输送）；硬联锁=KM1/KM2 辅助常闭互锁。急停：硬件常闭串主回路+软件 I0.7 反馈双通道。</p>
+<p><b>例 3：故障注入项设计</b>——"断到位光电"：预期=S2 停留 10s→报警码 3；注入=拔 I0.1 插头；记录=现象/排查/根因/修复/复现七栏。</p>
+<p><b>例 4：测试分层排期</b>——L1（接线当天 8 项）→L2（PLC 分段调试）→L3（联调 50 件）→L4（故障注入 10 项）。每层过验收才进下一层。</p>
+
+<h2>六、课后作业</h2>
+<div class="hw-box">
+<ol>
+<li>给分拣线画三层架构图（感知/决策/执行各列 3 个部件）</li>
+<li>算节拍：送料 0.5+输送 2.3+识别 1+分拣 0.3+复位 0.5，目标余量 74%，验收目标是多少？</li>
+<li>设计一个软硬联锁场景（选正反转或急停），说明软联锁和硬联锁各是什么</li>
+<li>设计 3 个故障注入项（信号类/动力类/机械类各一），每项写预期行为</li>
+<li>排 L1-L4 测试分层表：每层 3 个验收点</li>
+<li>说明为什么故障注入要"一次只注入一个"（归因逻辑）</li>
+<li>报警码先行原则为什么重要（定位锚点逻辑）</li>
+<li>修复后为什么要复现验证（修好≠修对的判据）</li>
+<li>设计一个双工位并行方案（节拍压到 3s 的改动点）</li>
+<li>写系统集成流程（需求→方案→详细→调试四步，每步产出物）</li>
+</ol>
+<div class="ans"><b>答案要点</b>：①三层=感知（光电/接近/相机）+决策（PLC 状态机）+执行（步进/气缸）②8s（4.6×1.74）③软=程序转移条件校验，硬=接触器常闭串联；急停双通道④信号类=断光电（报警码3）、动力类=断驱动器 24V（报警码3）、机械类=堵转（报警码3）⑤L1=IO 逐点、L2=单流程、L3=50 件连续、L4=10 项注入⑥多变量混淆归因，修对也不知哪个起效⑦报警码是定位锚点，先写预期再注入⑧复现验证排除偶然⑨输送段缩短+识别并行+双工位⑩四步产出=指标表/方案文档/图纸源码/测试报告。</div>
+</div>
+
+<h2>七、视频资源</h2>
+<div class="video-box">
+<div class="v"><i>▶ 1</i> 机电一体化系统概论（B站搜"机电一体化 概论 系统组成"）<span class="kw">——三层架构建立全局观</span></div>
+<div class="v"><i>▶ 2</i> 机电系统集成案例（B站搜"机电一体化 集成 案例"）<span class="kw">——真实项目全流程</span></div>
+<div class="v"><i>▶ 3</i> 设备调试实录（B站搜"设备调试 排故 实录"）<span class="kw">——最值钱一类，看真实排查</span></div>
+<div class="v"><i>▶ 4</i> 节拍与时序设计（B站搜"产线 节拍 时序设计"）<span class="kw">——时序思维建立</span></div>
+<div class="v"><i>▶ 5</i> 故障注入测试（B站搜"故障注入 测试 设备"）<span class="kw">——方法论落地</span></div>
+</div>
+
+<h2>八、易错警示</h2>
+<div class="warn"><b>坑 1</b>：软硬联锁只做一边——程序互锁没硬件互锁，触点熔结照样正反同时通。</div>
+<div class="warn"><b>坑 2</b>：故障注入一次两个——多变量混淆归因，修对了也不知对在哪。</div>
+<div class="warn"><b>坑 3</b>：报警码不先行——注入前没写预期行为，报警出来不知对不对。</div>
+<div class="warn"><b>坑 4</b>：测试不分层——L1 单元没过就联调，逻辑错+接线错双线作战。</div>
+<div class="warn"><b>坑 5</b>：排查不记录——复盘变传说，下次同样问题重新踩。</div>
+<div class="warn"><b>坑 6</b>：节拍只算理论不加余量——理论 4.6s 当验收标准，现场一抖就挂。</div>
+<div class="warn"><b>坑 7</b>：修复不复现——修好≠修对，同类故障可能还有。</div>
+<div class="warn"><b>坑 8</b>：集成流程跳步——需求没对齐就画图，方案推翻返工。</div>
+
+<h2>九、考点与面试</h2>
+<table>
+<tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
+<tr><td>三层架构</td><td>系统描述</td><td>感知-决策-执行，接口=IO 表+时序+帧格式</td></tr>
+<tr><td>节拍计算</td><td>时序设计</td><td>各状态加总+余量，理论 4.6s 目标 8s</td></tr>
+<tr><td>软硬联锁</td><td>安全设计</td><td>程序互锁+硬件互锁双保险，单点失效不停机</td></tr>
+<tr><td>故障注入</td><td>测试方法论</td><td>四原则：单变量/基线/预期先行/复现验证</td></tr>
+<tr><td>排查五步</td><td>排故</td><td>现象→假设→验证→根因→复现验证</td></tr>
+<tr><td>测试分层</td><td>排期</td><td>L1 单元→L2 流程→L3 全流程→L4 注入，每层验收才进下一层</td></tr>
+</table>
+
+<div class="project-box">
+<h3>✦ 与分拣线项目结合（面试讲法）</h3>
+<ul>
+<li><span class="pill">07 故障注入矩阵</span><span class="pill">10 项全过</span><span class="pill">53 调试日志</span><span class="pill">排查五步法</span></li>
+<li>面试被问"你的系统怎么保证可靠"答："三层架构+软硬双联锁+10 项故障注入全过+排查五步法——可靠性是设计出来的，不是撞出来的。"</li>
+</ul>
+</div>
+</main>
+
+<div class="theme-switch" id="themeSwitch">
+  <span class="ts-label">🎨</span>
+  <button data-t="theme-paper" class="on"><span class="dot"></span>羊皮纸</button>
+  <button data-t="theme-green"><span class="dot"></span>护眼绿</button>
+  <button data-t="theme-sakura"><span class="dot"></span>樱花粉</button>
+  <button data-t="theme-ocean"><span class="dot"></span>海盐蓝</button>
+  <button data-t="theme-latte"><span class="dot"></span>拿铁棕</button>
+  <button data-t="theme-newsprint"><span class="dot"></span>复古报</button>
+  <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
+  <button data-t="theme-dark"><span class="dot"></span>深夜</button>
+</div>
+<script>
+"use strict";
+(function(){
+  const apply=t=>{document.body.className=document.body.className.replace(/theme-\w+/g,"").trim();
+    if(t!=="theme-paper"&&t!=="")document.body.classList.add(t);
+    document.querySelectorAll("#themeSwitch button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+    try{localStorage.setItem("mk-theme",t)}catch(e){}};
+  let t0="theme-paper";try{t0=localStorage.getItem("mk-theme")||"theme-paper"}catch(e){}
+  apply(t0);
+  document.querySelectorAll("#themeSwitch button").forEach(b=>b.onclick=()=>apply(b.dataset.t));
+})();
+</script>
+</body>
+</html>
