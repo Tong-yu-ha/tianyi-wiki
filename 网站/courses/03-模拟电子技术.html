@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>03 模拟电子技术 · 机电知识全典</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
+  <nav>
+    <a href="../index.html">← 课程总览</a>
+    <div class="group">力学与电路</div>
+    <a href="01-工程力学.html">01 工程力学</a>
+    <a href="02-电路分析.html">02 电路分析</a>
+    <a href="03-模拟电子技术.html">03 模拟电子技术</a>
+    <a href="04-数字电子技术.html">04 数字电子技术</a>
+    <div class="group">机械类</div>
+    <a href="05-机械制图与CAD.html">05 机械制图与 CAD</a>
+    <a href="06-机械设计基础.html">06 机械设计基础</a>
+    <a href="07-机械制造技术.html">07 机械制造技术</a>
+    <a href="08-机械精度设计.html">08 机械精度设计</a>
+    <div class="group">驱动与检测</div>
+    <a href="09-电机与拖动.html">09 电机与拖动</a>
+    <a href="10-传感器与检测.html">10 传感器与检测</a>
+    <a href="11-液压气压传动.html">11 液压气压传动</a>
+    <div class="group">控制类</div>
+    <a href="12-PLC应用技术.html">12 PLC 应用技术</a>
+    <a href="13-电气控制技术.html">13 电气控制技术</a>
+    <a href="14-机电一体化系统.html">14 机电一体化系统</a>
+    <a href="15-数控技术.html">15 数控技术</a>
+    <a href="16-机器人技术.html">16 机器人技术</a>
+    <div class="group">计算与智能</div>
+    <a href="17-C语言与单片机.html">17 C 语言/单片机</a>
+    <a href="18-机器视觉.html">18 机器视觉</a>
+    <a href="19-组态与HMI.html">19 组态与 HMI</a>
+  </nav>
+</aside>
+<main class="content">
+<div class="course-head">
+  <span class="tag">03</span><span class="tag">模拟电子技术</span>
+  <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
+</div>
+
+<h2>一、课程概览</h2>
+<p>模拟电子技术是传感器信号调理和功率驱动的"翻译官"——它把微弱的传感器信号放大到 ADC 可识别的电平，把控制信号放大到能驱动继电器、电机、气缸的程度。学完本课后，你能设计三极管开关电路驱动继电器、用运放做信号放大与比较、用整流滤波把交流变直流、用 LM2576 做降压稳压。在分拣线项目中，光耦隔离、传感器信号放大、24V 电源稳压、继电器驱动板都是模电的直接应用。</p>
+
+<h2>二、知识体系</h2>
+<ul>
+  <li><b>半导体基础</b> ★ PN 结单向导电、二极管伏安特性、硅管导通 0.7V/锗管 0.3V</li>
+  <li><b>三极管</b> ★ 三个工作区（放大/饱和/截止）、三个管脚（e/b/c）、电流放大 β=I<sub>c</sub>/I<sub>b</sub></li>
+  <li><b>三极管开关应用</b> ▲ 基极限流电阻、饱和条件 I<sub>b</sub>&gt;I<sub>c(sat)</sub>/β、续流二极管</li>
+  <li><b>场效应管</b> ▲ MOSFET 电压控制、栅极电容、开关速度</li>
+  <li><b>运算放大器</b> ★ 虚短虚断、理想运放特性、同相/反相放大、加法/减法/积分/比较器</li>
+  <li><b>整流滤波</b> ★ 桥式整流、电容滤波纹波、变压器降压</li>
+  <li><b>稳压二极管</b> ▲ 稳压原理、限流电阻、稳压范围</li>
+  <li><b>线性稳压与开关稳压</b> ★ LM7805、LM2576 buck 概念、效率对比</li>
+  <li><b>光耦</b> ▲ 光电隔离、隔离电压、驱动能力</li>
+  <li><b>反馈放大电路</b> ★ 负反馈提高稳定性、正反馈产生振荡、深度负反馈条件</li>
+  <li><b>功率放大</b> ▲ OTL/OCL/BTL、甲类/乙类/甲乙类、效率与失真</li>
+</ul>
+
+<h2>三、核心理论精讲</h2>
+
+<h3>3.1 三极管：三个工作区与开关应用</h3>
+<p>三极管（BJT）是电流控制器件，三个管脚 e（发射极）、b（基极）、c（集电极）。三个工作区：截止区（UBE&lt;0.7V，I<sub>b</sub>=0，I<sub>c</sub>≈0，截止）、放大区（UBE≈0.7V，I<sub>c</sub>=βI<sub>b</sub>，线性放大）、饱和区（I<sub>b</sub>足够大使 U<sub>CE</sub>&lt;0.3V，I<sub>c</sub>不再随 I<sub>b</sub>增大而增大，饱和导通）。做开关时工作在截止和饱和两区之间。饱和条件：I<sub>b</sub> ≥ I<sub>c(sat)</sub>/β，实际取 2~3 倍余量确保深饱和。</p>
+<div class="formula">I<sub>c</sub> = β · I<sub>b</sub>　（放大区电流关系，β=I<sub>c</sub>/I<sub>b</sub>）</div>
+<div class="formula">R<sub>b</sub> = (U<sub>in</sub> - 0.7) / I<sub>b</sub>　（基极限流电阻）</div>
+<div class="formula">I<sub>b(sat)</sub> = I<sub>c(sat)</sub> / β　（饱和基极电流，需 2~3 倍余量）</div>
+
+<h3>3.2 运算放大器：虚短虚断</h3>
+<p>理想运放有两大特性：虚短（U<sub>+</sub>=U<sub>-</sub>，因为开环增益 A→∞）、虚断（I<sub>+</sub>=I<sub>-</sub>=0，因为输入阻抗无穷大）。这两个假设是分析运放电路的核心。同相放大：U<sub>o</sub>=(1+R<sub>f</sub>/R<sub>1</sub>)U<sub>i</sub>；反相放大：U<sub>o</sub>=-(R<sub>f</sub>/R<sub>1</sub>)U<sub>i</sub>。比较器：运放开环，U<sub>+</sub>&gt;U<sub>-</sub> 输出高，否则输出低。加法电路：多个输入通过电阻叠加到反相端。</p>
+<div class="formula">U<sub>o</sub> = (1 + R<sub>f</sub>/R<sub>1</sub>) · U<sub>i</sub>　（同相放大）</div>
+<div class="formula">U<sub>o</sub> = -(R<sub>f</sub>/R<sub>1</sub>) · U<sub>i</sub>　（反相放大）</div>
+<div class="formula">U<sub>+</sub> = U<sub>-</sub>，I<sub>+</sub> = I<sub>-</sub> = 0　（虚短虚断）</div>
+
+<h3>3.3 整流滤波：桥式整流与纹波</h3>
+<p>桥式整流用 4 个二极管把交流变脉动直流，4 个二极管每次两个导通、两个截止。电容滤波在整流后并联大电容，电容充电到峰值、放电给负载，纹波电压 ΔU=I/(fC)（f 为纹波频率，桥式整流为 100 Hz）。变压器降压后整流滤波得到直流，再经稳压得到稳定输出。纹波系数越小越好，C 越大纹波越小但体积大。</p>
+<div class="formula">U<sub>DC</sub> ≈ U<sub>2</sub> - 2U<sub>D</sub>　（桥式整流输出，U<sub>2</sub> 为次级有效值，U<sub>D</sub>≈0.7V）</div>
+<div class="formula">ΔU = I / (f · C)　（电容滤波纹波，f=100Hz 桥式）</div>
+
+<h3>3.4 稳压二极管与稳压电路</h3>
+<p>稳压二极管工作在反向击穿区，反向电压基本不随电流变化。稳压电路：稳压管与限流电阻串联，稳压管两端电压即为稳压值 V<sub>Z</sub>。限流电阻 R=(U<sub>in</sub>-V<sub>Z</sub>)/I<sub>R</sub>，I<sub>R</sub> 需大于稳压管最小工作电流。稳压范围受输入电压和负载电流限制。线性稳压（如 LM7805）效率低（η=U<sub>out</sub>/U<sub>in</sub>），开关稳压（如 LM2576）效率高（η≈90%）。</p>
+<div class="formula">R = (U<sub>in</sub> - V<sub>Z</sub>) / I<sub>R</sub>　（稳压管限流电阻）</div>
+<div class="formula">η<sub>线性</sub> = U<sub>out</sub> / U<sub>in</sub>　（线性稳压效率）</div>
+
+<h3>3.5 LM2576 buck 降压概念</h3>
+<p>LM2576 是集成降压型开关稳压器（buck），内部含开关管、续流二极管、误差放大器。输入电压高时（如 24V→5V），线性稳压效率仅 21%，buck 开关稳压效率可达 85~90%。buck 电路工作原理：开关管导通时电感储能、负载由电感供电；关断时电感通过续流二极管续流。输出电压由占空比 D 决定：U<sub>out</sub>=D·U<sub>in</sub>。LM2576 固定输出 5V/12V 版本无需反馈电阻，自适应版本需外接反馈分压电阻。</p>
+<div class="formula">U<sub>out</sub> = D · U<sub>in</sub>　（buck 占空比决定输出）</div>
+<div class="formula">η<sub>buck</sub> ≈ 85%~90%　（开关稳压效率，远高于线性）</div>
+
+<h3>3.6 反馈放大电路</h3>
+<p>负反馈使放大电路增益降低但稳定性、带宽、输入输出阻抗全面改善。深度负反馈条件下闭环增益 A<sub>f</sub>≈1/F（F 为反馈系数），与开环增益 A 几乎无关。负反馈四种组态：电压串联（同相输入）、电压并联（反相输入）、电流串联、电流并联。正反馈用于振荡器（巴克豪森准则 |AF|=1 且相移 2nπ）。</p>
+<div class="formula">A<sub>f</sub> = A / (1 + A·F)　（负反馈闭环增益）</div>
+<div class="formula">A<sub>f</sub> ≈ 1/F　（深度负反馈，A·F≫1）</div>
+
+<h3>3.7 功率放大电路</h3>
+<p>功率放大管工作在开关或线性区，甲类效率≤50%（最大），乙类推挽效率≤78.5%（理论），甲乙类折中。OTL 无输出电容（耦合电容），OCL 无输出变压器，BTL 双端推挽。功率管需散热器，p<sub>CM</sub>≥P<sub>d</sub>/R<sub>th</sub>。热敏电阻温度补偿防止静态电流漂移。</p>
+<div class="formula">η<sub>甲类</sub> ≤ 50%，η<sub>乙类推挽</sub> ≤ 78.5%　（功放效率上限）</div>
+
+<h2>四、典型例题</h2>
+<h3>例题 1：三极管开关驱动继电器——基极限流电阻计算</h3>
+<p><b>题目</b>：用 NPN 三极管（8050，β=100）驱动 24V 继电器线圈（线圈电阻 240 Ω，功耗 2.4 W），控制信号为 5V 单片机输出。求基极限流电阻 R<sub>b</sub>（取饱和余量 2 倍）。</p>
+<p><b>解</b>：</p>
+<p>① 集电极电流：I<sub>c(sat)</sub> = U<sub>CC</sub>/R<sub>线圈</sub> = 24/240 = 100 mA</p>
+<p>② 饱和基极电流：I<sub>b(sat)</sub> = I<sub>c(sat)</sub>/β = 100/100 = 1 mA</p>
+<p>③ 取 2 倍余量：I<sub>b</sub> = 2 × 1 = 2 mA</p>
+<div class="formula">R<sub>b</sub> = (U<sub>in</sub> - 0.7) / I<sub>b</sub> = (5 - 0.7) / 2mA = 4.3 / 0.002 = 2150 Ω</div>
+<p>④ 取标准值 2.2 kΩ。实际 I<sub>b</sub> = 4.3/2200 = 1.95 mA，β<sub>实际</sub> = 100/1.95 ≈ 51，深饱和。</p>
+<p>⑤ 续流二极管：与线圈并联 1N4007，继电器关断时线圈感性电流续流，保护三极管。</p>
+<p><b>结论</b>：R<sub>b</sub>=2.2 kΩ，续流二极管 1N4007 并联线圈。</p>
+
+<h3>例题 2：光耦驱动电路设计</h3>
+<p><b>题目</b>：设计光耦隔离电路，输入 5V 单片机信号，输出驱动 12V 继电器（线圈 240 Ω，I<sub>c</sub>=50 mA）。光耦 4N35（CTR=50%），求输入侧限流电阻和输出侧三极管基极电阻。</p>
+<p><b>解</b>：</p>
+<p>① 输入侧：LED 正向压降 1.2V，5V 驱动，取 LED 电流 10 mA</p>
+<div class="formula">R<sub>LED</sub> = (5 - 1.2) / 10mA = 3.8 / 0.01 = 380 Ω，取 390 Ω</div>
+<p>② 输出侧：光耦输出电流 = CTR × I<sub>LED</sub> = 50% × 10 mA = 5 mA</p>
+<p>③ 驱动三极管基极：I<sub>b</sub> = 5 mA，驱动 50 mA 继电器需 β=10（饱和余量 2 倍，β=100 时 I<sub>b</sub>=1 mA，5 mA 足够）</p>
+<p>④ 三极管 8050 基极电阻：R<sub>b</sub> = (12 - 0.7)/5mA = 2260 Ω，取 2.2 kΩ</p>
+<p><b>结论</b>：输入 390 Ω，输出三极管 2.2 kΩ，光耦实现电气隔离，隔离电压可达 5000V。</p>
+
+<h2>五、易错警示</h2>
+<div class="warn"><b>坑1：三极管饱和条件算错</b> — 饱和不是 I<sub>b</sub>=I<sub>c</sub>/β 就够了，要乘 2~3 倍余量确保深饱和（U<sub>CE(sat)</sub>&lt;0.3V）。防法：I<sub>b</sub>=2×I<sub>c(sat)</sub>/β。</div>
+<div class="warn"><b>坑2：基极电阻忘算三极管压降</b> — R<sub>b</sub>=(U<sub>in</sub>-0.7)/I<sub>b</sub>，0.7V 是 BE 结压降，不是 0。防法：硅管 U<sub>BE</sub>≈0.7V，锗管 0.3V。</div>
+<div class="warn"><b>坑3：运放虚短路用错</b> — 虚短 U<sub>+</sub>=U<sub>-</sub> 仅在负反馈（闭环）时成立，开环比较器不能用虚短。防法：比较器是开环，直接比较 U<sub>+</sub> 与 U<sub>-</sub>。</div>
+<div class="warn"><b>坑4：续流二极管方向接反</b> — 续流二极管与感性负载并联，正向（阳极接地、阴极接 VCC），关断时续流。接反则短路烧毁。防法：二极管阴极接电源正极，阳极接地。</div>
+<div class="warn"><b>坑5：LM2576 输入电压超范围</b> — LM2576 最大输入 40V（TO-220 封装），24V 输入 OK，但需加输入电容和续流二极管（自举），否则启动失败。防法：按 datasheet 外围电路接线。</div>
+
+<h2>六、考点与面试</h2>
+<table>
+  <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
+  <tr><td>三极管三个工作区</td><td>定义+条件</td><td>截止（UBE&lt;0.7V，I<sub>c</sub>≈0）、放大（I<sub>c</sub>=βI<sub>b</sub>）、饱和（U<sub>CE</sub>&lt;0.3V，I<sub>b</sub>≥2I<sub>c</sub>/β）</td></tr>
+  <tr><td>运放虚短虚断</td><td>条件+应用</td><td>负反馈闭环下虚短（U<sub>+</sub>=U<sub>-</sub>）和虚断（I<sub>+</sub>=I<sub>-</sub>=0），开环比较器不能用虚短</td></tr>
+  <tr><td>整流滤波</td><td>原理+纹波</td><td>桥式整流 4 二极管，电容滤波纹波 ΔU=I/(fC)，f=100Hz</td></tr>
+  <tr><td>线性 vs 开关稳压</td><td>效率+应用</td><td>线性 η=U<sub>out</sub>/U<sub>in</sub>（低），开关 buck η≈85-90%（高），压差大用开关</td></tr>
+  <tr><td>光耦</td><td>原理+应用</td><td>LED→光电→光敏，电气隔离，隔离电压数千伏，CTR=输出/输入电流比</td></tr>
+  <tr><td>续流二极管</td><td>作用+接法</td><td>感性负载并联二极管，关断时续流保护开关管，阴极接 VCC 阳极接地</td></tr>
+</table>
+
+<div class="project-box">
+<h3>✦ 与分拣线项目结合（面试讲法）</h3>
+<ul>
+  <li><b>本课知识在项目里的落点</b>：传感器信号调理——光电传感器输出微弱信号，用运放同相放大 10 倍到 ADC 可识别电平；继电器驱动板——三极管 8050 驱动 24V 继电器，基极限流电阻 2.2 kΩ，续流二极管 1N4007；光耦隔离——PLC 输出与外部 24V 电路隔离，光耦 4N35；24V 电源——LM2576 buck 从开关电源 48V 降压到 24V，效率 90%。</li>
+  <li><b>面试被问"模电学到多深"时的答法</b>：我能设计三极管开关电路（算基极限流电阻、饱和余量、续流二极管），用运放做信号放大和比较，理解整流滤波和 buck 稳压。在分拣线项目中，我设计了光耦隔离电路，用运放把传感器信号放大到 ADC 电平，用 LM2576 做 24V 稳压电源。</li>
+  <li><b>延伸</b>：面试官问"为什么用光耦不用继电器隔离"时说：光耦无机械触点、寿命长、速度快（μs 级），继电器有触点磨损和电弧，但光耦隔离电压低（数千伏）且只能传数字信号。</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
