@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学科题库 · 天翼知识库</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.filter-bar .lab{font-size:13px;color:var(--dim);margin-right:4px}
+.fbtn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer;transition:.22s}
+.fbtn:hover{border-color:var(--acc);transform:translateY(-2px)}
+.fbtn.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+#searchBox{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:999px;padding:7px 16px;font-size:13px;width:220px;outline:none;transition:.25s}
+#searchBox:focus{border-color:var(--acc);width:280px}
+.qbank{max-width:900px;margin:0 auto}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;transition:.3s;backdrop-filter:blur(8px)}
+.q.answered{border-color:rgba(34,211,167,.35)}
+.q h3{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q h3 i{font-style:normal;color:var(--acc);font-family:Consolas,monospace}
+.q h3 .subj{font-size:11px;border-radius:999px;padding:1px 10px;background:rgba(79,140,255,.1);color:var(--acc);border:1px solid rgba(79,140,255,.3)}
+.q .opts{display:grid;gap:8px;margin-top:10px}
+.q .opt{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 14px;cursor:pointer;font-size:13.5px;transition:.2s;text-align:left;color:var(--txt)}
+.q .opt:hover{border-color:var(--acc);transform:translateX(4px)}
+.q .opt.ok{border-color:var(--acc2);background:rgba(34,211,167,.1);color:var(--acc2);animation:pop .35s}
+.q .opt.no{border-color:var(--red);background:rgba(255,107,107,.08);color:var(--red);animation:shake .35s}
+@keyframes pop{0%{transform:scale(.97)}55%{transform:scale(1.02)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q .expl{display:none;margin-top:10px;font-size:12.8px;color:var(--dim);background:var(--panel2);border-left:3px solid var(--gold);padding:9px 13px;border-radius:0 8px 8px 0}
+.q .expl.show{display:block;animation:logIn .4s}
+@keyframes logIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+#stats{position:sticky;top:74px;text-align:center;font-weight:800;padding:9px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px;font-size:13.5px}
+.empty{text-align:center;color:var(--dim);padding:40px;font-size:14px}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="brand">⚙ 天翼知识库 · 学科题库</div>
+  <div class="links">
+    <a href="index.html">首页</a><a href="index.html#courses">知识库</a><a href="动手.html">动手</a><a href="quiz.html" style="color:var(--acc2);font-weight:700">自测</a><a href="interview.html">面试</a>
+  </div>
+</nav>
+<main class="content" style="max-width:980px;margin:0 auto;padding:70px 20px 60px;position:relative;z-index:1">
+<h1 style="font-size:26px;font-weight:900;color:var(--acc);margin-bottom:6px">学科题库 · 50 题检索</h1>
+<p style="color:var(--dim);font-size:13.5px;margin:0 0 4px">按学科筛选 + 关键词搜索，答完自动判分。答错的题回知识库对应课程页补课。</p>
+<div class="filter-bar">
+  <span class="lab">学科：</span>
+  <button class="fbtn on" data-s="全部">全部</button>
+  <button class="fbtn" data-s="力学">力学</button>
+  <button class="fbtn" data-s="电路">电路</button>
+  <button class="fbtn" data-s="电子">电子</button>
+  <button class="fbtn" data-s="机械">机械</button>
+  <button class="fbtn" data-s="电机">电机</button>
+  <button class="fbtn" data-s="传感">传感</button>
+  <button class="fbtn" data-s="气动">气动</button>
+  <button class="fbtn" data-s="控制">控制</button>
+  <button class="fbtn" data-s="视觉">视觉</button>
+  <button class="fbtn" data-s="综合">综合</button>
+  <input id="searchBox" placeholder="🔍 关键词搜索（如：公差、状态机）">
+</div>
+<div id="stats">共 50 题 · 已答 0 · 正确 0</div>
+<div class="qbank" id="qbank"></div>
+</main>
+<script>
+"use strict";
+const QS=[
+// 力学 6 题
+{subj:"力学",q:"工程力学：推杆受压应力公式？",o:["σ=F/A（力除面积）","σ=F×A","σ=E×ε","σ=My/I"],a:0,e:"σ=F/A：应力=力/面积。安全系数 1.5 起步校核。→ 01 工程力学"},
+{subj:"力学",q:"扭转剪应力沿半径如何分布？",o:["线性分布，轴心最大","线性分布，轴心为零表面最大","均匀分布","抛物线分布"],a:1,e:"τ=Tρ/Ip：轴心为零、表面最大——空心轴效率高。→ 01"},
+{subj:"力学",q:"胡克定律适用条件？",o:["弹性段内（σ≤σe）","任何应力段","塑性段","断裂后"],a:0,e:"σ=Eε 只在弹性段成立——超过比例极限就失效。→ 01"},
+{subj:"力学",q:"细长压杆（λ>100）先校核什么？",o:["强度","稳定性（欧拉失稳）","硬度","刚度"],a:1,e:"细长件失稳先于强度破坏——先欧拉公式查临界力。→ 01"},
+{subj:"力学",q:"安全系数静载一般取？",o:["1.0","1.5-2.0","3.0-5.0","10"],a:1,e:"静载 1.5-2.0，冲击/疲劳 2.0-3.0。→ 01"},
+{subj:"力学",q:"阶梯轴根部为什么要放大应力？",o:["应力集中","热变形","装配误差","材料不均"],a:0,e:"截面突变处应力集中，按疲劳系数放大 2-3 倍校核。→ 01"},
+// 电路 6 题
+{subj:"电路",q:"RC 三要素法的三要素是？",o:["初始值/时间常数/稳态值","电阻/电容/电感","电压/电流/功率","幅频/相频/带宽"],a:0,e:"f(t)=f∞+(f0−f∞)e^(−t/τ)。→ 02 电路分析"},
+{subj:"电路",q:"24V 带 5 个 15mA 传感器+PLC 20mA+蜂鸣器 30mA，电源选多大？",o:["24V/0.5A","24V/1A 起","24V/0.1A","48V/1A"],a:1,e:"总电流 125mA，×1.5 余量选 24V/1A（60W）。→ 02"},
+{subj:"电路",q:"电容充电电流如何变化？",o:["按指数衰减","恒定不变","线性增大","先增后减"],a:0,e:"充电电流 i=(U/R)e^(−t/RC) 指数衰减。→ 02"},
+{subj:"电路",q:"星三角转换 Y→Δ 时等效电阻？",o:["×3","÷3","不变","×9"],a:0,e:"Y→Δ 电阻乘 3——分母别忘。→ 02"},
+{subj:"电路",q:"KCL 内容？",o:["节点电流代数和为零","回路电压和为零","功率守恒","能量守恒"],a:0,e:"流入=流出——网络化简骨架。→ 02"},
+{subj:"电路",q:"交流有效值与峰值关系？",o:["峰值/√2","峰值×√2","相等","峰值/2"],a:0,e:"220V 是有效值，峰值 311V——算功率用有效值。→ 02"},
+// 电子 5 题
+{subj:"电子",q:"三极管做开关时工作在？",o:["饱和-截止区","放大区","截止-放大区","饱和-放大区"],a:0,e:"开关应用：饱和=通、截止=断；放大区才做信号放大。→ 03 模电"},
+{subj:"电子",q:"运放虚短虚断的前提？",o:["负反馈闭环","开环","正反馈","任何情况"],a:0,e:"虚短虚断只在负反馈闭环成立——开环不适用。→ 03"},
+{subj:"电子",q:"基极限流电阻 Rb 计算公式？",o:["(U−0.7)/Ib","U×Ib","U/Ib","0.7×Ib"],a:0,e:"Rb=(U−0.7)/Ib，漏算=三极管饱和失效。→ 03"},
+{subj:"电子",q:"桥式整流后纹波电压 ΔU≈？",o:["I/(fC)","I×fC","fC/I","I×f/C"],a:0,e:"ΔU≈I_load/(f×C)——电容按纹波要求反推。→ 03"},
+{subj:"电子",q:"D 触发器特性表？",o:["Q(n+1)=D（上升沿）","Q(n+1)=Qn","Q(n+1)=0","异步变化"],a:0,e:"CLK 上升沿采样 D 存入 Q。→ 04 数电"},
+// 机械 7 题
+{subj:"机械",q:"H7/g6 是什么配合？间隙范围？",o:["间隙配合 0.009~0.047mm","过盈配合","过渡配合","g6 上偏差为正"],a:0,e:"g6 上偏差 −0.009 → 间隙配合。→ 08 精度设计"},
+{subj:"机械",q:"国标默认基孔制的理由？",o:["孔加工难轴易调","孔便宜","轴难加工","历史原因"],a:0,e:"镗刀规格少（孔难），车磨易调（轴易）——固定孔变轴成本最低。→ 08"},
+{subj:"机械",q:"3D 打印件孔类收缩补偿加多少？",o:["+0.2~0.3mm","−0.2mm","不加","+2mm"],a:0,e:"PETG 收缩补偿 +0.2mm。→ 07/14 制造"},
+{subj:"机械",q:"公差链封闭环=？",o:["设计要求（同轴度）","组成环","补偿环","加工误差"],a:0,e:"封闭环=设计要求，组成环=各段误差。→ 07 制造"},
+{subj:"机械",q:"同步带轮传动比 i=40/20=？",o:["2（滚筒转速减半扭矩加倍）","0.5","40","20"],a:0,e:"i=z₂/z₁=2——步进 1432rpm→滚筒 716rpm 减半。→ 06 机械设计"},
+{subj:"机械",q:"连杆机构死点怎么办？",o:["加飞轮避死点","加大杆件","改材料","加润滑"],a:0,e:"死点=从动件不能驱动主动——加飞轮或改双曲柄。→ 06"},
+{subj:"机械",q:"公差带图解画法？",o:["孔带在上轴带在下，间隙=带间隙","轴带在上","两带重合","只看数值"],a:0,e:"孔带 H7 在上、轴带 g6 在下——间隙=带间隙。→ 08"},
+// 电机 5 题
+{subj:"电机",q:"步进失步三个主因？",o:["启动频率过高/惯量超限/衰减档过高","电压低","温度高","灰尘大"],a:0,e:"对策：加减速参数+低速验证+余量 8 倍。→ 09 电机"},
+{subj:"电机",q:"57 步进选型：负载扭矩 0.09N·m 余量？",o:["8 倍以上（1.2N·m 额定）","2 倍","刚好够","10 倍"],a:0,e:"安全扭矩 0.135 → 1.2N·m 余量 8 倍。→ 09"},
+{subj:"电机",q:"伺服三闭环嵌套顺序？",o:["电流-速度-位置（内到外）","位置-速度-电流","速度-位置-电流","无顺序"],a:0,e:"电流环最快（内）→速度→位置（外），带宽递减。→ 09"},
+{subj:"电机",q:"细分越高越好？",o:["不是——细分高扭矩衰减 30%+","越高越好","细分无影响","只影响噪音"],a:0,e:"4 细分是本项目平衡选择。→ 09"},
+{subj:"电机",q:"PTO 频率 f=v×k，k=6366 脉冲/m，v=0.15m/s → f=？",o:["≈955Hz","955rpm","63Hz","9550Hz"],a:0,e:"f=0.15×6366≈955Hz。→ 04/15 数控"},
+// 传感 5 题
+{subj:"传感",q:"光电对射误触发首查？",o:["光路被异物/堆料遮挡","环境光","工件颜色","电压"],a:0,e:"对射靠遮断触发——安装避开工件堆叠区。→ 10 传感"},
+{subj:"传感",q:"编码器 A/B 相差 90° 作用？",o:["辨方向+4 倍频","提高精度 2 倍","省线","降噪"],a:0,e:"90° 辨向、4 倍频提分辨率；Z 相每转一脉冲做原点。→ 10"},
+{subj:"传感",q:"信号抖动对策？",o:["延时确认 50-200ms","加大电压","换传感器","加屏蔽"],a:0,e:"延时确认滤波——接近开关振动误触发就靠它。→ 10"},
+{subj:"传感",q:"NPN 与 PNP 区别？",o:["NPN 拉低（负极公共）/PNP 拉高","无区别","NPN 更快","PNP 更准"],a:0,e:"公共端电平冲突——统一选型+分组。→ 10"},
+{subj:"传感",q:"接近开关检测铁与铝距离？",o:["铁 4mm/铝 1.5mm（不同）","相同","铝更远","铁更近一半"],a:0,e:"电感式按材质定安装距离。→ 10"},
+// 气动 5 题
+{subj:"气动",q:"挡气缸出口节流作用？",o:["伸出减速防工件弹出","排气加速","保压力","无作用"],a:0,e:"出口节流=排气侧节流→伸出慢→防弹出。→ 11 气动"},
+{subj:"气动",q:"气源三件套顺序？",o:["过滤-减压-油雾（不可反）","油雾-过滤-减压","任意","减压-油雾-过滤"],a:0,e:"顺序不可反——油雾器在最后不然油凝滤芯。→ 11"},
+{subj:"气动",q:"缸径 20mm 工作压力 0.4MPa 推力？",o:["≈126N","≈20N","≈1260N","≈12.6N"],a:0,e:"F=ΔP×πD²/4=400000×0.000314=126N。→ 11"},
+{subj:"气动",q:"五通二控电磁阀？",o:["两位五通两个电控口","三位五通","两位四通","单电控"],a:0,e:"两位五通、两个电控口——接反动作反。→ 11"},
+{subj:"气动",q:"气缸计算用表压还是工作压力？",o:["工作压力 0.4MPa","表压 0.7MPa","大气压","任意"],a:0,e:"用工作压力——表压算推力虚高。→ 11"},
+// 控制 6 题
+{subj:"控制",q:"状态机 vs 顺序逻辑本质？",o:["状态不可跳级 vs 可穿状态","更快","更短","不需定时器"],a:0,e:"CASE 语言层面杜绝跳级。→ 12 PLC"},
+{subj:"控制",q:"TON 用完必须？",o:["复位 IN:=0","不用管","重新赋值","删除"],a:0,e:"不复位→下次进状态直接跳步。→ 12"},
+{subj:"控制",q:"R_TRIG 用途？",o:["上升沿单次触发（按钮）","延时","计数","翻转"],a:0,e:"按住 3s 只触发一次逻辑。→ 12"},
+{subj:"控制",q:"急停为什么必须常闭？",o:["断线=停机（故障安全）","更灵敏","更便宜","都一样"],a:0,e:"常闭：线断=信号消失=停机报警。→ 13 电气"},
+{subj:"控制",q:"软硬联锁都要因为？",o:["程序错有硬件兜底/触点熔结有程序报警","双保险好看","老师要求","规范规定"],a:0,e:"单点失效不停机。→ 14 机电一体化"},
+{subj:"控制",q:"节拍 4.6s 怎么算？",o:["0.5+2.3+1+0.3+0.5","8×0.6","60÷13","2×2.3"],a:0,e:"送料+输送+识别+分拣+复位。→ 14"},
+// 视觉 3 题
+{subj:"视觉",q:"误识别第一排查方向？",o:["查光（80% 根因）","换相机","上深度学习","碰运气"],a:0,e:"光源亮度/反光/环境光先查。→ 18 视觉"},
+{subj:"视觉",q:"视野公式？",o:["2h·tan(θ/2)","h×θ","2h×θ","h/tan(θ)"],a:0,e:"高度换宽度——安装设计核心公式。→ 18"},
+{subj:"视觉",q:"HSV 比 RGB 阈值强在哪？",o:["色相分离光照变化","更精确","更快","更简单"],a:0,e:"明暗变 H 不变——鲁棒。→ 18"},
+// 综合 2 题
+{subj:"综合",q:"故障注入一次只注一个因为？",o:["多变量混淆归因","省时间","规范","没必要"],a:0,e:"修对了也不知对在哪。→ 14"},
+{subj:"综合",q:"排查五步顺序？",o:["现象→假设→验证→根因→复现","根因→现象","验证→现象","现象→修复"],a:0,e:"复现验证=修好≠修对。→ 14"},
+];
+const bank=document.getElementById("qbank");
+const stats=document.getElementById("stats");
+let curSubj="全部", kw="", ans=0, cor=0;
+function render(){
+  bank.innerHTML="";
+  const list=QS.filter(q=>(curSubj==="全部"||q.subj.includes(curSubj))&&(!kw||q.q.includes(kw)||q.o.join("").includes(kw)||q.e.includes(kw)));
+  if(!list.length){bank.innerHTML='<div class="empty">没有匹配题目，换个学科或关键词</div>';stats.textContent=`共 0 题 · 已答 ${ans} · 正确 ${cor}`;return}
+  list.forEach((q,qi)=>{
+    const d=document.createElement("div"); d.className="q";
+    let h=`<h3><i>Q${qi+1}</i><span class="subj">${q.subj}</span>${q.q}</h3><div class="opts">`;
+    q.o.forEach((o,oi)=>h+=`<button class="opt">${String.fromCharCode(65+oi)}. ${o}</button>`);
+    h+=`</div><div class="expl">✓ ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}<br>${q.e}</div>`;
+    d.innerHTML=h; bank.appendChild(d);
+    d.addEventListener("click",e=>{
+      const btn=e.target.closest(".opt"); if(!btn||btn.classList.contains("ok")||btn.classList.contains("no"))return;
+      const oi=[...d.querySelectorAll(".opt")].indexOf(btn);
+      d.querySelectorAll(".opt").forEach((o,k)=>{if(k===q.a)o.classList.add("ok");else if(k===oi)o.classList.add("no")});
+      d.querySelector(".expl").classList.add("show"); d.classList.add("answered"); ans++; if(oi===q.a)cor++;
+      stats.textContent=`显示 ${list.length} 题 · 已答 ${ans} · 正确 ${cor}`;
+    });
+  });
+  stats.textContent=`共 ${list.length} 题 · 已答 ${ans} · 正确 ${cor}`;
+}
+document.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); curSubj=b.dataset.s; render();
+});
+document.getElementById("searchBox").addEventListener("input",e=>{kw=e.target.value.trim();render()});
+render();
+</script>
+</body>
+</html>
