@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动手实验室 · 天翼知识库</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;margin-top:20px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.35s;backdrop-filter:blur(8px)}
+.proj:hover{border-color:var(--acc2);transform:translateY(-5px);box-shadow:0 18px 44px var(--shadow)}
+.proj .p-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.proj .p-head b{font-size:16px}
+.proj .p-head .lv{font-size:11.5px;border-radius:999px;padding:2px 11px;flex:none;font-weight:700}
+.lv-easy{background:rgba(61,122,79,.15);color:var(--acc2);border:1px solid rgba(61,122,79,.4)}
+.lv-mid{background:rgba(232,182,76,.12);color:var(--gold);border:1px solid rgba(232,182,76,.35)}
+.lv-hard{background:rgba(168,67,46,.12);color:var(--red);border:1px solid rgba(168,67,46,.35)}
+.proj .p-body{padding:16px 20px;font-size:13.5px;color:var(--dim)}
+.proj .p-body .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:12px}
+.proj .p-body .meta div{font-size:12.5px}
+.proj .p-body .meta b{color:var(--txt);font-weight:600}
+.proj .p-body h4{color:var(--acc2);font-size:13.5px;margin:14px 0 6px}
+.proj .p-body ul{padding-left:18px}
+.proj .p-body li{margin:4px 0;font-size:13px}
+.proj .p-body a{color:var(--acc2);text-decoration:none;border-bottom:1px dashed var(--acc2);font-size:12.5px}
+.src{background:var(--panel2);border-left:3px solid var(--gold);padding:9px 13px;font-size:12.5px;margin-top:12px;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="brand">⚙ 天翼知识库 · 动手实验室</div>
+  <div class="links">
+    <a href="index.html">首页</a><a href="index.html#courses">知识库</a><a href="动手.html" style="color:var(--acc2);font-weight:700">动手</a><a href="quiz.html">自测</a><a href="interview.html">面试</a>
+  </div>
+</nav>
+<main class="content">
+<h1>🛠 动手实验室</h1>
+<p style="color:var(--dim);font-size:14px;margin:8px 0 6px">按难度排好的动手项目清单——每个项目：预算/周期/技能/开源出处。挑一个开干，证据链纪律照旧。</p>
+<p style="color:var(--dim);font-size:13px;margin:0 0 10px">📦 分拣线全套材料：<a href="https://github.com/Tong-yu-ha/tianyi-wiki" style="color:var(--acc2)">GitHub 天翼知识库</a>（采购清单 ¥2915 / STL 六个 / 启动包 / 安全规程）</p>
+
+<div class="proj-grid">
+
+<div class="proj">
+  <div class="p-head"><b>🎯 桌面分拣产线（本项目）</b><span class="lv lv-mid">中级</span></div>
+  <div class="p-body">
+    <div class="meta">
+      <div><b>预算</b>：≈¥2915</div><div><b>周期</b>：90 天</div>
+      <div><b>技能</b>：机械+电气+PLC+视觉全栈</div><div><b>出处</b>：本项目工程包</div>
+    </div>
+    <h4>材料</h4><ul>
+      <li>电气：S7-1200 / 24V 电源 / 步进+DM542 / 传感器</li>
+      <li>气动：挡气缸×3 / 电磁阀×4 / 气源三件套</li>
+      <li>视觉：USB 相机 + 环形光</li>
+      <li>STL 六个直接打印（料仓/挡板/工件×3/相机底座）</li>
+    </ul>
+    <h4>学习点</h4><ul><li>全流程：图纸→装配→接线→状态机→视觉→故障注入 10 项</li></ul>
+    <div class="src">📦 <a href="https://github.com/Tong-yu-ha/tianyi-wiki" target="_blank">GitHub 天翼知识库</a>（21 采购 / 25 启动包 / 32 工具 / 40 加工 / 31 安全）</div>
+  </div>
+</div>
+
+<div class="proj">
+  <div class="p-head"><b>⚖️ 自平衡小车</b><span class="lv lv-mid">中级</span></div>
+  <div class="p-body">
+    <div class="meta">
+      <div><b>预算</b>：≈¥300</div><div><b>周期</b>：30 天</div>
+      <div><b>技能</b>：传感器融合 / PID 控制</div><div><b>出处</b>：Arduino + MPU6050 开源生态</div>
+    </div>
+    <h4>学习点</h4><ul>
+      <li>IMU：MPU6050 加速度计+陀螺仪互补滤波</li>
+      <li>PID 实战：P 稳角度 / I 消误差 / D 阻尼——调参过程就是学习</li>
+      <li>电机驱动：PWM 调速 + 编码器闭环</li>
+      <li>卡尔曼滤波概念（进阶）</li>
+    </ul>
+    <h4>开源出处</h4><ul>
+      <li><a href="https://github.com/topics/self-balancing-robot" target="_blank">GitHub self-balancing-robot（大量开源实现）</a></li>
+      <li>B站搜"自平衡小车 PID 调试"看调参全过程</li>
+    </ul>
+    <div class="src">💡 PID 三参数怎么调是这项目核心——面试讲"我调过 PID"的直接证据</div>
+  </div>
+</div>
+
+<div class="proj">
+  <div class="p-head"><b>🤖 桌面协作机械臂</b><span class="lv lv-hard">高级</span></div>
+  <div class="p-body">
+    <div class="meta">
+      <div><b>预算</b>：¥3000-6000</div><div><b>周期</b>：120 天</div>
+      <div><b>技能</b>：运动学 / 示教 / 抓取</div><div><b>出处</b>：MyCobot / OpenMANIPULATOR 开源</div>
+    </div>
+    <h4>学习点</h4><ul>
+      <li>逆运动学：正解唯一、逆解多解（选构型解）</li>
+      <li>示教编程：摆姿态学轨迹 / 拖动示教</li>
+      <li>轨迹规划：点位 PTP vs 连续 PATHCP</li>
+      <li>末端执行器：夹爪选型与抓取力计算</li>
+    </ul>
+    <h4>开源出处</h4><ul>
+      <li><a href="https://github.com/elephantrobotics" target="_blank">Elephant Robotics（MyCobot 系列，文档全）</a></li>
+      <li><a href="https://github.com/FRACHAP/OpenMANIPULATOR" target="_blank">OpenMANIPULATOR（全开源桌面臂）</a></li>
+      <li>B站搜"机械臂 示教 入门"跟一个 UP 主走完</li>
+    </ul>
+    <div class="src">💡 本项目 60 号文档 D 线——分拣线做完直接进阶这条</div>
+  </div>
+</div>
+
+<div class="proj">
+  <div class="p-head"><b>📡 ESP32 物联网采集站</b><span class="lv lv-easy">入门</span></div>
+  <div class="p-body">
+    <div class="meta">
+      <div><b>预算</b>：≈¥150</div><div><b>周期</b>：20 天</div>
+      <div><b>技能</b>：WiFi / MQTT / 传感器上云</div><div><b>出处</b>：ESP32 开源生态</div>
+    </div>
+    <h4>学习点</h4><ul>
+      <li>WiFi 配网与 MQTT 发布/订阅</li>
+      <li>DHT11 温湿度 + 光照传感器采集</li>
+      <li>数据上云：Home Assistant / 巴法云（免费）</li>
+      <li>网页看板：数据可视化入门</li>
+    </ul>
+    <h4>开源出处</h4><ul>
+      <li><a href="https://github.com/espressif" target="_blank">乐鑫官方 espressif（ESP32 文档全）</a></li>
+      <li>B站搜"ESP32 物联网 入门"系列跟做</li>
+    </ul>
+    <div class="src">💡 IoT 方向敲门砖——简历写"设备数据上云"的最轻项目</div>
+  </div>
+</div>
+
+<div class="proj">
+  <div class="p-head"><b>🎮 NodeTool 游戏（练手）</b><span class="lv lv-easy">入门</span></div>
+  <div class="p-body">
+    <div class="meta">
+      <div><b>预算</b>：¥0</div><div><b>周期</b>：14 天</div>
+      <div><b>技能</b>：前端 / 逻辑 / 快速迭代</div><div><b>出处</b>：本机 NodeTool</div>
+    </div>
+    <h4>学习点</h4><ul>
+      <li>游戏文档 JSON 结构 → 状态机思维迁移</li>
+      <li>validate → simulate → capture → build 验证管线</li>
+      <li>无头浏览器 CDP 验证（本知识库同款技术）</li>
+    </ul>
+    <div class="src">💡 零成本练手——把分拣线的状态机思维在游戏引擎里再走一遍</div>
+  </div>
+</div>
+
+<div class="proj">
+  <div class="p-head"><b>🔭 天文望远镜赤道仪</b><span class="lv lv-hard">高级</span></div>
+  <div class="p-body">
+    <div class="meta">
+      <div><b>预算</b>：¥800-2000</div><div><b>周期</b>：60 天</div>
+      <div><b>技能</b>：精密传动 / 闭环跟踪</div><div><b>出处</b>：开源赤道仪社区</div>
+    </div>
+    <h4>学习点</h4><ul>
+      <li>蜗轮蜗杆大减速比 + 自锁（11 号课直接应用）</li>
+      <li>步进/伺服闭环跟踪（跟踪星点）</li>
+      <li>编码器闭环：误差检测→修正循环</li>
+      <li>结构刚度：镜筒的重心与振动控制</li>
+    </ul>
+    <h4>开源出处</h4><ul>
+      <li><a href="https://github.com/topics/mount" target="_blank">GitHub mount（开源赤道仪固件与结构）</a></li>
+      <li>B站搜"赤道仪 DIY 步进"看自制全程</li>
+    </ul>
+    <div class="src">💡 机械+控制深度结合——面试讲"我的公差知识用在螺纹导程精度上"</div>
+  </div>
+</div>
+
+</div><!-- /proj-grid -->
+
+<h2 style="margin-top:40px">🔗 更多开源出处（GitHub / B站）</h2>
+<table>
+<tr><th>方向</th><th>出处</th><th>说明</th></tr>
+<tr><td>机械设计</td><td><a href="https://github.com/topics/cad" target="_blank">GitHub cad</a> / <a href="https://grabcad.com" target="_blank">GrabCAD</a></td><td>开源 STEP 模型库——拿现成件学装配</td></tr>
+<tr><td>PLC/工控</td><td><a href="https://github.com/topics/plc" target="_blank">GitHub plc</a></td><td>开源 PLC 程序案例（ Codesys / S7 ）</td></tr>
+<tr><td>视觉</td><td><a href="https://github.com/opencv/opencv" target="_blank">OpenCV 官方</a></td><td>视觉算法权威文档+示例</td></tr>
+<tr><td>机器人</td><td><a href="https://github.com/ros/ros" target="_blank">ROS 官方</a></td><td>机器人操作系统（进阶方向）</td></tr>
+<tr><td>3D 打印</td><td><a href="https://www.thingiverse.com" target="_blank">Thingiverse</a> / <a href="https://www.printables.com" target="_blank">Printables</a></td><td>免费 STL 模型库——动手项目零件来源</td></tr>
+<tr><td>学习视频</td><td>B站搜"课程名+系统"（如"机械设计 系统"）</td><td>选高播放+近两年的跟完，别东拼西凑</td></tr>
+</table>
+
+<div class="project-box" style="margin-top:30px">
+<h3>✦ 动手纪律（所有项目通用）</h3>
+<ul>
+<li><span class="pill">证据链当周归档</span><span class="pill">STATE.md 记 next</span><span class="pill">GitHub 同步</span></li>
+<li>每个项目按 25 号启动包节奏走：采购→装配→调试→归档；卡壳按 52 号方法论断档恢复协议</li>
+<li>项目做完 = 简历素材：数字+落点+故障复盘（29 号诚实应答原则）</li>
+</ul>
+</div>
+</main>
+
+<div class="theme-switch" id="themeSwitch">
+  <span class="ts-label">🎨</span>
+  <button data-t="theme-paper" class="on"><span class="dot"></span>羊皮纸</button>
+  <button data-t="theme-green"><span class="dot"></span>护眼绿</button>
+  <button data-t="theme-sakura"><span class="dot"></span>樱花粉</button>
+  <button data-t="theme-ocean"><span class="dot"></span>海盐蓝</button>
+  <button data-t="theme-latte"><span class="dot"></span>拿铁棕</button>
+  <button data-t="theme-newsprint"><span class="dot"></span>复古报</button>
+  <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
+  <button data-t="theme-dark"><span class="dot"></span>深夜</button>
+</div>
+<script>
+"use strict";
+(function(){
+  const apply=t=>{document.body.className=document.body.className.replace(/theme-\w+/g,"").trim();
+    if(t!=="theme-paper"&&t!=="")document.body.classList.add(t);
+    document.querySelectorAll("#themeSwitch button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+    try{localStorage.setItem("mk-theme",t)}catch(e){}};
+  let t0="theme-paper";try{t0=localStorage.getItem("mk-theme")||"theme-paper"}catch(e){}
+  apply(t0);
+  document.querySelectorAll("#themeSwitch button").forEach(b=>b.onclick=()=>apply(b.dataset.t));
+})();
+</script>
+</body>
+</html>
