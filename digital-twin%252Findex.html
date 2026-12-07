@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>分拣产线 · 数字孪生</title>
+<style>
+  body { margin:0; background:#0d1117; color:#c9d1d9; font-family:"Microsoft YaHei",sans-serif; display:flex; flex-direction:column; align-items:center; padding:12px; }
+  canvas { background:#161b22; border:1px solid #30363d; border-radius:8px; }
+  .bar { display:flex; gap:10px; margin:10px 0; flex-wrap:wrap; justify-content:center; }
+  button { background:#21262d; color:#c9d1d9; border:1px solid #30363d; border-radius:6px; padding:6px 14px; cursor:pointer; }
+  button:hover { background:#30363d; }
+  button.warn { border-color:#da3633; color:#f85149; }
+  .info { font-size:14px; line-height:1.7; }
+  b { color:#58a6ff; }
+  .alarm { color:#f85149; font-weight:bold; }
+</style>
+</head>
+<body>
+<h2>桌面级分拣产线 · 数字孪生（与 PLC 状态机同步）</h2>
+<canvas id="cv" width="960" height="360"></canvas>
+<div class="bar">
+  <button id="btnRun">▶ 自动运行</button>
+  <button id="btnReset">复位</button>
+  <button id="btnFeed">手动上料</button>
+  <button class="warn" id="btnFault1">故障：断到位光电</button>
+  <button class="warn" id="btnFault2">故障：堵转</button>
+  <button class="warn" id="btnFault3">故障：气压不足</button>
+  <button class="warn" id="btnFull">模拟满仓</button>
+</div>
+<div class="info" id="info"></div>
+<script>
+(() => {
+"use strict";
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const W = 960, H = 360;
+// ---- 状态机（与 04-PLC程序.md 完全一致）----
+const S = {IDLE:0, FEED:1, CONVEY:2, INSPECT:3, SORT:4, RESET:5, ALARM:6};
+const S_NAME = ["S0 待料","S1 上料","S2 输送","S3 识别","S4 分拣","S5 复位","S6 停机报警"];
+let state = S.IDLE, cls = 0, cnt = 0, run = false, t = 0;
+let feedT = 0, sortT = 0, alarmCode = 0;
+// 故障注入开关
+let fBrokenSensor = false, fJammed = false, fLowAir = false;
+const COLORS = {red:"#f85149", yellow:"#e3b341", blue:"#58a6ff"};
+const COLOR_KEYS = ["red","yellow","blue"];
+// 工件：{x, color, sorted, dead}
+let parts = [];
+// 几何：料仓 60-140，皮带 180-560（y=200），视觉区 480，分拣门 600/660/720，仓位 780-940
+const BELT_Y = 200, BELT_X0 = 180, BELT_X1 = 560, GATE_X = [600,660,720], BIN_X0 = 780;
+
+function spawn() {
+  parts.push({x:100, color:COLOR_KEYS[Math.floor(Math.random()*3)], sorted:false, dead:false});
+}
+function step(dt) { // dt ms
+  t += dt;
+  switch (state) {
+    case S.IDLE:
+      if (run && !fBrokenSensor && parts.length>0 || run && parts.length===0) {}
+      if (run) spawn();
+      if (run && parts.length>0) { state = S.FEED; feedT = 0; }
+      break;
+    case S.FEED:
+      feedT += dt;
+      if (feedT >= 500) { state = S.CONVEY; }
+      break;
+    case S.CONVEY:
+      parts.forEach(p => { if (!p.sorted) p.x += 0.15 * dt; }); // 0.15 m/s → px
+      const arrived = parts.some(p => !p.sorted && p.x >= 520);
+      if (fJammed) { if (t % 1000 < 50) alarmCode = 3; }
+      else if (arrived) { state = S.INSPECT; cls = parts.find(p=>!p.sorted).color; }
+      else if (t % 2000 < 20) alarmCode = 3; // 输送超时保护演示
+      break;
+    case S.INSPECT:
+      state = S.SORT; sortT = 0;
+      break;
+    case S.SORT:
+      sortT += dt;
+      if (fLowAir) { if (t % 1000 < 50) alarmCode = 4; }
+      if (sortT >= 300) {
+        const p = parts.find(p => !p.sorted);
+        if (p) { p.sorted = true; p.target = COLOR_KEYS.indexOf(p.color); cnt++; }
+        state = S.RESET;
+      }
+      break;
+    case S.RESET:
+      state = S.IDLE;
+      break;
+    case S.ALARM:
+      break;
+  }
+  // 满仓检测
+  const fullCount = [0,0,0];
+  parts.forEach(p => { if (p.sorted && p.target!==undefined) fullCount[p.target]++; });
+  if (fullCount.some(c => c >= 6)) { state = S.ALARM; alarmCode = 1; }
+  if (fBrokenSensor && state === S.CONVEY) { state = S.ALARM; alarmCode = 3; }
+}
+function draw() {
+  ctx.clearRect(0,0,W,H);
+  // 料仓
+  ctx.fillStyle = "#21262d"; ctx.fillRect(60, 120, 80, 80);
+  ctx.strokeRect(60,120,80,80);
+  ctx.fillStyle = "#8b949e"; ctx.font = "13px sans-serif"; ctx.fillText("料仓", 82, 112);
+  // 皮带
+  ctx.fillStyle = "#30363d"; ctx.fillRect(BELT_X0, BELT_Y-8, BELT_X1-BELT_X0, 16);
+  ctx.strokeStyle = "#484f58"; ctx.strokeRect(BELT_X0, BELT_Y-8, BELT_X1-BELT_X0, 16);
+  ctx.fillStyle = "#8b949e"; ctx.fillText("传送带 0.15m/s", 300, BELT_Y-16);
+  // 视觉区
+  ctx.strokeStyle = "#58a6ff"; ctx.strokeRect(460, 80, 80, 60);
+  ctx.fillStyle = "#58a6ff"; ctx.fillText("视觉识别", 462, 72);
+  // 分拣门 + 仓位
+  for (let i=0;i<3;i++) {
+    ctx.fillStyle = "#21262d";
+    ctx.fillRect(GATE_X[i]-6, BELT_Y-30, 12, 22);
+    ctx.fillRect(BIN_X0 + i*55, BELT_Y+10, 50, 60);
+    ctx.strokeRect(BIN_X0 + i*55, BELT_Y+10, 50, 60);
+    ctx.fillStyle = "#8b949e"; ctx.fillText("仓位"+(i+1), BIN_X0+i*55+6, BELT_Y+76);
+  }
+  // 工件
+  parts.forEach(p => {
+    const y = p.sorted ? BELT_Y+30 : BELT_Y-4;
+    const x = p.sorted ? BIN_X0 + p.target*55 + 22 : p.x;
+    ctx.fillStyle = COLORS[p.color];
+    ctx.fillRect(x-10, y-10, 20, 20);
+  });
+  // 状态条
+  ctx.fillStyle = "#161b22"; ctx.fillRect(0, H-34, W, 34);
+  ctx.fillStyle = "#c9d1d9"; ctx.font = "14px sans-serif";
+  ctx.fillText("状态：" + S_NAME[state] + "   分拣计数：" + cnt +
+    (alarmCode ? "   [报警码 " + alarmCode + "]" : ""), 12, H-12);
+}
+function loop(ts) {
+  const dt = Math.min(50, ts - (loop.last || ts)); loop.last = ts;
+  step(dt); draw();
+  document.getElementById("info").innerHTML =
+    "当前状态：<b>" + S_NAME[state] + "</b> · 计数 <b>" + cnt + "</b> · 工件 <b>" + parts.length + "</b>" +
+    (alarmCode ? " · <span class='alarm'>报警码 " + alarmCode + "</span>" : "") +
+    " &nbsp;|&nbsp; 故障注入：断光电=<b>" + fBrokenSensor + "</b> 堵转=<b>" + fJammed + "</b> 低压=<b>" + fLowAir + "</b>";
+  requestAnimationFrame(loop);
+}
+document.getElementById("btnRun").onclick = () => { run = !run; if (run) alarmCode = 0; };
+document.getElementById("btnReset").onclick = () => { state = S.IDLE; alarmCode = 0; parts = []; cnt = 0; };
+document.getElementById("btnFeed").onclick = () => { spawn(); };
+document.getElementById("btnFault1").onclick = () => { fBrokenSensor = !fBrokenSensor; };
+document.getElementById("btnFault2").onclick = () => { fJammed = !fJammed; };
+document.getElementById("btnFault3").onclick = () => { fLowAir = !fLowAir; };
+document.getElementById("btnFull").onclick = () => { for (let i=0;i<3;i++) for(let j=0;j<6;j++) parts.push({x:0,color:COLOR_KEYS[i],sorted:true,target:i,dead:false}); };
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
