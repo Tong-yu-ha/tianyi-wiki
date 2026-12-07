@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机电集成实验室 · 知识集成站</title>
+<style>
+:root{
+  --bg2:var(--bg); --panel3:var(--panel2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+::selection{background:var(--acc);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 40px;background:var(--panel);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);transition:.3s}
+nav.scrolled{padding:10px 40px;background:var(--panel2)}
+nav .brand{font-size:17px;font-weight:900;letter-spacing:1.5px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--gold));background-size:200% 100%;animation:shine 6s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shine{to{background-position:200% 0}}
+nav .links a{color:var(--dim);text-decoration:none;font-size:13.5px;margin-left:22px;transition:.2s;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:.3s}
+nav .links a:hover{color:var(--txt)}nav .links a:hover::after{width:100%}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 20px 70px;position:relative;z-index:1}
+.hero .tag{display:inline-block;border:1px solid rgba(232,182,76,.4);border-radius:999px;padding:7px 20px;font-size:13px;color:var(--gold);margin-bottom:28px;background:rgba(232,182,76,.07);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero h1{font-size:clamp(30px,5.6vw,62px);font-weight:900;letter-spacing:2px;line-height:1.28}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pulseGlow 4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 12px rgba(138,90,43,.2))}50%{filter:drop-shadow(0 0 26px rgba(61,122,79,.35))}}
+.hero p.sub{color:var(--dim);font-size:16.5px;margin:22px auto 0;max-width:660px}
+.hero .cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+.hero .cta a{border-radius:12px;padding:13px 32px;font-size:15px;text-decoration:none;transition:.3s;font-weight:700}
+.hero .cta .main{background:linear-gradient(90deg,var(--acc),#3a6fe0);color:#fff;box-shadow:0 8px 30px rgba(138,90,43,.25)}
+.hero .cta .main:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px rgba(138,90,43,.35)}
+.hero .cta .ghost{border:1px solid var(--line);color:var(--txt);background:var(--panel2)}
+.hero .cta .ghost:hover{border-color:var(--acc2);color:var(--acc2);transform:translateY(-3px)}
+.scroll-hint{position:absolute;bottom:26px;color:var(--dim);font-size:12px;letter-spacing:4px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:var(--line);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:1}
+.stats .cell{background:var(--panel);padding:32px 16px;text-align:center;transition:.3s}
+.stats .cell:hover{background:var(--panel2)}
+.stats .num{font-size:32px;font-weight:900;color:var(--acc2);font-family:Consolas,monospace}
+.stats .num small{font-size:15px;font-weight:400;color:var(--dim)}
+.stats .lab{font-size:13px;color:var(--dim);margin-top:6px}
+section{padding:96px 24px;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+h2.sec{font-size:29px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+h2.sec span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.secdesc{color:var(--dim);font-size:14.5px;margin-bottom:36px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center}
+.flow .step{flex:1;min-width:155px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center;position:relative;transition:.3s;backdrop-filter:blur(8px);cursor:pointer}
+.flow .step:hover{border-color:var(--acc);transform:translateY(-6px);box-shadow:0 16px 40px var(--shadow)}
+.flow .step .ico{font-size:28px;margin-bottom:10px;animation:floaty 4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.flow .step b{display:block;font-size:15px;margin-bottom:4px}
+.flow .step small{color:var(--dim);font-size:12px}
+.flow .step::after{content:"";position:absolute;right:-11px;top:50%;width:20px;height:2px;background:linear-gradient(90deg,var(--acc),transparent);z-index:2}
+.flow .step::before{content:"";position:absolute;right:-15px;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--acc2);box-shadow:0 0 12px var(--acc2);animation:flowdot 1.6s linear infinite;z-index:3}
+@keyframes flowdot{0%{transform:translate(0,-50%);opacity:0}30%{opacity:1}100%{transform:translate(14px,-50%);opacity:0}}
+.flow .step:last-child::after,.flow .step:last-child::before{content:none}
+.path{display:flex;flex-wrap:wrap;gap:0;margin-top:14px}
+.path .p{flex:1;min-width:170px;text-align:center;position:relative;padding:26px 14px 20px;cursor:pointer}
+.path .p .circ{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:900;color:var(--acc);background:var(--bg);position:relative;z-index:2;transition:.4s}
+.path .p:hover .circ{background:var(--acc);color:#fff;transform:scale(1.12) rotate(8deg);box-shadow:0 0 22px rgba(138,90,43,.3)}
+.path .p::before{content:"";position:absolute;top:47px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:.35}
+.path .p b{display:block;font-size:14.5px;position:relative;z-index:2;background:var(--bg);padding:0 8px;display:inline-block}
+.path .p small{color:var(--dim);font-size:12px;position:relative;z-index:2;background:var(--bg);padding:0 8px;display:inline-block}
+.path .p:first-child::before{left:50%}
+.path .p:last-child::before{right:50%}
+.path .res{display:none;margin-top:14px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.path .p.open .res{display:block;animation:logIn .4s}
+.path .res b{display:block;font-size:13px;color:var(--gold);margin:8px 0 4px}
+.path .res ul{padding-left:18px;margin:0}
+.path .res li{font-size:12.8px;margin:3px 0;color:var(--dim)}
+.path .res li i{font-style:normal;color:var(--acc2);margin-right:5px}
+.path .res a{color:var(--acc2);text-decoration:none;border-bottom:1px dashed var(--acc2)}
+.path .hint{font-size:11.5px;color:var(--dim);text-align:center;margin-top:10px}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.course{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.35s;backdrop-filter:blur(8px);position:relative;text-decoration:none;color:var(--txt);display:block}
+.course::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:0;transition:.35s}
+.course:hover{border-color:var(--acc);transform:translateY(-5px);box-shadow:0 18px 44px var(--shadow)}
+.course:hover::before{opacity:1}
+.course .head{display:flex;justify-content:space-between;align-items:center;padding:17px 19px;gap:10px}
+.course .head .no{font-family:Consolas,monospace;color:#fff;font-weight:800;font-size:12.5px;background:var(--acc);border-radius:7px;padding:3px 10px;letter-spacing:.5px}
+.course .head b{font-size:15.5px;margin-left:10px}
+.course .head .tags{font-size:11.5px;color:var(--gold);text-align:right}
+.course .peek{padding:0 19px 17px;color:var(--dim);font-size:12.5px}
+.course .peek .f{background:var(--panel2);border-left:3px solid var(--acc);padding:6px 11px;font-family:Consolas,monospace;color:var(--gold);margin-top:8px;font-size:12px;border-radius:0 6px 6px 0}
+.course .go{display:block;text-align:center;padding:10px;color:var(--acc2);font-size:13px;font-weight:700;border-top:1px solid var(--line);transition:.3s}
+.course:hover .go{background:rgba(61,122,79,.08)}
+.demo-frame{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(10px)}
+iframe{width:100%;height:520px;border:none;border-radius:12px;background:#fff}
+.demo-note{color:var(--dim);font-size:13px;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:44px 24px;text-align:center;color:var(--dim);font-size:13px;position:relative;z-index:1}
+footer b{color:var(--txt)}
+@media(max-width:640px){nav{padding:12px 18px}nav .links a{margin-left:12px;font-size:12px}section{padding:64px 16px}.hero{padding:110px 16px 60px}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<nav id="nav">
+  <div class="brand">⚙ 机电集成实验室 MECHATRONICS LAB</div>
+  <div class="links">
+    <a href="#project">项目</a><a href="动手.html" style="color:var(--acc2);font-weight:700">动手</a><a href="#courses">知识库</a><a href="#demo">演示</a><a href="quiz.html">自测</a><a href="interview.html">面试</a><a href="stories.html">复盘</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">✦ 机械电子工程技术专业 · 知识集成作品集 ✦</div>
+  <h1>把 19 门专业课<br><em>集成进一台真实机器</em></h1>
+  <p class="sub">桌面级机电一体化分拣产线 —— 从方案设计、机械装配、电气控制到视觉识别与故障复盘，90 天独立完成，每门课点击进入完整知识页。</p>
+  <div class="cta">
+    <a class="main" href="courses/09-电机与拖动.html">▶ 从电机选型开始（推荐第一课）</a>
+    <a class="ghost" href="#courses">浏览全部 19 门课</a>
+  </div>
+  <div class="scroll-hint">▼ SCROLL</div>
+</div>
+
+<div class="stats">
+  <div class="cell"><div class="num" data-t="0.09">0<small>N·m</small></div><div class="lab">负载扭矩（余量 8 倍）</div></div>
+  <div class="cell"><div class="num" data-t="126">0<small>N</small></div><div class="lab">气缸推力（余量 6 倍）</div></div>
+  <div class="cell"><div class="num" data-t="4.6">0<small>s</small></div><div class="lab">理论节拍</div></div>
+  <div class="cell"><div class="num" data-t="955">0<small>Hz</small></div><div class="lab">PTO 脉冲频率</div></div>
+  <div class="cell"><div class="num" data-t="19">0<small>门</small></div><div class="lab">课程知识集成</div></div>
+  <div class="cell"><div class="num" data-t="10">0<small>项</small></div><div class="lab">故障注入测试全过</div></div>
+</div>
+
+<section id="project" class="rv">
+  <h2 class="sec">分拣产线 · <span>全流程</span></h2>
+  <p class="secdesc">面试时这一屏就是你的开场白：每个环节都有选型计算、图纸与真实调试记录。</p>
+  <div class="flow">
+    <div class="step" data-href="courses/10-传感器与检测.html" title="点击进入传感器课程"><div class="ico">📦</div><b>料仓上料</b><small>光电检测 · 送料气缸 16mm</small></div>
+    <div class="step" data-href="courses/09-电机与拖动.html" title="点击进入电机课程"><div class="ico">🎡</div><b>步进传送</b><small>57 步进 · 0.15 m/s</small></div>
+    <div class="step" data-href="courses/18-机器视觉.html" title="点击进入视觉课程"><div class="ico">📷</div><b>视觉识别</b><small>USB 相机 · HSV 阈值</small></div>
+    <div class="step" data-href="courses/11-液压气压传动.html" title="点击进入气动课程"><div class="ico">🚧</div><b>三仓位分拣</b><small>挡气缸 ×3 · 缸径 20mm</small></div>
+    <div class="step" data-href="courses/12-PLC应用技术.html" title="点击进入 PLC 课程"><div class="ico">🚨</div><b>满仓停机</b><small>接近开关 · 报警独立通道</small></div>
+  </div>
+
+  <h2 class="sec" style="margin-top:84px">学习路径 · <span>从这开始</span></h2>
+  <p class="secdesc">不知道从哪看起？按这条路径走：补课 → 动手 → 自测 → 求职。</p>
+  <div class="path">
+    <div class="p" data-href="#courses" title="点击跳到知识库">
+      <div class="circ">1</div><b>补课</b><br><small>19 门课知识库 · 卡哪点哪</small>
+      <div class="res"><b>📚 课程页内容</b><ul>
+        <li><i>·</i>教材依据（南工职大标准教材）</li>
+        <li><i>·</i>知识体系章-节 + 理论精讲带推导</li>
+        <li><i>·</i>典型例题 3-8 道（真实可算）</li>
+        <li><i>·</i>课后作业 5-13 题带答案要点</li>
+        <li><i>·</i>B站视频资源 + 易错警示 + 考点面试表</li>
+      </ul><a href="#courses">🚀 前往 19 门课知识库 →</a></div>
+    </div>
+    <div class="p" data-href="动手.html" title="点击进动手实验室">
+      <div class="circ">2</div><b>动手</b><br><small>采购 → 装配 → 接线 → 调试</small>
+      <div class="res"><b>🔧 动手项目（动手.html 完整清单）</b><ul>
+        <li><i>·</i>分拣产线（本项目）：¥2915 / 90 天 / 全栈</li>
+        <li><i>·</i>自平衡小车：¥300 / 30 天 / PID 实战</li>
+        <li><i>·</i>桌面机械臂：¥3000+ / 120 天 / 运动学</li>
+        <li><i>·</i>ESP32 物联网站：¥150 / 20 天 / 上云</li>
+        <li><i>·</i>STL 六个直接打印 + 开源出处表</li>
+      </ul><a href="动手.html">🚀 进动手实验室（6 个项目）→</a></div>
+    </div>
+    <div class="p" data-href="quiz.html" title="点击去自测">
+      <div class="circ">3</div><b>自测</b><br><small>学完就测，答错回炉</small>
+      <div class="res"><b>✅ 自测体系（quiz + 37/20/44 号文档）</b><ul>
+        <li><i>·</i>10 题快测：力学/电路/公差/电机/传感器…（本页 quiz.html）</li>
+        <li><i>·</i>每周自测卷：五阶段各 10 题闭卷 + 答案要点</li>
+        <li><i>·</i>阶段验收题库：15 题（老师批改用，已含答案）</li>
+        <li><i>·</i>面试模拟卷：项目深挖/压力测试/反问三轮</li>
+        <li><i>·</i>能力树：16 项能力勾选对照岗位</li>
+      </ul><a href="quiz.html">🚀 去做 10 题快测 →</a></div>
+    </div>
+    <div class="p" data-href="interview.html" title="点击去面试题库">
+      <div class="circ">4</div><b>求职</b><br><small>从简历到 offer</small>
+      <div class="res"><b>💼 求职包（23/26/54/56 号文档）</b><ul>
+        <li><i>·</i>自我介绍三版：30s / 1min / 3min 背熟稿</li>
+        <li><i>·</i>简历模板：集成商/设备厂/视觉三版本</li>
+        <li><i>·</i>20 题面试题库：项目/机械/电气/控制/复盘/深度</li>
+        <li><i>·</i>压力题预案：套件质疑/经验质疑/诚实应答</li>
+        <li><i>·</i>白板画图题：电路/状态机/机构/逻辑四题型</li>
+        <li><i>·</i>offer 谈判 + 入职 30-60-90 天目标</li>
+      </ul><a href="interview.html">🚀 去 20 题面试题库 →</a></div>
+    </div>
+    <div class="hint">点击任意卡片展开材料清单 · 再点跳转</div>
+  </div>
+</section>
+
+<section id="courses" class="rv">
+  <h2 class="sec">19 门课 · <span>知识库索引</span></h2>
+  <p class="secdesc">每门课点开 = 完整知识页：课程概览 / 知识体系 / 理论精讲带公式 / 典型例题 / 易错警示 / 考点面试表 / 项目落点。</p>
+  <div class="course-grid" id="courseGrid"></div>
+</section>
+
+<section id="demo" class="rv">
+  <h2 class="sec">数字孪生 · <span>现场可演示</span></h2>
+  <p class="secdesc">状态机与真机 PLC 程序一致：自动运行看状态流转，模拟满仓触发报警码 1。</p>
+  <div class="demo-frame">
+    <iframe src="../digital-twin/index.html" title="数字孪生"></iframe>
+    <div class="demo-note">iframe 直开即可运行（同仓库部署）。本地双击请用 digital-twin/start.cmd 启动。</div>
+  </div>
+</section>
+
+<footer>
+  <b>桌面级机电一体化分拣产线</b> · 独立完成 · 90 天 · 机械电子工程技术专业<br>
+  完整工程包（88+ 份文档）· GitHub Tong-yu-ha/sorting-line · B站 6 期建造视频
+</footer>
+
+<div class="theme-switch" id="themeSwitch">
+  <span class="ts-label">🎨</span>
+  <button data-t="theme-paper" class="on"><span class="dot"></span>羊皮纸</button>
+  <button data-t="theme-green"><span class="dot"></span>护眼绿</button>
+  <button data-t="theme-sakura"><span class="dot"></span>樱花粉</button>
+  <button data-t="theme-ocean"><span class="dot"></span>海盐蓝</button>
+  <button data-t="theme-latte"><span class="dot"></span>拿铁棕</button>
+  <button data-t="theme-newsprint"><span class="dot"></span>复古报</button>
+  <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
+  <button data-t="theme-dark"><span class="dot"></span>深夜</button>
+</div>
+<script>
+"use strict";
+(function(){
+  const apply=t=>{document.body.className=document.body.className.replace(/theme-\w+/g,"").trim();
+    if(t!=="theme-paper"&&t!=="")document.body.classList.add(t);
+    document.querySelectorAll("#themeSwitch button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+    try{localStorage.setItem("mk-theme",t)}catch(e){}};
+  let t0="theme-paper";try{t0=localStorage.getItem("mk-theme")||"theme-paper"}catch(e){}
+  apply(t0);
+  document.querySelectorAll("#themeSwitch button").forEach(b=>b.onclick=()=>apply(b.dataset.t));
+})();
+</script>
+
+<script>
+"use strict";
+/* 粒子背景 */
+(()=>{const c=document.getElementById("bgCanvas"),x=c.getContext("2d");let W,H,ps=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;ps=Array.from({length:Math.min(90,innerWidth/16)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6}))}
+resize();addEventListener("resize",resize);
+(function loop(){x.clearRect(0,0,W,H);
+  for(let i=0;i<ps.length;i++){const p=ps[i];p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle="rgba(79,140,255,.5)";x.fill();
+    for(let j=i+1;j<ps.length;j++){const q=ps[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+      if(d<140){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);
+        x.strokeStyle=`rgba(79,140,255,${(1-d/140)*.16})`;x.lineWidth=1;x.stroke()}}}
+  requestAnimationFrame(loop)})()})();
+
+/* 导航滚动 */
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40));
+
+/* 入场动画 */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* 数字滚动 */
+const nums=document.querySelectorAll(".stats .num");
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=+el.dataset.t,small=el.querySelector("small");
+  let cur=0;const tm=setInterval(()=>{cur+=target/45;if(cur>=target){cur=target;clearInterval(tm)}
+    el.innerHTML=(target%1?cur.toFixed(2):Math.round(cur))+(small?small.outerHTML:"")},22);nio.unobserve(el)}),{threshold:.5});
+nums.forEach(n=>nio.observe(n));
+
+/* 课程索引卡（链接到独立全量页） */
+const COURSES=[
+{no:"01",name:"工程力学",href:"courses/01-工程力学.html",tags:"★应力 ★安全系数",ico:"🏗️",peek:"σ=F/A · τ=Tr/Ip · σ=My/I",f:"σ = F / A"},
+{no:"02",name:"电路分析",href:"courses/02-电路分析.html",tags:"★三要素法 ★KCL/KVL",ico:"⚡",peek:"欧姆定律 · 三要素法 · 电源选型计算",f:"f(t)=f∞+(f0−f∞)e^(−t/τ)"},
+{no:"03",name:"模拟电子技术",href:"courses/03-模拟电子技术.html",tags:"★三极管三区 ★虚短虚断",ico:"🔬",peek:"三极管开关 · 运放比较 · 整流滤波",f:"Rb = (U−0.7)/Ib"},
+{no:"04",name:"数字电子技术",href:"courses/04-数字电子技术.html",tags:"★D触发器 ★组合vs时序",ico:"🔢",peek:"门电路 · D触发器 · 编码",f:"Q(n+1) = D"},
+{no:"05",name:"机械制图与CAD",href:"courses/05-机械制图与CAD.html",tags:"★剖视图 ★公差标注",ico:"📐",peek:"三视图 · H7/g6 标注 · 装配图",f:"Ø12 H7/g6"},
+{no:"06",name:"机械设计基础",href:"courses/06-机械设计基础.html",tags:"★齿轮模数 ★死点",ico:"⚙️",peek:"螺纹防松 · 传动比 · 凸轮循环",f:"i = z₂/z₁"},
+{no:"07",name:"机械制造技术",href:"courses/07-机械制造技术.html",tags:"★公差链 ★六点定则",ico:"🏭",peek:"六点定则 · 极值法 · 补偿环",f:"A0 = ΣAi ± Σδi"},
+{no:"08",name:"机械精度设计",href:"courses/08-机械精度设计.html",tags:"★基孔制 ★公差带图解",ico:"📏",peek:"间隙计算 · 几何公差 14 符号",f:"X = ES孔 − EI轴"},
+{no:"09",name:"电机与拖动",href:"courses/09-电机与拖动.html",tags:"★矩频特性 ★失步",ico:"🏃",peek:"57 步进选型 · 失步三因 · 伺服三闭环",f:"T=F×r · n=v/(πd)×60"},
+{no:"10",name:"传感器与检测",href:"courses/10-传感器与检测.html",tags:"★光电三型 ★延时确认",ico:"👁️",peek:"光电选型 · 接近开关 · 编码器",f:"延时确认 50~200ms"},
+{no:"11",name:"液压气压传动",href:"courses/11-液压气压传动.html",tags:"★气源三件套 ★缸径计算",ico:"💨",peek:"F=ΔP×A · 出口节流 · 电磁阀",f:"F = ΔP × πD²/4"},
+{no:"12",name:"PLC应用技术",href:"courses/12-PLC应用技术.html",tags:"★状态机 ★TON",ico:"🖥️",peek:"六状态机 · TON/R_TRIG · 扫描周期",f:"TON(PT:=T#500ms)"},
+{no:"13",name:"电气控制技术",href:"courses/13-电气控制技术.html",tags:"★联锁 ★急停常闭",ico:"🔌",peek:"自锁 · 双联锁 · 急停回路",f:"急停常闭（故障安全）"},
+{no:"14",name:"机电一体化系统",href:"courses/14-机电一体化系统.html",tags:"★节拍 ★故障注入",ico:"🔗",peek:"节拍 4.6s · 故障注入四原则",f:"节拍 = Σ各状态时间"},
+{no:"15",name:"数控技术",href:"courses/15-数控技术.html",tags:"★插补 ★脉冲当量",ico:"🛠️",peek:"插补原理 · 6366 脉冲/m · 加减速",f:"f = v × k"},
+{no:"16",name:"机器人技术",href:"courses/16-机器人技术.html",tags:"★逆运动学 ★示教",ico:"🤖",peek:"构型选择 · 逆解多解 · 示教编程",f:"θ₂ = asin(x/L)"},
+{no:"17",name:"C语言与单片机",href:"courses/17-C语言与单片机.html",tags:"★串口帧 ★中断",ico:"💻",peek:"帧设计 · 中断 · 定时器 PWM",f:"帧 = AA | len | data"},
+{no:"18",name:"机器视觉",href:"courses/18-机器视觉.html",tags:"★视野公式 ★先查光",ico:"📸",peek:"视野计算 · HSV 标定 · 连通域",f:"视野 = 2h·tan(θ/2)"},
+{no:"19",name:"组态与HMI",href:"courses/19-组态与HMI.html",tags:"★变量表 ★报警分级",ico:"📱",peek:"四画面 · 变量表 · 报警分级",f:"警告=记录；停机=声光+冻结"},
+];
+const grid=document.getElementById("courseGrid");
+COURSES.forEach(c=>{
+  const d=document.createElement("a"); d.className="course rv"; d.href=c.href;
+  d.innerHTML=`<div class="head"><div><span class="no">课${c.no}</span><b>${c.ico} ${c.name}</b></div><span class="tags">${c.tags}</span></div>
+    <div class="peek">${c.peek}<div class="f">${c.f}</div></div>
+    <div class="go">进入完整知识页 →</div>`;
+  grid.appendChild(d); io.observe(d);
+});
+/* 流程步骤点击跳转课程页 */
+document.querySelectorAll(".flow .step[data-href]").forEach(el=>{
+  el.addEventListener("click",()=>location.href=el.dataset.href);
+});
+/* 学习路径卡：点卡片展开资源清单（清单内链接自己跳转） */
+document.querySelectorAll(".path .p").forEach(el=>{
+  el.addEventListener("click",(e)=>{
+    if(e.target.closest(".res a"))return;
+    el.classList.toggle("open");
+  });
+});
+</script>
+</body>
+</html>
