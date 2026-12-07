@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识自测 · 机电集成实验室</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.quiz{max-width:780px;margin:0 auto}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;transition:.3s;backdrop-filter:blur(8px)}
+.q.answered{border-color:rgba(34,211,167,.4)}
+.q h3{font-size:15.5px;margin-bottom:15px}.q h3 i{font-style:normal;color:var(--acc);font-family:Consolas,monospace;margin-right:8px}
+.q .opts{display:grid;gap:9px}
+.q .opt{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;cursor:pointer;font-size:14px;transition:.22s;text-align:left;color:var(--txt)}
+.q .opt:hover{border-color:var(--acc);transform:translateX(4px)}
+.q .opt.ok{border-color:var(--acc2);background:rgba(34,211,167,.1);color:var(--acc2);animation:pop .35s}
+.q .opt.no{border-color:var(--red);background:rgba(255,107,107,.08);color:var(--red);animation:shake .35s}
+@keyframes pop{0%{transform:scale(.97)}55%{transform:scale(1.02)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q .expl{display:none;margin-top:13px;font-size:13px;color:var(--dim);background:var(--panel2);border-left:3px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0}
+.q .expl.show{display:block;animation:logIn .4s}
+@keyframes logIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+#qscore{position:sticky;top:74px;text-align:center;color:var(--gold);font-weight:800;padding:9px;border-radius:10px;background:rgba(232,182,76,.08);border:1px solid rgba(232,182,76,.25);margin-bottom:14px}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="brand">⚙ 机电集成实验室</div>
+  <div class="links">
+    <a href="index.html">首页</a><a href="index.html#courses">知识库</a><a href="interview.html">面试</a><a href="stories.html">复盘</a>
+  </div>
+</nav>
+<main class="content" style="max-width:1200px;margin:0 auto;padding:90px 24px 60px;position:relative;z-index:1">
+<h1 style="font-size:26px;font-weight:900;color:var(--acc);margin-bottom:8px">知识自测 · 10 题快测</h1>
+<p style="color:var(--dim);font-size:14px;margin-bottom:26px">答完自动判分。答错的题回知识库对应课程页补课。</p>
+<div id="qscore" style="display:none">当前得分：0 / 0</div>
+<div class="quiz" id="quizBox"></div>
+</body>
+<script>
+"use strict";
+const QS=[
+{q:"工程力学：推杆受压应力公式？",o:["σ=F/A（力除面积）","σ=F×A","σ=E×ε","σ=My/I"],a:0,e:"σ=F/A：应力=力/面积。安全系数 1.5 起步校核。→ 01 工程力学"},
+{q:"电路分析：RC 暂态三要素法？",o:["初始值/时间常数/稳态值","电阻/电容/电感","电压/电流/功率","幅频/相频/带宽"],a:0,e:"f(t)=f∞+(f0−f∞)e^(−t/τ)，τ=RC。→ 02 电路分析"},
+{q:"精度设计：H7/g6 间隙范围？",o:["0.009~0.047mm","过盈配合","g6 上偏差为正","0.022~0.041mm"],a:0,e:"g6 上偏差 −0.009 → 间隙配合（最大间隙 0.047）。→ 08 机械精度设计"},
+{q:"电机拖动：步进失步三个主因？",o:["启动频率过高/惯量超限/衰减档过高","电压低/温度高/灰尘大","线松/地没接/屏蔽没做","背隙/爬行/共振"],a:0,e:"对策：加减速参数+低速验证+余量 8 倍。→ 09 电机与拖动"},
+{q:"传感器：光电对射误触发首查？",o:["光路被异物/堆料遮挡","环境光太亮","工件颜色深","电压波动"],a:0,e:"对射式靠遮断触发——安装避开工件堆叠区。→ 10 传感器与检测"},
+{q:"气动：挡气缸出口节流作用？",o:["伸出减速防工件弹出","排气加速","保压力","无作用"],a:0,e:"出口节流=排气侧节流→伸出慢→防弹出。→ 11 液压气压传动"},
+{q:"PLC：状态机 vs 顺序逻辑本质？",o:["状态不可跳级 vs 可穿状态","更快","更短","不需定时器"],a:0,e:"CASE 语言层面杜绝跳级；顺序逻辑穿状态排障靠猜。→ 12 PLC 应用技术"},
+{q:"电气控制：急停为什么常闭？",o:["断线=停机（故障安全）","更灵敏","更便宜","都一样"],a:0,e:"常闭：线断=信号消失=停机报警。→ 13 电气控制技术"},
+{q:"机电一体化：节拍 4.6s 怎么算？",o:["0.5+2.3+1+0.3+0.5","8×0.6","60÷13","2×2.3"],a:0,e:"送料+输送+识别+分拣+复位加总。→ 14 机电一体化系统"},
+{q:"机器视觉：误识别第一排查方向？",o:["查光（80% 根因）","换相机","上深度学习","碰运气调阈值"],a:0,e:"光源亮度/反光/环境光先查。→ 18 机器视觉"},
+];
+const qb=document.getElementById("quizBox"); let ans=0,cor=0;
+const qscore=document.getElementById("qscore");
+QS.forEach((q,i)=>{
+  const d=document.createElement("div"); d.className="q";
+  let h=`<h3><i>Q${i+1}</i>${q.q}</h3><div class="opts">`;
+  q.o.forEach((o,oi)=>h+=`<button class="opt">${String.fromCharCode(65+oi)}. ${o}</button>`);
+  h+=`</div><div class="expl">✓ ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}<br>${q.e}</div>`;
+  d.innerHTML=h; qb.appendChild(d);
+  d.addEventListener("click",e=>{
+    const btn=e.target.closest(".opt"); if(!btn||btn.classList.contains("ok")||btn.classList.contains("no"))return;
+    const oi=[...d.querySelectorAll(".opt")].indexOf(btn);
+    d.querySelectorAll(".opt").forEach((o,k)=>{if(k===q.a)o.classList.add("ok");else if(k===oi)o.classList.add("no")});
+    d.querySelector(".expl").classList.add("show"); d.classList.add("answered"); ans++; if(oi===q.a)cor++;
+    qscore.style.display="block"; qscore.textContent=`当前得分：${cor} / ${ans}（共 ${QS.length} 题）`;
+  });
+});
+</script>
+</html>
