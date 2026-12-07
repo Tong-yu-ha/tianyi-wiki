@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>17 C 语言与单片机 · 机电知识全典</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
+  <nav>
+    <a href="../index.html">← 课程总览</a>
+    <div class="group">力学与电路</div>
+    <a href="01-工程力学.html">01 工程力学</a>
+    <a href="02-电路分析.html">02 电路分析</a>
+    <a href="03-模拟电子技术.html">03 模拟电子技术</a>
+    <a href="04-数字电子技术.html">04 数字电子技术</a>
+    <div class="group">机械类</div>
+    <a href="05-机械制图与CAD.html">05 机械制图与 CAD</a>
+    <a href="06-机械设计基础.html">06 机械设计基础</a>
+    <a href="07-机械制造技术.html">07 机械制造技术</a>
+    <a href="08-机械精度设计.html">08 机械精度设计</a>
+    <div class="group">驱动与检测</div>
+    <a href="09-电机与拖动.html">09 电机与拖动</a>
+    <a href="10-传感器与检测.html">10 传感器与检测</a>
+    <a href="11-液压气压传动.html">11 液压气压传动</a>
+    <div class="group">控制类</div>
+    <a href="12-PLC应用技术.html">12 PLC 应用技术</a>
+    <a href="13-电气控制技术.html">13 电气控制技术</a>
+    <a href="14-机电一体化系统.html">14 机电一体化系统</a>
+    <a href="15-数控技术.html">15 数控技术</a>
+    <a href="16-机器人技术.html">16 机器人技术</a>
+    <div class="group">计算与智能</div>
+    <a href="17-C语言与单片机.html" class="cur">17 C 语言/单片机</a>
+    <a href="18-机器视觉.html">18 机器视觉</a>
+    <a href="19-组态与HMI.html">19 组态与 HMI</a>
+  </nav>
+</aside>
+<main class="content">
+<div class="course-head">
+  <span class="tag">17</span><span class="tag">C 语言与单片机</span>
+  <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
+</div>
+
+<h2>一、教材依据</h2>
+<div class="textbook">
+<b>主教材</b>：《C 程序设计》（谭浩强主编，清华大学出版社）+ STM32 官方教程（Cortex-M 内核手册 / ST 官方固件库文档）。<br>
+<b>课程定位</b>：计算与智能类入门课，先修《数字电子技术》（第 04 课）已解决"电路怎么搭逻辑"，本课解决"软件怎么写、硬件怎么驱动"。与《PLC 应用技术》（第 12 课）是两套控制实现路线——PLC 梯形图面向电气工程师，C 语言面向嵌入式工程师。<br>
+<b>教材章节对应</b>：C 语言基础（数据类型/运算符/程序结构、数组与指针、函数）、单片机架构（51/STM32：寄存器/存储器映射）、GPIO（推挽/开漏/上拉下拉、STM32 GPIO 模式）、定时器（SysTick/通用定时器：计数器/预分频/重装、溢出中断、PWM）、中断系统（NVIC、中断优先级、外部中断 EXTI）、串口通信（USART：波特率/帧格式 8N1、发送接收流程、缓冲区）、STM32 外设（ADC/DAC 概念）。<br>
+<b>深度要求</b>：教材深度=能写指针操作数组、能配 SysTick 与 EXTI、能算波特率分频；面试深度=被问"推挽与开漏区别"能答硬件层面、能讲清 NVIC 优先级组、能手算定时器时基。
+</div>
+
+<h2>二、课程目标</h2>
+<p>学完本课应能：①用 C 语言写结构化程序（数据类型/运算符/控制流/函数/数组/指针）；②说清单片机架构（寄存器/存储器映射/位操作）；③配置 GPIO 输入输出（推挽/开漏/上拉/下拉选型）；④配置定时器（SysTick 心跳、通用定时器时基、溢出中断、PWM 生成）；⑤配置中断（NVIC 优先级、外部中断 EXTI 下降沿触发）；⑥配置串口（USART 波特率、8N1 帧格式、收发流程、环形缓冲区）；⑦理解 ADC/DAC 采样概念。落点对应分拣线项目的"STM32 主控板"——采集传感器、驱动电机、串口上报状态。</p>
+<p>能力分层：识记层记住寄存器地址与位定义；理解层能推时基公式、能讲中断嵌套；应用层能写驱动代码；分析层能按需求选 GPIO 模式、算定时器参数。</p>
+
+<h2>三、知识体系</h2>
+<ul>
+  <li>C 语言基础 ★：数据类型/运算符/程序结构、函数与数组</li>
+  <li>数组与指针 ★：数组名即首地址、指针运算、二级指针概念</li>
+  <li>单片机架构 ★：51/STM32 寄存器、存储器映射、位操作</li>
+  <li>GPIO ★：推挽/开漏输出、上拉/下拉输入、STM32 GPIO 模式</li>
+  <li>定时器 ★：SysTick、通用定时器（计数器/预分频/重装）、溢出中断、PWM</li>
+  <li>中断系统 ★：NVIC、中断优先级、外部中断 EXTI</li>
+  <li>串口通信 ★：USART、波特率、8N1 帧格式、发送接收流程、缓冲区</li>
+  <li>STM32 外设 ▲：ADC 采样、DAC 输出概念</li>
+  <li>位操作与看门狗 ▲：BSRR、位带、看门狗喂狗</li>
+  <li>嵌入式 C 与 PC C 差异 ▲：内存/main/调试/固定宽度类型</li>
+</ul>
+
+<h2>四、理论精讲</h2>
+
+<h3>4.1 C 语言基础：数据类型、程序结构与函数</h3>
+<p>C 语言是嵌入式的事实标准：贴近硬件、可直接操作内存、编译后代码紧凑。基础数据类型：整型（char 1 字节 / short 2 / int 4 / long 4/8）、浮点（float 4 字节 / double 8）、无符号修饰（unsigned）。程序结构三件套：顺序结构（语句依次执行）、选择结构（if/else/switch）、循环结构（while/for/do-while）。函数 = 一段可复用的代码块：定义（返回类型+函数名+参数列表+函数体）、调用、返回值。main 是入口函数，单片机里 main 里写死循环（while(1)）是常态——没有操作系统，程序永远跑主循环。编译流程：源码 .c → 预处理（宏展开）→ 编译（生成汇编）→ 汇编（目标文件）→ 链接（地址分配）→ 烧录。</p>
+<div class="formula">数据类型大小（STM32 32 位）：<br>char=1B, short=2B, int=4B, long=4B, float=4B, double=8B<br>程序结构：顺序 / 选择(if,switch) / 循环(while,for)<br>函数：返回类型 函数名(参数){函数体}，main 是入口<br>单片机 main 范式：init(); while(1){poll();}（无 OS 主循环）<br>编译链：.c → 预处理 → 汇编 → 目标文件 → 链接 → 烧录</div>
+
+<h3>4.2 数组与指针：数组名即首地址</h3>
+<p>数组是一段连续内存的集合，类型相同、地址连续。数组名就是首元素的地址（常量指针）——数组名 arr 与 &arr[0] 等价，但 arr 不能自增（是常量）。指针是存地址的变量：声明 int *p，赋值 p=&a（取地址）或 p=arr（数组名转指针），解引用 *p 取内容。指针运算：p+1 指向下一个元素（按 sizeof(int) 步长，不是字节+1）。数组传参退化为指针：函数形参 int a[] 与 int *a 等价，函数内 sizeof(a) 是指针大小（4 字节）不是数组大小——这是经典坑。指针用途：遍历（p++）、传引用（让函数改调用者变量）、动态分配（malloc/free，嵌入式慎用）。</p>
+<div class="formula">数组：连续内存，数组名 = 首元素地址（常量）<br>指针：int *p; p = &a; *p 取内容<br>指针运算：p+1 步长 = sizeof(元素类型)<br>数组传参退化为指针：void f(int a[]) ≡ void f(int *a)<br>函数内 sizeof(a) = 4（指针），不是数组长度<br>用途：遍历 / 传引用 / 动态分配（嵌入式慎用）</div>
+
+<h3>4.3 单片机架构：寄存器与存储器映射</h3>
+<p>单片机 = CPU + 存储器 + 外设，51 与 STM32 架构思想一致：外设由寄存器控制，寄存器就是"可读写的特殊内存地址"。51 架构：4K Flash、128B RAM、SFR（特殊功能寄存器）位于 0x80~0xFF 区，用位可寻址。STM32（Cortex-M4）：Flash 64K~1MB、SRAM 20K~192KB、寄存器通过"存储器映射"访问——所有外设寄存器映射到统一地址空间（如 GPIOA 基地址 0x40020000，寄存器 MODER/OTYPER/BSRR 依次偏移）。位操作三件套：读-改-写（读寄存器→改某几位→写回）、位带（bit-band，把某位的读写映射到别名地址）、BSRR/BR 双寄存器（置位与复位分开写，避免读改写竞争）。</p>
+<div class="formula">单片机三要素：CPU + 存储器 + 外设寄存器<br>寄存器 = 可读写特殊内存地址，写 1/0 控制外设<br>STM32 存储器映射：外设基地址 + 寄存器偏移<br>例：GPIOA 0x40020000，MODER/OTYPER/BSRR 依次偏移<br>位操作：读-改-写 / 位带 / BSRR 置位与 BR 复位（防竞争）</div>
+
+<h3>4.4 GPIO：推挽/开漏/上拉/下拉</h3>
+<p>GPIO（通用输入输出）是单片机与外界交互的第一接口。输出模式分两种。推挽输出：上下两个 MOS 管轮流导通，能输出高电平（拉电流）也能输出低电平（灌电流），驱动能力强，最常用（LED、继电器、另一芯片输入）。开漏输出：只有下管，输出只能拉低，高电平靠外部上拉电阻——好处是"线与"逻辑（多个开漏输出接同一线，任一拉低则线低，典型用途 I2C 总线、电平转换），坏处是高电平电流能力弱。输入模式分两种。上拉输入：内部弱上拉（几十 kΩ），悬空时默认高电平，按键接地时读到低——适合按键检测。下拉输入：内部弱下拉，悬空默认低电平，外部拉高时读高。STM32 GPIO 模式：输入（浮空/上拉/下拉）、输出（推挽/开漏，速率可选）、复用（外设接管）、模拟（ADC 采样用，数字输出关闭）。</p>
+<div class="formula">输出模式：<br>推挽：上下管轮流导通，能拉能灌，驱动强，LED/继电器首选<br>开漏：只有下管，只能拉低，高靠外部上拉，"线与"逻辑，I2C/电平转换<br>输入模式：<br>上拉：悬空默认高，按键接地读低，按键检测首选<br>下拉：悬空默认低，外部拉高读高<br>STM32 模式：输入(浮空/上拉/下拉) / 输出(推挽/开漏) / 复用 / 模拟</div>
+
+<h3>4.5 定时器：SysTick、时基、溢出中断与 PWM</h3>
+<p>定时器是单片机的"时钟中枢"。SysTick 是 Cortex-M 内核自带的 24 位系统定时器，默认 24 位递减计数，常用来产生 1ms 系统心跳（tick），驱动调度器。通用定时器（如 TIM2）核心三件套：预分频器 PSC（把 APB 时钟 fAPB 除以 PSC+1 得到计数时钟）、自动重装寄存器 ARR（计数上限）、计数器 CNT（0~ARR 递减或递增）。溢出时间 T = (PSC+1)×(ARR+1)/fAPB。溢出中断：CNT 到 ARR（或 0）回卷时触发中断，主循环里清零标志位继续用。定时器典型用法：①定时采样（每 10ms 读传感器）②PWM 生成——在 CNT 与比较寄存器 CCR 比较，相等时翻转输出电平，占空比 = CCR/ARR，频率 = fAPB/((PSC+1)(ARR+1))。PWM 驱动电机调速、舵机、LED 调光全靠它。</p>
+<div class="formula">定时器时基：T = (PSC+1)×(ARR+1)/fAPB<br>例：fAPB=84MHz，PSC=8399，ARR=999 → T=10000/84MHz=0.119ms？<br>修正：PSC+1=8400，ARR+1=1000 → T=8400×1000/84MHz=0.1ms=100μs<br>PWM 占空比 = CCR/(ARR+1)，频率 = fAPB/((PSC+1)(ARR+1))<br>溢出中断：CNT 回卷触发，ISR 里清标志<br>SysTick：内核 24 位定时器，1ms 心跳驱动主循环调度</div>
+
+<h3>4.6 中断系统：NVIC、优先级与外部中断 EXTI</h3>
+<p>中断 = CPU 停下来处理突发事件再回去。NVIC（嵌套向量中断控制器）是 Cortex-M 的中断管理器：每个中断有抢占优先级（preemption，可嵌套，高抢占可打断低抢占）与子优先级（subpriority，只影响同抢占级的先后顺序，不能嵌套）。优先级分组决定抢占/子优先级各占几位（STM32 可配置）。中断流程：外设触发 → NVIC 仲裁（抢占级高者优先）→ CPU 压栈（PC、xPSR 等）→ 执行 ISR（中断服务函数）→ 返回（出栈恢复）。外部中断 EXTI：GPIO 引脚可配置上升沿/下降沿/双沿触发，经 EXTI 线送 NVIC。嵌入式铁律：ISR 里尽量短（置标志位/清标志位），耗时逻辑放主循环——中断里做太多会拖慢其他中断。</p>
+<div class="formula">NVIC 两维度：抢占优先级（可嵌套）/ 子优先级（只排序不嵌套）<br>中断流程：触发 → 仲裁 → 压栈 → ISR → 出栈返回<br>EXTI：GPIO 沿触发（上升/下降/双沿）→ EXTI 线 → NVIC<br>ISR 三原则：短、清标志、耗时逻辑放主循环<br>例：按键 EXTI 下降沿 → ISR 置 flag → 主循环 poll flag</div>
+
+<h3>4.7 串口通信：USART、波特率、8N1 与缓冲区</h3>
+<p>USART（通用同步异步收发器）是最常用通信口：异步模式无时钟线，靠双方约定波特率同步。帧格式 8N1 = 8 数据位 + 无校验 + 1 停止位（还有 8E1/8N2 等变体）。波特率 = 每秒钟传输的位数（如 115200 bps）。波特率误差来源：APB 时钟经分数分频生成，整数分频有舍入误差，选波特率时算误差小于 ±2% 才可靠。发送流程：写数据到数据寄存器 DR → 发送寄存器空 → 自动移位到 TX 线 → 发送完成标志置位。接收流程：RX 线收到起始位 → 移位到接收寄存器 → 接收完成标志置位 → 读 DR。缓冲区：发送缓冲（环形队列）+ 接收缓冲，避免字节丢失——ISR 里只做"收字节入缓冲"，主循环取缓冲处理。典型用途：调试打印 printf 重定向、与 PC 通信、与 PLC 透传。</p>
+<div class="formula">帧格式 8N1：1 起始位 + 8 数据位 + 无校验 + 1 停止位<br>波特率 115200 bps = 每秒 115200 位<br>发送：写 DR → 移位到 TX → 完成标志<br>接收：RX 起始位 → 移位入 DR → 完成标志<br>缓冲区：环形队列，ISR 入队、主循环出队，防丢字节<br>printf 重定向 fputc 到 USART，调试必备</div>
+
+<h3>4.8 STM32 外设：ADC 与 DAC 概念</h3>
+<p>ADC（模数转换）：把模拟电压（0~3.3V）转成数字（12 位 → 0~4095）。采样流程：通道选择 → 采样时间（电容充电）→ 转换 → 结果入 DR。STM32 ADC 支持多通道轮扫（定时器触发采样，多路传感器轮询）。分辨率公式：数字值 = Vin/Vref×4095。例：Vin=1.65V、Vref=3.3V → 2048。DAC（数模转换）：反向操作，把数字值转成模拟电压输出（Vout = D/4095×Vref），可用于波形发生器、模拟量输出控制。ADC/DAC 精度受参考电压稳定性与采样时间影响——Vref 漂则读数漂，这是测量系统校准的根源。</p>
+<div class="formula">ADC：Vin = D/4095×Vref（12 位）<br>例：Vin=1.65V, Vref=3.3V → D=2048<br>DAC：Vout = D/4095×Vref<br>采样时间：电容充电要够长，通道多则轮扫<br>精度根源：Vref 稳定性（漂则读数漂）</div>
+
+<h3>4.9 位操作实例与看门狗</h3>
+<p>位操作三件套落地实例：①读-改-写——GPIO->ODR |= (1<<3) 把第 3 位置 1（读 ODR→或运算→写回），缺点是多字节并发时读改写有竞争；②BSRR 双寄存器——GPIO->BSRR = (1<<3) 置位、GPIO->BSRR = (1<<(3+16)) 复位，写 1 立即生效无竞争，是驱动代码首选；③位带——STM32 把每个位映射到别名区（如 GPIOA ODR 的 bit3 映射到 0x42000000+偏移），读别名区=读该位，写别名区=只改该位，位操作原子化。看门狗（IWDG/WWDG）：独立看门狗在系统死循环时自动复位——主循环每轮"喂狗"（写 0xAAAA 清零计数器），若程序跑飞喂不了狗，超时即复位重启，是嵌入式最后的安全网。</p>
+<div class="formula">位操作三件套实例：<br>读-改-写：GPIO->ODR |= (1&lt;&lt;3)（有竞争）<br>BSRR：GPIO->BSRR = (1&lt;&lt;3) 置位 / (1&lt;&lt;19) 复位（无竞争，首选）<br>位带：位映射到别名区 0x42000000+，读写原子<br>看门狗 IWDG：主循环喂狗 0xAAAA，跑飞超时自动复位<br>价值：程序死循环的最后安全网</div>
+
+<h3>4.10 环形缓冲区实现</h3>
+<p>环形缓冲区（ring buffer）是 ISR 与主循环之间的安全数据通道：固定大小数组 + 头尾指针，ISR 入队（尾指针前进，主循环出队（头指针前进），指针绕回数组头形成"环"。判断满/空：满条件 (tail+1)%size==head，空条件 head==tail。防溢出：满时丢弃新字节并记溢出计数，主循环处理溢出报警。发送同理：主循环组帧写入发送缓冲，ISR 逐字节发出。价值：ISR 只动指针（O(1)），主循环批量处理，中间隔耦不怕时序抖动。</p>
+<div class="formula">环形缓冲：数组 + head/tail 指针，绕回成环<br>满：(tail+1)%size == head；空：head == tail<br>满时丢新字节 + 记溢出计数，主循环报警<br>ISR 入队出队 O(1)，主循环批量处理<br>价值：ISR 与主循环解耦，不怕时序抖动</div>
+
+<h3>4.11 STM32 与 PLC 通信集成</h3>
+<p>分拣线里 STM32 主控板常做 PLC 的"前置采集层"：STM32 采传感器（编码器计数/模拟量）→ USART 或 Modbus TCP 上报 PLC → PLC 决策 → STM32 执行（驱动执行器）。通信选型：单机近距离用 USART（8N1 115200），多设备以太网用 Modbus TCP（STM32 侧跑 Modbus TCP 协议栈）。数据帧设计：帧头(0xAA)+设备号+数据长度+数据+CRC16，PLC 侧按帧解析。可靠性：超时重传（发完 100ms 无应答重发 3 次）、心跳包（每 1s 发心跳，PLC 侧 3s 无心跳判离线）。</p>
+<div class="formula">集成角色：STM32 采集前置层 → PLC 决策 → STM32 执行<br>选型：近距离 USART 8N1 115200 / 多设备 Modbus TCP<br>帧结构：帧头 0xAA + 设备号 + 长度 + 数据 + CRC16<br>可靠性：超时重传（100ms 无应答重发 3 次）<br>心跳：每 1s 发，PLC 侧 3s 无心跳判离线</div>
+
+<h3>4.12 51 单片机架构速览</h3>
+<p>51 单片机是教学经典：8051 内核，4K Flash、128B RAM、4 个 8 位 IO 口（P0~P3）、2 个 16 位定时器、1 个串口、全双工。SFR（特殊功能寄存器）映射在 0x80~0xFF，可位寻址（0x80~0xFF 区 128 字节既字节寻址又位寻址）。位操作典型：sbit 位变量声明（如 sbit LED = P1^0），位变量直接读写引脚。51 的意义：理解"寄存器控制外设"的基本范式——STM32 只是把这套思想扩展到存储器映射+中断向量表+更多外设。学 51 概念再学 STM32，事半功倍。</p>
+<div class="formula">51：8051 内核，4K Flash，128B RAM，4×8 位 IO口<br>SFR 0x80~0xFF，字节+位双寻址<br>位变量：sbit LED = P1^0，直接读写引脚<br>2 个 16 位定时器 / 1 个全双工串口<br>意义：寄存器控制外设范式，STM32 是其扩展</div>
+
+<h3>4.13 嵌入式 C 与 PC C 的差异</h3>
+<p>同样写 C，嵌入式与 PC 差异大。内存：PC 有 GB 级内存与虚拟内存，嵌入式 SRAM 只有几十 KB——数组大小要算好，禁止 malloc 动态分配（碎片+不可预测）。main 结构：PC 可退出返回，嵌入式 main 永不返回（while(1) 主循环）。编译器：PC 用 gcc/clang 优化激进，嵌入式用 armcc/gcc -O0 保调试确定性。调试：PC 用 gdb+IDE 图形调试，嵌入式用 JTAG/SWD 在线仿真+串口 printf 打印。数据类型：PC 上 long=8 字节，ARM 32 位 long=4 字节——跨平台代码用 <stdint.h> 固定宽度类型（uint16_t/uint32_t）。</p>
+<div class="formula">内存：PC GB 级 vs 嵌入式几十 KB，数组算好禁 malloc<br>main：PC 可退出，嵌入式 while(1) 永不返回<br>编译：PC 激进优化，嵌入式保确定性<br>调试：JTAG/SWD 在线仿真 + printf<br>数据类型：用 stdint.h 固定宽度（uint16_t/uint32_t）跨平台</div>
+
+<h2>五、典型例题</h2>
+
+<h3>5.1 指针与数组</h3>
+<p><b>题目</b>：int a[5] = {10,20,30,40,50}; int *p = a; 问 *(p+2) 是多少？p[3] 呢？sizeof(a) 与 sizeof(p) 各多少？</p>
+<p><b>解</b>：p 指向 a[0]=10。p+2 指向 a[2]=30，*(p+2)=30。p[3] 等价 *(p+3) 指向 a[4]=50。sizeof(a)=5×4=20 字节（数组总大小）；sizeof(p)=4 字节（指针变量大小）。</p>
+<div class="formula">p+2 → a[2] = 30<br>p[3] → a[4] = 50<br>sizeof(a) = 20 B（数组总大小）<br>sizeof(p) = 4 B（指针大小）</div>
+<p><b>结论</b>：指针算术按元素步长移动，数组名是首地址常量，函数内 sizeof 退化为指针大小。</p>
+
+<h3>5.2 定时器时基计算</h3>
+<p><b>题目</b>：STM32F103 APB1 时钟 36MHz，通用定时器 TIM2 要求 10ms 溢出，求 PSC 与 ARR。</p>
+<p><b>解</b>：T=(PSC+1)(ARR+1)/36MHz=10ms=0.01s，(PSC+1)(ARR+1)=360000。取 ARR+1=36000（ARR=35999），PSC+1=10（PSC=9）。验证：36000×10/36MHz=0.01s=10ms ✓。</p>
+<div class="formula">(PSC+1)(ARR+1) = 36MHz × 10ms = 360000<br>取 ARR = 35999，PSC = 9<br>验证：36000 × 10 / 36MHz = 10 ms ✓</div>
+<p><b>结论</b>：先算乘积再拆分，ARR 尽量取大值让分辨率细，PSC 取小值让计数时钟快。</p>
+
+<h3>5.3 PWM 占空比计算</h3>
+<p><b>题目</b>：要求 PWM 频率 10kHz、占空比 40%，APB1 时钟 36MHz，求 PSC、ARR、CCR。</p>
+<p><b>解</b>：周期 T=1/10kHz=100μs，(PSC+1)(ARR+1)=36MHz×100μs=3600。取 ARR+1=360（ARR=359），PSC+1=10（PSC=9）。CCR = 占空比×ARR+1 = 0.4×360 = 144。CNT 与 CCR 比较相等时翻转，CNT=144 时输出翻转，占空比 144/360=40% ✓。</p>
+<div class="formula">周期 100μs，(PSC+1)(ARR+1)=3600<br>ARR=359, PSC=9<br>CCR = 0.4 × 360 = 144，占空比 40% ✓</div>
+<p><b>结论</b>：PWM 参数三步——先定频率定周期，算 (PSC+1)(ARR+1)，再按占空比定 CCR。</p>
+
+<h3>5.4 波特率误差校验</h3>
+<p><b>题目</b>：STM32F103 APB1 36MHz，USART2 要求 115200，求分频值与实际波特率误差。</p>
+<p><b>解</b>：USART 波特率 = fAPB/(16×USARTDIV)，USARTDIV=36MHz/(16×115200)=19.53。整数部分 19，小数部分 0.53×16=8.48 取 8（mantissa），USARTDIV=19+8/16=19.5。实际波特率 = 36MHz/(16×19.5)=115384.6，误差 = (115384.6−115200)/115200=0.16%，远小于 2% ✓。</p>
+<div class="formula">USARTDIV = 36MHz/(16×115200) = 19.53<br>整数 19，小数 0.53×16=8.48 → 取 8<br>实际波特率 = 36MHz/(16×19.5) = 115384.6<br>误差 0.16% &lt; 2% ✓</div>
+<p><b>结论</b>：分频取整有误差但一般可接受，超 ±2% 时换晶振或改波特率。</p>
+
+<h3>5.5 ADC 采样</h3>
+<p><b>题目</b>：STM32 12 位 ADC，Vref=3.3V，采样到 2048，求输入电压；若要求 1mV 分辨率，12 位够吗？</p>
+<p><b>解</b>：Vin = 2048/4095×3.3 = 1.65V。1mV 分辨率需要 3.3V/1mV=3300 级，12 位 4095 级 &gt; 3300，够用（LSB=3.3/4095=0.806mV）。</p>
+<div class="formula">Vin = 2048/4095 × 3.3 = 1.65 V<br>LSB = 3.3/4095 = 0.806 mV<br>12 位 4095 级 &gt; 3300 级（1mV 需求）→ 够</div>
+<p><b>结论</b>：12 位 ADC 的 LSB≈0.8mV，满足 1mV 分辨率需求；更高精度需 16 位或外部基准。</p>
+
+<h3>5.6 按键消抖软件实现</h3>
+<p><b>题目</b>：按键接 EXTI 下降沿触发，机械抖动约 20ms，用 SysTick 1ms 节拍写消抖逻辑。</p>
+<p><b>解</b>：EXTI 下降沿 ISR 里置 flag=1 并记时间戳；主循环 poll flag，命中后延时 20ms（20 个 SysTick tick）再读 GPIO 电平：仍为低则确认按下（执行动作），否则视为抖动丢弃；确认后清 flag。消抖三要素：边沿触发+延时确认+电平复测。</p>
+<div class="formula">EXTI 下降沿 → ISR 置 flag + 时间戳<br>主循环：flag==1 → 延时 20 tick → 读 GPIO<br>电平仍低 → 确认按下执行动作；电平已高 → 抖动丢弃<br>消抖三要素：边沿触发 / 延时 20ms / 电平复测</div>
+<p><b>结论</b>：软件消抖=边沿触发+20ms 延时+电平复测，比硬件 RC 更灵活可参数化。</p>
+
+<h3>5.7 SysTick 节拍与任务调度</h3>
+<p><b>题目</b>：用 SysTick 配 1ms 节拍，主循环里 10ms 采传感器、100ms 上报串口、500ms 喂看门狗，怎么组织？</p>
+<p><b>解</b>：SysTick 中断里 tick++（全局计数）；主循环按 tick 取模分流：tick%10==0 采样、tick%100==0 上报、tick%500==0 喂狗（写 IWDG 清零）。节拍统一由一个计数器管理，避免多个定时器资源冲突——这是嵌入式"时间片轮询"骨架。</p>
+<div class="formula">SysTick ISR：tick++（1ms 一次）<br>主循环：tick%10==0 → 采样传感器<br>tick%100==0 → 串口上报<br>tick%500==0 → 喂看门狗<br>统一节拍器管理多任务，时间片轮询骨架</div>
+<p><b>结论</b>：一个 SysTick 节拍器+取模分流，是无 OS 嵌入式多任务的经典骨架。</p>
+
+<h3>5.8 环形缓冲区满溢判断</h3>
+<p><b>题目</b>：环形缓冲区 size=16，head=3，tail=12，判断状态？若再入 5 个字节后 tail=？会不会溢出？</p>
+<p><b>解</b>：head≠tail 且 (tail+1)%16=13≠head=3 → 非空；head=3 ≠ (tail+1)%16=13 → 非满，有 9 个空位（head 到 tail 间 9 字节）。再入 5 字节 tail=17%16=1。注意 tail=1 时 (tail+1)%16=2 ≠ head=3，仍未满；入到 tail=2 时 (2+1)%16=3==head 才满。满判据是"入队前检查 (tail+1)%size==head"，不是尾指针数值。</p>
+<div class="formula">head=3, tail=12：非空非满，9 空位<br>再入 5：tail=17%16=1<br>tail=2 时 (tail+1)%16=3==head → 满<br>满判据：入队前 (tail+1)%size == head<br>注意：tail 数值不能判满，必须用该式</div>
+<p><b>结论</b>：环形缓冲满/空判断用指针关系式，不能用尾指针数值直接比较。</p>
+
+<h2>六、课后作业</h2>
+<div class="hw-box">
+<h3>课后作业（5-10 题）</h3>
+<ol>
+  <li>int 类型在 STM32 上占几字节？unsigned int 范围？</li>
+  <li>int a[4]; int *p=&a[1]; 问 *p 与 *(p+2) 各是什么？</li>
+  <li>函数 void f(int a[]) 里 sizeof(a) 是多少？为什么？</li>
+  <li>推挽输出与开漏输出的硬件区别？开漏适合什么场景？</li>
+  <li>按键输入为什么用上拉输入？悬空时读到什么电平？</li>
+  <li>fAPB=84MHz，要求 1s 溢出，求 PSC 与 ARR 的一组解。</li>
+  <li>NVIC 抢占优先级与子优先级的区别是什么？</li>
+  <li>8N1 帧格式包含哪些位？115200 波特率每秒传多少字节？</li>
+  <li>USART 接收缓冲区为什么用环形队列？</li>
+  <li>12 位 ADC 采样到 3000，Vref=3.3V，求输入电压。</li>
+  <li>BSRR 置位与复位寄存器的写法？为什么比读-改-写好？</li>
+  <li>看门狗为什么必须喂狗？不喂会怎样？</li>
+  <li>环形缓冲区 size=16、head=3、tail=12，再入 5 字节后 tail=？</li>
+</ol>
+<div class="ans">
+<b>参考答案</b><br>
+①4 字节，0~4294967295；<br>
+②*a=a[1]（数组第 2 个元素），*(p+2)=a[3]；<br>
+③4 字节（数组传参退化为指针）；<br>
+④推挽上下管轮流能拉能灌，开漏只有下管只能拉低、高靠外部上拉，开漏适合"线与"逻辑（I2C/电平转换）；<br>
+⑤上拉悬空默认高电平，按键接地读低，避免悬空噪声；<br>
+⑥(PSC+1)(ARR+1)=84MHz×1s=84000000，取 ARR=8399999，PSC=7；<br>
+⑦抢占优先级可嵌套（高打断低），子优先级只决定同抢占级内顺序不嵌套；<br>
+⑧1 起始+8 数据+1 停止=10 位/字节，115200/10=11520B/s；<br>
+⑨ISR 入队、主循环出队，FIFO 防丢字节防溢出；<br>
+⑩Vin=3000/4095×3.3=2.416V；<br>
+⑪GPIO->BSRR=(1&lt;&lt;n) 置位、(1&lt;&lt;(n+16)) 复位，写 1 立即生效无读改写竞争；<br>
+⑫看门狗超时自动复位，程序跑飞时主循环停喂狗，复位重启是最后安全网；<br>
+⑬tail=17%16=1，入队前判 (tail+1)%16==head 才满。</div>
+</div>
+
+<h2>七、视频资源</h2>
+<div class="video-box">
+<h3>推荐视频学习路径</h3>
+<div class="v"><i>①</i> C 语言基础语法与数据类型<span class="kw">——B站搜"C语言 数据类型 运算符 谭浩强"</span></div>
+<div class="v"><i>②</i> 数组与指针精讲（数组名即首地址）<span class="kw">——搜"C语言 指针 数组名 首地址"</span></div>
+<div class="v"><i>③</i> STM32 GPIO 推挽开漏上拉下拉<span class="kw">——搜"STM32 GPIO 推挽 开漏 上拉 下拉 区别"</span></div>
+<div class="v"><i>④</i> 定时器时基计算与 PWM 生成<span class="kw">——搜"STM32 定时器 预分频 重装 PWM 占空比"</span></div>
+<div class="v"><i>⑤</i> NVIC 中断优先级与 EXTI<span class="kw">——搜"STM32 NVIC 中断优先级 外部中断 EXTI"</span></div>
+<div class="v"><i>⑥</i> USART 串口通信与环形缓冲区<span class="kw">——搜"STM32 USART 波特率 8N1 环形缓冲区"</span></div>
+<div class="v"><i>⑦</i> 位带与 BSRR 位操作实例<span class="kw">——搜"STM32 位带 BSRR 位操作 寄存器"</span></div>
+<div class="v"><i>⑧</i> 看门狗与程序复位<span class="kw">——搜"STM32 看门狗 IWDG 喂狗 复位"</span></div>
+<div class="v"><i>⑨</i> 环形缓冲区与 ISR 解耦<span class="kw">——搜"环形缓冲区 串口接收 ISR 主循环 解耦"</span></div>
+</div>
+
+<h2>八、易错警示</h2>
+<div class="warn"><b>坑1：函数内 sizeof(数组) 当数组长度</b>——现象：循环越界。根因：数组传参退化为指针，sizeof=4。防法：数组长度作为参数另传或用常量宏。</div>
+<div class="warn"><b>坑2：开漏输出忘外部上拉</b>——现象：高电平读不到。根因：开漏只能拉低，高靠外部。防法：开漏输出必须接上拉电阻（或用上拉输入模式）。</div>
+<div class="warn"><b>坑3：定时器公式忘 +1</b>——现象：实际周期差一倍。根因：PSC/ARR 是"减 1"寄存器，实际分频是 PSC+1。防法：公式里永远写 (PSC+1)(ARR+1)。</div>
+<div class="warn"><b>坑4：ISR 里干重活</b>——现象：其他中断延迟、按键失灵。根因：中断嵌套被拖慢。防法：ISR 只置标志，耗时逻辑放主循环。</div>
+<div class="warn"><b>坑5：波特率没算误差</b>——现象：通信乱码。根因：分频取整误差超 ±2%。防法：算 USARTDIV 验证误差，超了就换晶振或波特率。</div>
+<div class="warn"><b>坑6：推挽输出接按键直接读</b>——现象：按键读数随机。根因：输出模式驱动引脚，读不到外部电平变化。防法：按键必须切输入模式（上拉/下拉）再读。</div>
+<div class="warn"><b>坑7：ADC 采样时间不够</b>——现象：读数跳动。根因：采样电容没充满。防法：通道电阻大则加长采样时间，或用定时器触发轮扫。</div>
+<div class="warn"><b>坑8：读-改-写并发竞争</b>——现象：两个 ISR 同时改寄存器某一位时丢更新。根法：位操作改用 BSRR 置位/复位寄存器，写 1 原子生效。</div>
+<div class="warn"><b>坑9：浮点数当精确值用</b>——现象：0.1+0.2≠0.3 比较失败。根因：float 是二进制近似。防法：比较用误差容差（fabs(a-b)&lt;1e-4），计数用整型。</div>
+
+<h2>九、考点与面试</h2>
+<table>
+  <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
+  <tr><td>数组与指针</td><td>手算指针</td><td>数组名=首地址常量，p+1 按元素步长，函数内 sizeof 退化为指针</td></tr>
+  <tr><td>GPIO 模式</td><td>说区别</td><td>推挽能拉能灌、开漏只能拉低靠外部上拉、上拉输入默认高适合按键</td></tr>
+  <tr><td>定时器时基</td><td>算参数</td><td>T=(PSC+1)(ARR+1)/fAPB，PWM 占空比=CCR/(ARR+1)</td></tr>
+  <tr><td>NVIC 优先级</td><td>说嵌套</td><td>抢占优先级可嵌套、子优先级只排序，ISR 短+清标志</td></tr>
+  <tr><td>USART 帧格式</td><td>算波特率</td><td>8N1=起始+8 数据+停止，USARTDIV 误差&lt;±2%</td></tr>
+  <tr><td>存储器映射</td><td>说架构</td><td>寄存器=可读写特殊地址，外设基地址+偏移，BSRR 防读改写竞争</td></tr>
+  <tr><td>ADC 采样</td><td>算电压</td><td>Vin=D/4095×Vref，采样时间要够，Vref 稳定是精度根源</td></tr>
+  <tr><td>位操作</td><td>说三件套</td><td>读-改-写有竞争、BSRR 原子、位带别名区映射</td></tr>
+  <tr><td>看门狗</td><td>说机制</td><td>主循环喂狗，跑飞超时自动复位，嵌入式最后安全网</td></tr>
+  <tr><td>环形缓冲</td><td>说判据</td><td>满=(tail+1)%size==head，空=head==tail，ISR 与主循环解耦</td></tr>
+</table>
+
+<h2>十、项目结合</h2>
+<div class="project-box">
+<h3>✦ 与分拣线项目结合（面试讲法）</h3>
+<ul>
+  <li>本课知识在项目里的落点：分拣线"STM32 主控板"——GPIO 驱动传感器与继电器、定时器 PWM 调速传送带、EXTI 检测到位信号、USART 上报 PLC/上位机、ADC 采集模拟量（电位器/温度）、看门狗保活。</li>
+  <li>面试被问"推挽与开漏怎么选"时的答法：驱动 LED/继电器选推挽（能拉能灌驱动强），多设备共享总线选开漏（线与逻辑+电平转换），按键输入选上拉输入（悬空默认高防噪声）。</li>
+  <li>延伸：能手算定时器时基与 PWM 占空比、能配 NVIC 优先级与 EXTI 下降沿、能写 USART 环形缓冲区收发，被问"ISR 里能做什么"答"只置标志，耗时逻辑放主循环"。</li>
+</ul>
+</div>
+</main>
+<div class="theme-switch" id="themeSwitch">
+  <button data-t="theme-paper" class="on">📜 羊皮纸</button>
+  <button data-t="theme-green">🌿 护眼绿</button>
+  <button data-t="theme-gray">☁️ 浅灰</button>
+  <button data-t="theme-dark">🌙 深夜</button>
+</div>
+<script>
+"use strict";
+(function(){
+  const apply=t=>{document.body.className=document.body.className.replace(/theme-\w+/g,"").trim();
+    if(t!=="theme-paper"&&t!=="")document.body.classList.add(t);
+    document.querySelectorAll("#themeSwitch button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+    try{localStorage.setItem("mk-theme",t)}catch(e){}};
+  let t0="theme-paper";try{t0=localStorage.getItem("mk-theme")||"theme-paper"}catch(e){}
+  apply(t0);
+  document.querySelectorAll("#themeSwitch button").forEach(b=>b.onclick=()=>apply(b.dataset.t));
+})();
+</script>
+</body>
+</html>
