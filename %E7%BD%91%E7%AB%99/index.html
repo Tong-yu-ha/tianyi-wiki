@@ -51,7 +51,7 @@ h2.sec{font-size:29px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
 h2.sec span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 p.secdesc{color:var(--dim);font-size:14.5px;margin-bottom:36px}
 .flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center}
-.flow .step{flex:1;min-width:155px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center;position:relative;transition:.3s;backdrop-filter:blur(8px)}
+.flow .step{flex:1;min-width:155px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center;position:relative;transition:.3s;backdrop-filter:blur(8px);cursor:pointer}
 .flow .step:hover{border-color:var(--acc);transform:translateY(-6px);box-shadow:0 16px 40px var(--shadow)}
 .flow .step .ico{font-size:28px;margin-bottom:10px;animation:floaty 4s ease-in-out infinite;animation-delay:var(--d,0s)}
 .flow .step b{display:block;font-size:15px;margin-bottom:4px}
@@ -61,7 +61,7 @@ p.secdesc{color:var(--dim);font-size:14.5px;margin-bottom:36px}
 @keyframes flowdot{0%{transform:translate(0,-50%);opacity:0}30%{opacity:1}100%{transform:translate(14px,-50%);opacity:0}}
 .flow .step:last-child::after,.flow .step:last-child::before{content:none}
 .path{display:flex;flex-wrap:wrap;gap:0;margin-top:14px}
-.path .p{flex:1;min-width:170px;text-align:center;position:relative;padding:26px 14px 20px}
+.path .p{flex:1;min-width:170px;text-align:center;position:relative;padding:26px 14px 20px;cursor:pointer}
 .path .p .circ{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-weight:900;color:var(--acc);background:var(--bg);position:relative;z-index:2;transition:.4s}
 .path .p:hover .circ{background:var(--acc);color:#fff;transform:scale(1.12) rotate(8deg);box-shadow:0 0 22px rgba(138,90,43,.3)}
 .path .p::before{content:"";position:absolute;top:47px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));opacity:.35}
@@ -124,20 +124,20 @@ footer b{color:var(--txt)}
   <h2 class="sec">分拣产线 · <span>全流程</span></h2>
   <p class="secdesc">面试时这一屏就是你的开场白：每个环节都有选型计算、图纸与真实调试记录。</p>
   <div class="flow">
-    <div class="step" style="--d:0s"><div class="ico">📦</div><b>料仓上料</b><small>光电检测 · 送料气缸 16mm</small></div>
-    <div class="step" style="--d:.5s"><div class="ico">🎡</div><b>步进传送</b><small>57 步进 · 0.15 m/s</small></div>
-    <div class="step" style="--d:1s"><div class="ico">📷</div><b>视觉识别</b><small>USB 相机 · HSV 阈值</small></div>
-    <div class="step" style="--d:1.5s"><div class="ico">🚧</div><b>三仓位分拣</b><small>挡气缸 ×3 · 缸径 20mm</small></div>
-    <div class="step" style="--d:2s"><div class="ico">🚨</div><b>满仓停机</b><small>接近开关 · 报警独立通道</small></div>
+    <div class="step" data-href="courses/10-传感器与检测.html" title="点击进入传感器课程"><div class="ico">📦</div><b>料仓上料</b><small>光电检测 · 送料气缸 16mm</small></div>
+    <div class="step" data-href="courses/09-电机与拖动.html" title="点击进入电机课程"><div class="ico">🎡</div><b>步进传送</b><small>57 步进 · 0.15 m/s</small></div>
+    <div class="step" data-href="courses/18-机器视觉.html" title="点击进入视觉课程"><div class="ico">📷</div><b>视觉识别</b><small>USB 相机 · HSV 阈值</small></div>
+    <div class="step" data-href="courses/11-液压气压传动.html" title="点击进入气动课程"><div class="ico">🚧</div><b>三仓位分拣</b><small>挡气缸 ×3 · 缸径 20mm</small></div>
+    <div class="step" data-href="courses/12-PLC应用技术.html" title="点击进入 PLC 课程"><div class="ico">🚨</div><b>满仓停机</b><small>接近开关 · 报警独立通道</small></div>
   </div>
 
   <h2 class="sec" style="margin-top:84px">学习路径 · <span>从这开始</span></h2>
   <p class="secdesc">不知道从哪看起？按这条路径走：补课 → 动手 → 自测 → 求职。</p>
   <div class="path">
-    <div class="p"><div class="circ">1</div><b>补课</b><br><small>19 门课知识库（下方）→ 点卡片进全量页</small></div>
-    <div class="p"><div class="circ">2</div><b>动手</b><br><small>25 号启动包 · 采购清单 · 90 天计划</small></div>
-    <div class="p"><div class="circ">3</div><b>自测</b><br><small>quiz.html 10 题快测 + 阶段验收题库</small></div>
-    <div class="p"><div class="circ">4</div><b>求职</b><br><small>interview.html 20 题 + 简历模板 · 模拟面试</small></div>
+    <div class="p" data-href="#courses" title="点击跳到知识库"><div class="circ">1</div><b>补课</b><br><small>19 门课知识库（下方）→ 点卡片进全量页</small></div>
+    <div class="p" data-href="#demo" title="点击看数字孪生演示"><div class="circ">2</div><b>动手</b><br><small>数字孪生演示（GitHub 有采购清单）</small></div>
+    <div class="p" data-href="quiz.html" title="点击去自测"><div class="circ">3</div><b>自测</b><br><small>quiz.html 10 题快测 + 阶段验收题库</small></div>
+    <div class="p" data-href="interview.html" title="点击去面试题库"><div class="circ">4</div><b>求职</b><br><small>interview.html 20 题 + 简历模板 · 模拟面试</small></div>
   </div>
 </section>
 
@@ -244,6 +244,14 @@ COURSES.forEach(c=>{
     <div class="peek">${c.peek}<div class="f">${c.f}</div></div>
     <div class="go">进入完整知识页 →</div>`;
   grid.appendChild(d); io.observe(d);
+});
+/* 流程步骤 + 学习路径点击跳转 */
+document.querySelectorAll("[data-href]").forEach(el=>{
+  el.addEventListener("click",()=>{
+    const href=el.dataset.href;
+    if(href.startsWith("#"))location.hash=href.slice(1);
+    else location.href=href;
+  });
 });
 </script>
 </body>
