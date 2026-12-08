@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,7 +43,7 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材</b>：《WinCC 组态软件基础教程》（西门子官方培训教材）+《组态王（KingView）使用手册》——本课画面设计、变量系统、报警系统的方法论按两书通用流程展开，通信组态按各自手册。<br>
 <b>课程定位</b>：机电一体化专业的控制类核心课。先修《PLC 应用技术》（第 12 课）已讲梯形图与 PLC 硬件，本课回答"人怎么和机器对话"——用组态软件把 PLC 状态可视化并反向控制，是自动化系统的"最后一块屏"。<br>
@@ -50,7 +51,7 @@
 <b>深度要求</b>：教材深度=能独立完成四画面组态与变量表设计、能写 10 条分级报警；面试深度=能讲清变量与 PLC 地址的映射关系、能解释报警分级策略。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <h3>知识目标</h3>
 <p>① 掌握组态软件的功能（画面/变量/报警/趋势）与组成架构；② 掌握 HMI 硬件选型（触摸屏类型/通信接口）；③ 掌握画面规划原则（四画面）与控件使用；④ 掌握变量系统设计（地址映射/数据类型/读写属性）；⑤ 掌握报警分级与记录归档；⑥ 掌握配方管理与 PLC 通信组态（PROFINET/Modbus TCP）。</p>
 <h3>能力目标</h3>
@@ -58,7 +59,7 @@
 <h3>素养目标</h3>
 <p>① 建立"界面为操作工服务"的设计观——少层级、大按钮、少文字；② 养成"变量命名即文档"的规范习惯；③ 形成"报警即事故线索"的归档意识。</p>
 
-<h2>三、知识体系表</h2>
+<h2 class="acc-head">三、知识体系表</h2>
 <table>
   <tr><th>模块</th><th>核心概念</th><th>关键公式/判据</th></tr>
   <tr><td>组态概述</td><td>画面/变量/报警/趋势</td><td>组态软件+运行系统+通信三层架构</td></tr>
@@ -70,7 +71,7 @@
   <tr><td>PLC 通信</td><td>PROFINET/Modbus TCP</td><td>变量驱动与采集周期</td></tr>
 </table>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 <p>本章按教材正文深度展开：每小节按"概念引入 → 严格定义 → 原理推导 → 公式块 → 例题演算 → 应用场景 → 本节小结"组织，配公式块与完整例题演算，可直接当教材正文学习。</p>
 
 <h3>4.1　组态软件概述：画面、变量、报警与趋势</h3>
@@ -129,7 +130,7 @@
 <p><b>应用场景。</b>本项目分拣线：HMI 与西门子 PLC 用 PROFINET 组态（向导自动映射变量）；若 PLC 为第三方设备则 Modbus TCP（配 IP+寄存器地址）；采集周期 100ms 平衡实时性与负载。</p>
 <p><b>本节小结。</b>通信一句话：西门子生态 PROFINET（自动）、异构 Modbus TCP（通用手动）；采集周期 100ms 平衡实时与负载；排查五步 ping→驱动→地址→单测→全量。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <h3>例题 1　变量表设计</h3>
 <p><b>题目</b>：传送带有"运行状态（读）""启动按钮（写）""速度设定（写 REAL）"三个需求，PLC 地址 I0.1/Q0.1/MD200，设计变量表条目。</p>
@@ -211,7 +212,7 @@
 <div class="formula">延时 3s 逻辑 → PLC 侧（TON 定时器梯形图）<br>HMI 侧：启动按钮（写 Q0.1）+ 运行指示灯（读 I0.1）<br>分工铁律：控制逻辑在 PLC、显示与按钮在 HMI<br>反例：逻辑放 HMI → HMI 卡顿即失控（安全隐患）</div>
 <p><b>结论</b>：控制逻辑必须留在 PLC——HMI 只做"看"与"按"，这是安全架构的铁律。</p>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -229,7 +230,7 @@
 <div class="ans"><b>答案要点</b>：① 画面/变量/报警/趋势；组态系统+运行系统+通信驱动；② 电阻压力定位耐厚手套、电容人体电容灵敏、红外对射大屏；③ 主画面总览/操作画面动作/报警画面异常/配方画面换产，两级导航；④ Arm_Grasp_Done｜BOOL｜只读｜I0.3；Arm_Grasp_Btn｜BOOL｜读写｜Q0.3；Arm_Count｜INT｜只读｜MW100；⑤ 温度偏高警告（可在线处理）、气缸未到位停机（动作失败须停）、急停停机；⑥ 报警号 Vision_Trip_01+时间+变量+触发值+恢复值+确认人+确认时间；⑦ 编辑配方→选→确认→批量写变量→PLC 生效，记录版本+账号；⑧ 乱值/不刷新——HMI 改 40008 或 PLC 映射改 40005，两端一致；⑨ 带宽=150×10/0.1=15KB/s=120kbit/s，串口 T≥150×10×8/115200≈1.04s；⑩ 控制逻辑在 PLC（HMI 卡顿即失控），HMI 只做显示与按钮。</div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站学习视频（按顺序看）</h3>
 <div class="v"><i>1</i><span>组态软件概述与三层架构<span class="kw">　搜索关键词：组态软件 WinCC 组态王 画面 变量 报警 趋势</span></span></div>
@@ -245,7 +246,7 @@
 <p><b>学习建议</b>：先看组态概述与三层架构（组态≠编程是总纲）；四画面与变量表是本课核心，每个视频动手建一遍；报警分级与配方管理按本项目实例配置；最后跟通信视频把 Modbus TCP 调通——ping→驱动→地址→单测→全量五步排查。</p>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>① 把控制逻辑写进 HMI</b>：延时/互锁/安全逻辑必须留在 PLC——HMI 卡顿或死机即失控，这是安全架构铁律；HMI 只做"看"与"按"。</div>
 <div class="warn"><b>② 变量地址与 PLC 不一致</b>：改 PLC 地址不同步改变量表，"监控的是另一个设备"——变量表地址必须与 PLC 程序逐条核对。</div>
 <div class="warn"><b>③ 读写属性配反</b>：传感器状态配成读写（操作工能改传感器值=灾难）、按钮配成只读（按了没反应）——只读=显示、读写=操作。</div>
@@ -257,7 +258,7 @@
 <div class="warn"><b>⑨ 触摸屏不按现场环境选</b>：操作工戴厚手套却选电容屏（失灵）、户外强光选红外屏（误触发）——按手套/环境选型。</div>
 <div class="warn"><b>⑩ 配方下发无版本记录</b>：配方改了没有版本号与账号，出问题查不到谁改的——配方版本+下发账号+时间必须记录。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
 <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
 <tr><td>组态概述</td><td>四功能与三层架构</td><td>画面/变量/报警/趋势；组态系统+运行系统+通信驱动；组态≠编程。</td></tr>
@@ -272,7 +273,7 @@
 <tr><td>面试追问</td><td>"报警分级怎么定""通信不通怎么查"</td><td>后果严重性×紧迫性；ping→驱动→地址→单测→全量五步。</td></tr>
 </table>
 
-<h2>十、项目结合</h2>
+<h2 class="acc-head">十、项目结合</h2>
 <div class="project-box">
 <h3>分拣线项目中的组态与 HMI</h3>
 <p>本项目（机电一体化分拣线）中至少 6 处用到本课知识：</p>
@@ -298,6 +299,7 @@
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
