@@ -169,11 +169,32 @@ footer b{color:var(--txt)}
   transition:.35s;z-index:98;backdrop-filter:blur(10px);box-shadow:0 6px 18px var(--shadow)}
 #toTop.show{opacity:1;pointer-events:auto}
 #toTop:hover{transform:translateY(-4px);box-shadow:0 12px 28px var(--shadow)}
+/* ===== 全面美化 v4 ===== */
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:8px;border:2px solid var(--bg)}
+*{scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+/* 玻璃卡片 */
+.course,.lp-stage,.ps,.calc-box,.flow .step{backdrop-filter:blur(14px) saturate(1.6)}
+.course{position:relative;overflow:hidden}
+.course::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(79,140,255,.09),transparent 60%);opacity:0;transition:.4s;pointer-events:none}
+.course:hover::after{opacity:1}
+/* 交错入场 */
+.rv{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+/* hero 光晕 */
+.hero::before{content:"";position:absolute;width:1000px;height:1000px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,140,255,.1),transparent 65%);top:-320px;left:50%;transform:translateX(-50%);pointer-events:none}
+.hero h1 em{animation:pulseGlow 4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(79,140,255,.2))}50%{filter:drop-shadow(0 0 28px rgba(34,211,167,.4))}}
+/* 数据带悬浮发光 */
+.stats .cell:hover .num{text-shadow:0 0 24px rgba(34,211,167,.5)}
+/* 路径卡渐变顶线动画 */
+.path-simple .ps::before{transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+/* 计算器 verdict 呼吸 */
+.calc-verdict{animation:breath 3s ease-in-out infinite}
+@keyframes breath{0%,100%{box-shadow:0 0 0 rgba(34,211,167,0)}50%{box-shadow:0 0 22px rgba(34,211,167,.25)}}
 @media(max-width:640px){nav{padding:12px 16px}nav .links a{margin-left:12px;font-size:12px}
   section{padding:60px 14px}.hero{padding:100px 14px 30px}#lineCanvas{height:240px}}
-/* 入场动画 */
-.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
-.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -479,12 +500,20 @@ const COURSES=[
 {no:"18",name:"机器视觉",href:"courses/18-机器视觉.html",tags:"★视野公式 ★先查光",ico:"📸",peek:"视野计算 · HSV 标定 · 连通域",f:"视野 = 2h·tan(θ/2)"},
 {no:"19",name:"组态与HMI",href:"courses/19-组态与HMI.html",tags:"★变量表 ★报警分级",ico:"📱",peek:"四画面 · 变量表 · 报警分级",f:"警告=记录；停机=声光+冻结"},
 ];
+/* ===== 每课阅读进度记忆 ===== */
+const readMap=JSON.parse(localStorage.getItem("mk-read")||"{}");
+function saveRead(no,y){readMap[no]=y;localStorage.setItem("mk-read",JSON.stringify(readMap));}
+window.addEventListener("message",e=>{
+  if(e.data&&e.data.type==="readProgress")saveRead(e.data.no,e.data.pct);
+});
 const grid=document.getElementById("courseGrid");
 COURSES.forEach(c=>{
   const d=document.createElement("a");d.className="course";d.href=c.href;
   d.innerHTML=`<div class="head"><div><span class="no">课${c.no}</span><b>${c.ico} ${c.name}</b></div><span class="tags">${c.tags}</span></div>
     <div class="peek">${c.peek}<div class="f">${c.f}</div></div>
-    <div class="go">进入完整知识页 →</div>`;
+    <div class="go">进入完整知识页 →</div>
+    <span class="rp">已读 ${Math.round(readMap[c.no]||0)}%</span>`;
+  if(readMap[c.no]>0)d.classList.add("has-rp");
   // 3D 倾斜
   d.addEventListener("mousemove",e=>{
     const r=d.getBoundingClientRect();
@@ -572,6 +601,35 @@ function runCalc(){
       ? `✓ 57 步进（1.2 N·m 额定）余量 ${(1.2/Td).toFixed(1)} 倍——选型通过，配 1:2 同步带减速`
       : `✗ 57 步进不够（需要 ${Td.toFixed(3)} N·m > 1.2）——升 86 步进（3 N·m）或降速`}</div>`;
 }
+/* ===== 卡片光晕跟随鼠标 ===== */
+document.querySelectorAll(".course").forEach(c=>{
+  c.addEventListener("mousemove",e=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty("--mx",(e.clientX-r.left)+"px");
+    c.style.setProperty("--my",(e.clientY-r.top)+"px");
+  });
+});
+
+/* ===== 键盘快捷键 ===== */
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
+  if(e.key==="/"){e.preventDefault();document.getElementById("globalSearch").focus();}
+  else if(e.key==="t"||e.key==="T"){const cur=[...document.querySelectorAll("#themeSwitch button")].find(b=>b.classList.contains("on"));const nx=cur.nextElementSibling||document.querySelector("#themeSwitch button");nx.click();}
+  else if(e.key==="g"||e.key==="G"){location.href="quiz.html";}
+});
+
+/* ===== 课程卡阅读徽章样式（readMap 已在渲染前声明） ===== */
+const rp=document.createElement("style");rp.textContent=
+`.course .rp{position:absolute;top:12px;right:12px;font-size:10.5px;color:#fff;background:var(--acc2);border-radius:999px;padding:2px 8px;font-weight:700;opacity:0;transition:.3s}
+.course.has-rp .rp{opacity:1}`;
+document.head.appendChild(rp);
+
+/* ===== Service Worker 离线缓存 ===== */
+if("serviceWorker" in navigator){
+  addEventListener("load",()=>{navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+  });
+}
+
 /* ===== 主题切换 ===== */
 (function(){
   const apply=t=>{document.body.className=document.body.className.replace(/theme-\w+/g,"").trim();
