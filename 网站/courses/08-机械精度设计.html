@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,14 +43,14 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材</b>：《互换性与技术测量》（王伯平 主编，机械工业出版社，第 5 版）—— 极限与配合、几何公差、公差原则、光滑工件尺寸检验。<br>
 <b>参考规范</b>：GB/T 1800.1（极限与配合）、GB/T 1184（几何公差）、GB/T 4249（公差原则）、GB/T 1957（光滑极限量规）。<br>
 <b>项目衔接</b>：本课公差计算与几何公差标注直接用于分拣线送料机构：轴承座孔 Ø30 H7 与滚筒轴 Ø30 g6 的间隙计算、阶梯轴 Ø40/Ø30/Ø20 的几何公差标注、光滑工件尺寸检验量具选择。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <ul>
   <li>掌握极限与配合：尺寸公差、偏差、公差带图解画法（孔带在上轴带在下）。</li>
   <li>掌握基孔制与基轴制的选择理由。</li>
@@ -59,7 +60,7 @@
   <li>掌握光滑工件尺寸检验：通用量具选择。</li>
 </ul>
 
-<h2>三、知识体系（章-节）</h2>
+<h2 class="acc-head">三、知识体系（章-节）</h2>
 <table>
   <tr><th>章</th><th>节</th><th>核心内容</th><th>难度</th></tr>
   <tr><td rowspan="4">第 1 章</td><td>基本尺寸</td><td>设计给定的尺寸，尺寸链的起点</td><td>▲</td></tr>
@@ -84,7 +85,7 @@
   <tr><td>验收极限概念</td><td>验收极限=极限尺寸±安全裕度</td><td>▲</td></tr>
 </table>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 
 <h3>4.1 第 1 章 极限与配合（一）：基本尺寸、极限尺寸、实际尺寸</h3>
 <p>工程背景：滚筒轴 Ø30 的图纸上写着 Ø30 g6，这三个数——30 是基本尺寸、g6 是公差带代号——决定了轴的"合格范围"。要读懂公差带，先得把三个尺寸概念分清。</p>
@@ -479,7 +480,7 @@ p：孔带在轴带下方，总有过盈，固定联接（联轴节压配）
 <p>应用场景：读图按"g 转 k 定 p 固"速记；面试常考"三大优先配合"。</p>
 <p><b>小结</b>：三大优先配合 g/k/p——间隙转动、过渡定位、过盈固定；速记口诀"g 转 k 定 p 固"。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <p><b>题目1：</b>Ø30 H7 孔，查表得 EI=0、ES=+0.021。求最大极限尺寸、最小极限尺寸、公差，并判断实测 30.015 是否合格。</p>
 <p><b>分析：</b>最大极限=基本尺寸+上偏差；最小极限=基本尺寸+下偏差；公差=上偏差−下偏差。</p>
@@ -544,7 +545,7 @@ p：孔带在轴带下方，总有过盈，固定联接（联轴节压配）
 <div class="formula">MMC 边界=30.000+0.02=30.020；实际 30.018 偏离 MMC 0.018
 垂直度公差=0.02+0.018=0.038（包容原则补偿）</div>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -574,7 +575,7 @@ p：孔带在轴带下方，总有过盈，固定联接（联轴节压配）
 </div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站推荐视频（搜索关键词）</h3>
 <div class="v"><i>1.</i> 极限与配合公差带图解 <span class="kw">搜索：机械精度 极限与配合 公差带图解 零线</span></div>
@@ -589,7 +590,7 @@ p：孔带在轴带下方，总有过盈，固定联接（联轴节压配）
 <div class="v"><i>10.</i> 光滑工件尺寸检验 <span class="kw">搜索：机械精度 光滑工件 验收极限 量具选择</span></div>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>坑1：</b>公差带图解画反（轴带在上孔带在下） → 根因：不知道国标孔上轴下 → 防法：孔带 H 画零线上方、轴带 g 画零线下方。</div>
 <div class="warn"><b>坑2：</b>间隙公式 Xmax=ES−ei 分母分子记反 → 根因：混淆孔与轴偏差 → 防法：Xmax=孔上偏差−轴下偏差，Xmin=孔下偏差−轴上偏差。</div>
 <div class="warn"><b>坑3：</b>基孔制与基轴制选错 → 根因：不知道适用场合 → 防法：一般配合基孔制（孔 H），一轴多孔基轴制（轴 h）。</div>
@@ -601,7 +602,7 @@ p：孔带在轴带下方，总有过盈，固定联接（联轴节压配）
 <div class="warn"><b>坑9：</b>量具精度不按工件公差 1/3~1/5 选 → 根因：凭感觉选量具 → 防法：量具精度≤工件公差 1/3~1/5（Ø30 H7 公差 0.021→量具 0.007 内）。</div>
 <div class="warn"><b>坑10：</b>验收极限=极限尺寸（漏安全裕度） → 根因：不知道量具有误差 → 防法：验收极限=极限尺寸±安全裕度 A（A=工件公差 1/10~1/5）。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
   <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
   <tr><td>极限尺寸定义</td><td>问最大最小极限尺寸怎么算</td><td>最大极限=基本尺寸+上偏差，最小极限=基本尺寸+下偏差，公差=上偏差−下偏差恒为正。</td></tr>
@@ -643,6 +644,7 @@ p：孔带在轴带下方，总有过盈，固定联接（联轴节压配）
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
