@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,7 +43,7 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材一</b>：《C 程序设计（第五版）》（谭浩强主编，清华大学出版社）——取其中数据类型、运算符、控制结构、数组与指针、函数五章，作为本课语言基础。<br>
 <b>主教材二</b>：《STM32 中文参考手册》（ST 官方）+《Cortex-M3 权威指南》——取其中 GPIO、定时器、NVIC 中断、USART、ADC/DAC/DMA 外设章节，作为本课硬件基础。<br>
@@ -50,7 +51,7 @@
 <b>深度要求</b>：教材深度=能手写 GPIO 驱动、定时器 PWM、中断服务函数与串口收发；面试深度=能讲清推挽与开漏的区别、NVIC 优先级机制、printf 重定向原理。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <h3>知识目标</h3>
 <p>① 掌握 C 语言数据类型、运算符、三种程序结构与函数；② 理解数组与指针的概念（地址运算与解引用）；③ 掌握单片机存储器组织（Flash/RAM/寄存器映射）；④ 掌握 GPIO 八种模式（推挽/开漏/上拉/下拉）；⑤ 掌握定时器计数器结构（CNT/PSC/ARR）与 PWM 生成原理；⑥ 掌握 NVIC 中断优先级与 USART 帧格式；⑦ 理解 ADC/DAC/DMA 的工作原理。</p>
 <h3>能力目标</h3>
@@ -58,7 +59,7 @@
 <h3>素养目标</h3>
 <p>① 建立"硬件即内存"的嵌入式观——寄存器就是地址，写值就是配置；② 养成"先看手册再写码"的文档习惯；③ 形成"中断里不干重活"的实时编程纪律。</p>
 
-<h2>三、知识体系表</h2>
+<h2 class="acc-head">三、知识体系表</h2>
 <table>
   <tr><th>模块</th><th>核心概念</th><th>关键公式/判据</th></tr>
   <tr><td>C 语言基础</td><td>数据类型/运算符/三种结构/指针</td><td>数组名=首地址；*p 解引用；&amp;a 取地址</td></tr>
@@ -70,7 +71,7 @@
   <tr><td>STM32 外设</td><td>ADC/DAC/DMA</td><td>DMA 搬运数据不占 CPU</td></tr>
 </table>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 <p>本章按教材正文深度展开：每小节按"概念引入 → 严格定义 → 原理推导 → 公式块 → 例题演算 → 应用场景 → 本节小结"组织，配公式块与完整例题演算，可直接当教材正文学习。</p>
 
 <h3>4.1　C 语言基础：数据类型、运算符与程序结构</h3>
@@ -129,7 +130,7 @@
 <p><b>应用场景。</b>ADC 读电位器/温度/电压采样+滑动平均滤波；DAC 输出正弦波/设定点；DMA 搬运 ADC 数组、串口大数据收发、Flash 页写入。本项目分拣线：ADC 采集传感器（温度/电压）、DAC 输出模拟量、DMA 批量采 ADC。</p>
 <p><b>本节小结。</b>ADC 是电压→数字的翻译官（12 位、0.8mV/LSB）；DAC 是反向；DMA 让搬运不占 CPU——三者构成"感知→处理→执行"闭环。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <h3>例题 1　位操作配置寄存器</h3>
 <p><b>题目</b>：GPIO 输出寄存器 ODR 当前为 0x00000055，要求把第 3 位置 1、第 5 位清零，其余不变，求新值。</p>
@@ -211,7 +212,7 @@
 <div class="formula">N=16：w=3、r=11 → 有数据（11~3 共 12 字节被读走 3 字节？实为已存 12 字节）<br>写 1 字节：w=4、r=11<br>满判据：(w+1)%16==r → w=10 时再写即满<br>防溢出：写前判满、读前判空</div>
 <p><b>结论</b>：环形缓冲区用"判空判满+回绕"实现生产者-消费者解耦——串口收发的标准方案。</p>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -229,7 +230,7 @@
 <div class="ans"><b>答案要点</b>：① 0xAA|0x04=0xAE，0xAE&amp;~0x40=0x6E；② 按键下拉输入；I2C 开漏+上拉；③ f=72e6/(900×100)=800Hz，1kHz 取 PSC=71、ARR=999；④ CCR=250（25%），f=10kHz；⑤ T=0.5ms，Δ=72e6×0.0005=36000；⑥ 定时器(1)执行中，串口(2)与 ADC(2)同抢占级——子优先级 ADC(1)&lt;串口(0？题设 ADC 子 1、串口子 0)→串口先；⑦ USARTDIV=42e6/(16×115200)=22.80→mantissa=22、fraction=13；⑧ V=3072×3.3/4096=2.475V，D=1×4096/3.3=1241；⑨ fputc 内 USART_SendData+等 TXE——逐字节发送必须等缓冲空否则丢字符；⑩ 写 3 字节 w=(5+3)%8=0、r=2，(w+1)%8==r 即 w=1 时判满。</div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站学习视频（按顺序看）</h3>
 <div class="v"><i>1</i><span>C 语言数据类型与位运算<span class="kw">　搜索关键词：C语言 数据类型 位运算 谭浩强</span></span></div>
@@ -245,7 +246,7 @@
 <p><b>学习建议</b>：先看 C 语言基础与位运算（嵌入式天天用）；GPIO 与定时器视频务必动手敲代码验证（点灯+呼吸灯）；NVIC 与串口是本课难点，每个公式做 2 道题；最后跟 ADC/DMA 视频把"感知→处理→执行"闭环跑一遍。</p>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>① 寄存器写忘 volatile</b>：编译器会把"读-改-写寄存器"优化成只写一次，硬件状态变化感知不到——寄存器指针必须 volatile，否则配置不生效。</div>
 <div class="warn"><b>② 开漏输出忘上拉电阻</b>：开漏写 1 时引脚悬空（高阻），没有上拉电平不确定——I2C/线与场景忘上拉总线永远读不到高。</div>
 <div class="warn"><b>③ 输入引脚不配上下拉</b>：浮空输入时电平随机、按下抖动误判——按键输入必须上拉或下拉，"悬空=随机电平"。</div>
@@ -257,7 +258,7 @@
 <div class="warn"><b>⑨ ADC 采样周期太短</b>：源阻抗高（传感器内阻大）时采样电容充不满，读数偏小——手册要求采样周期按源阻抗配，RC 时间常数不够就是误差。</div>
 <div class="warn"><b>⑩ DMA 忘配 NVIC 中断使能</b>：DMA 传输完成中断没使能，CPU 不知道搬运结束、数组没数据——DMA 使能+中断使能成对配置。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
 <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
 <tr><td>C 语言基础</td><td>数据类型/三种结构/函数</td><td>顺序/分支/循环三结构；函数是功能代码块；位运算配寄存器。</td></tr>
@@ -272,7 +273,7 @@
 <tr><td>DMA</td><td>为什么用 DMA</td><td>外设与内存直搬不占 CPU；ADC 连续转换自动存数组。</td></tr>
 </table>
 
-<h2>十、项目结合</h2>
+<h2 class="acc-head">十、项目结合</h2>
 <div class="project-box">
 <h3>分拣线项目中的 C 语言与单片机</h3>
 <p>本项目（机电一体化分拣线）中至少 6 处用到本课知识：</p>
@@ -298,6 +299,7 @@
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
