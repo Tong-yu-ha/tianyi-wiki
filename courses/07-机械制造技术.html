@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,14 +43,14 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材</b>：《机械制造工艺学》（王先逵 主编，清华大学出版社）—— 切削加工基础、机床夹具与定位原理、加工工艺规程、公差链、加工精度与表面质量、装配工艺。<br>
 <b>参考教材</b>：《金属切削加工概念》（机械工业出版社）—— 切削三要素、切削力与切削热、表面粗糙度成因。<br>
 <b>项目衔接</b>：本课公差链与定位原理直接用于分拣线送料机构制造：轴承座孔 Ø30 H7 的加工工艺、阶梯轴 Ø40/Ø30/Ø20 的定位基准选择、装配尺寸链分配公差。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <ul>
   <li>掌握切削加工基础：切削三要素（速度 v/进给 f/切深 ap）、切削力与切削热概念。</li>
   <li>掌握机床夹具与六点定则：定位原理、一面两销消除六自由度、欠定位过定位。</li>
@@ -59,7 +60,7 @@
   <li>掌握装配工艺：装配尺寸链、分配公差。</li>
 </ul>
 
-<h2>三、知识体系（章-节）</h2>
+<h2 class="acc-head">三、知识体系（章-节）</h2>
 <table>
   <tr><th>章</th><th>节</th><th>核心内容</th><th>难度</th></tr>
   <tr><td rowspan="3">第 1 章</td><td>切削三要素</td><td>v/f/ap 定义与计算公式</td><td>★</td></tr>
@@ -81,7 +82,7 @@
   <tr><td>公差分配原则</td><td>按精度等级分配，缩小封闭环</td><td>★</td></tr>
 </table>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 
 <h3>4.1 第 1 章 切削加工基础（一）：切削三要素 v、f、ap</h3>
 <p>工程背景：车床上车一个阶梯轴，操作工要定三个数——主轴转多快（切削速度 v）、每转车刀进给多少（进给量 f）、一次切多深（背吃刀量 ap）。这三个数定了，切削就定了；三个数定错，轻则表面粗糙，重则烧刀崩刃。</p>
@@ -484,7 +485,7 @@ ap 越小 f 越小粗糙度越低；磨削液冷却冲洗
 <p>应用场景：验收按"尺寸→形状→位置→粗糙度"四指标；面试常考"加工质量四指标"。</p>
 <p><b>小结</b>：加工质量四指标——尺寸、形状、位置、粗糙度；四项分别验收任一不合格则零件不合格。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <p><b>题目1：</b>车床主轴 n=500r/min，工件待加工面 Ø60，车至 Ø50，f=0.3mm/r。求切削速度 v、背吃刀量 ap、切削面积 A。</p>
 <p><b>分析：</b>v=πDn/1000；ap=(D−d)/2；A=f×ap。</p>
@@ -551,7 +552,7 @@ ap 越小 f 越小粗糙度越低；磨削液冷却冲洗
 单件高精度机床主轴 → 修配法（修配补偿保证精度）
 装配方法按批量与精度选</div>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -581,7 +582,7 @@ ap 越小 f 越小粗糙度越低；磨削液冷却冲洗
 </div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站推荐视频（搜索关键词）</h3>
 <div class="v"><i>1.</i> 切削三要素 v/f/ap <span class="kw">搜索：机械制造 切削三要素 切削速度 进给量 背吃刀量</span></div>
@@ -596,7 +597,7 @@ ap 越小 f 越小粗糙度越低；磨削液冷却冲洗
 <div class="v"><i>10.</i> 装配尺寸链公差分配 <span class="kw">搜索：机械制造 装配尺寸链 公差分配 基孔制基轴制</span></div>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>坑1：</b>切削速度公式 v=πDn/1000 忘除 1000 → 根因：单位混淆 mm/min 与 m/min → 防法：D 单位 mm、n 单位 r/min，v 单位 m/min 时除 1000。</div>
 <div class="warn"><b>坑2：</b>背吃刀量 ap=(D−d)/2 漏除 2 → 根因：混淆直径差与半径差 → 防法：ap 是径向深度，故 (D−d)/2。</div>
 <div class="warn"><b>坑3：</b>六点定则 3+2+1 布点顺序错 → 根因：不清楚三点平面、两点头、一点端面 → 防法：底面三点（三角形）、侧面两点（一线）、端面一点。</div>
@@ -608,7 +609,7 @@ ap 越小 f 越小粗糙度越低；磨削液冷却冲洗
 <div class="warn"><b>坑9：</b>增环减环判断反 → 根因：不清楚"假设组成环增大看封闭环方向" → 防法：组成环增大封闭环增大为增环、减小为减环。</div>
 <div class="warn"><b>坑10：</b>基孔制与基轴制选错 → 根因：不知道适用场合 → 防法：一般配合基孔制（孔 H 轴 g/k/p），一轴多孔基轴制（轴 h 孔 G/K/P）。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
   <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
   <tr><td>切削三要素</td><td>问 v/f/ap 公式</td><td>v=πDn/1000（m/min）、f（mm/r）、ap=(D−d)/2（mm），三要素定切削。</td></tr>
@@ -650,6 +651,7 @@ ap 越小 f 越小粗糙度越低；磨削液冷却冲洗
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
