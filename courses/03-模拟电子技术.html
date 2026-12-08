@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,7 +43,7 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
   <b>主教材</b>：《模拟电子技术基础》（童诗白、华成英主编，高等教育出版社，第 5 版）——课程主线教材，覆盖半导体基础、三极管与场效应管、放大电路、反馈运算电路与功率电源。<br>
   <b>参考教材</b>：《电子技术基础·模拟部分》（康华光主编，高等教育出版社，第 6 版）——用于电路模型与例题补充。<br>
@@ -50,7 +51,7 @@
   <b>课程定位</b>：机电一体化专业的<b>电类核心课</b>，前承电路分析（02），后接数字电子（04）、电机拖动（09）、传感器（10）。它解决"弱电信号怎么放大、调理、转换"的问题——传感器输出毫伏级信号，PLC 输入需要伏特级，中间的活就是模电干的。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <h3>知识目标</h3>
 <p>① 掌握本征半导体、掺杂与 PN 结的单向导电性；② 掌握三极管结构、电流分配 β=I<sub>c</sub>/I<sub>b</sub> 与三个工作区；③ 掌握共射放大电路的静态工作点设置与微变等效电路法；④ 掌握理想运放条件、虚短虚断与反相/同相/加法电路推导；⑤ 掌握负反馈四种组态与深度负反馈近似；⑥ 掌握整流滤波、串联稳压与 LM317。</p>
 <h3>能力目标</h3>
@@ -58,7 +59,7 @@
 <h3>素养目标</h3>
 <p>① 树立"器件是模型、公式有边界"的工程观——三极管放大模型只在微变小信号下成立；② 养成"先直流通路定静态、再交流通路求放大"的分析习惯；③ 建立"安全系数意识"——功放电源、散热设计都要留余量。</p>
 
-<h2>三、知识体系</h2>
+<h2 class="acc-head">三、知识体系</h2>
 <h3>第 1 章　半导体基础 ★</h3>
 <ul>
   <li>1.1 本征半导体：硅 4 价共价键、自由电子与空穴成对产生</li>
@@ -100,7 +101,7 @@
   <li>6.3 串联稳压电路与 LM317 可调稳压</li>
 </ul>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 <p>本章按教材正文深度展开：每小节按"概念引入 → 严格定义 → 原理推导 → 公式块 → 例题演算 → 应用场景 → 本节小结"组织，可直接当教材正文学习。</p>
 
 <p><b>本章公式速查</b>：PN 结电流方程、内建电势——半导体物理的两块基石。</p>
@@ -403,7 +404,7 @@
       <b>开关电源的取舍</b>：开关电源效率高（85~95%）但纹波与噪声大、电路复杂——精密模拟用线性、大功率用开关，两类并存。</p>
 <p><b>本节小结</b>：① 串联稳压=调整管+负反馈；② 稳压系数反映稳压能力；③ LM317 输出由 R₂/R₁ 决定。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <h3>例题 1　PN 结内建电势与温度</h3>
 <p><b>题目</b>：硅 PN 结两侧掺杂 10¹⁵/cm³，室温求内建电势；温度升高到 60 ℃ 再求。
@@ -448,7 +449,7 @@
       <b>代入</b>：C&gt;0.5/(100×1)=5000 μF，取 4700 μF/25 V；后接 7812 或 LM317 稳压。
       <b>结论</b>：整流滤波给稳压"供料"，稳压给负载"保质"——三级链条各司其职。</p>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -466,7 +467,7 @@
 <div class="ans"><b>答案要点</b>：① 0.58 V；60 ℃ 约 0.53 V；② n=10¹⁵、p=2.25×10⁵ /cm³；③ I<sub>c</sub>=4.5 mA、I<sub>e</sub>=4.53 mA、α=0.993；④ 理论 I<sub>c</sub>=15 mA → U<sub>CE</sub>=9−15&lt;0 → 饱和，U<sub>CE</sub>≈0.3 V、I<sub>c</sub>≈8.7 mA；⑤ U<sub>BQ</sub>=12×4.7/26.7=2.11 V、I<sub>EQ</sub>=1.41 mA、U<sub>CEQ</sub>=12−1.41×4.3=5.94 V；⑥ A<sub>v</sub>=−100×3.3/1=−330；⑦ V<sub>out</sub>−1.5 V，输入电阻 2 kΩ；⑧ V<sub>out</sub>=0.2×5=1 V；⑨ u<sub>TH±</sub>=±1.2 V、回差 2.4 V；⑩ U<sub>2</sub>≈12 V（U<sub>d</sub>≈1.2U₂≈14.4 V 供 9 V 稳压），C&gt;0.3/(100×0.5)=6000 μF，取 6800 μF/25 V。</div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站学习视频（按顺序看）</h3>
 <div class="v"><i>1</i><span>半导体与 PN 结<span class="kw">　搜索关键词：PN结 单向导电性 扩散漂移</span></span></div>
@@ -477,7 +478,7 @@
 <p><b>学习建议</b>：先看 PN 结，把"扩散—漂移—平衡"讲透；三极管重点理解"发射结正偏、集电结反偏"与"电流分配"；运放电路把虚短虚断练成条件反射，每个电路自己手推一遍公式；最后跟视频搭面包板实测，用示波器看静态工作点失真与负反馈改善效果。</p>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>① 虚短虚断用在开环电路</b>：虚短虚断只在负反馈闭合时成立；比较器开环时 u<sub>+</sub>≠u<sub>−</sub>，输出饱和——这是最常见的错误。</div>
 <div class="warn"><b>② 放大条件记反</b>：放大是"发射结正偏+集电结反偏"；两个结都正偏是饱和、都反偏是截止——工作区由结偏置决定。</div>
 <div class="warn"><b>③ 静态工作点不居中</b>：U<sub>CEQ</sub> 应≈U<sub>CC</sub>/2，否则输出波形一侧先削波失真；分压偏置的目的就是固定 Q 点抗温度漂移。</div>
@@ -489,7 +490,7 @@
 <div class="warn"><b>⑨ 运放输出摆幅超限</b>：输出摆幅受电源轨限制（典型差 1~2 V）；增益带宽积守恒——增益提高带宽必降，别拿 741 放大 100 kHz 信号。</div>
 <div class="warn"><b>⑩ 运放虚断电流为零被滥用</b>：虚断指运放输入端电流为零，反馈电阻上的电流不为零——R<sub>f</sub> 上的电流等于 R<sub>in</sub> 上的电流，列方程别漏。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
 <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
 <tr><td>PN 结</td><td>单向导电性与温度特性</td><td>正偏导通反偏截止；压降温度系数约 −2 mV/℃。</td></tr>
@@ -503,7 +504,7 @@
 <tr><td>面试追问</td><td>"传感器信号怎么调理"</td><td>放大（同相/反相）+滤波+隔离，运放链设计。</td></tr>
 </table>
 
-<h2>十、项目结合</h2>
+<h2 class="acc-head">十、项目结合</h2>
 <div class="project-box">
 <h3>分拣线项目中的模拟电子技术</h3>
 <p>本项目（机电一体化分拣线）中至少 5 处用到本课知识：</p>
@@ -529,6 +530,7 @@
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
