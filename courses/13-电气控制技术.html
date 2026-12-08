@@ -426,5 +426,13 @@ document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scr
 })();
 </script>
 </main>
-</body>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const no="13";
+  const save=()=>{const h=document.documentElement;const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+    const map=JSON.parse(localStorage.getItem("mk-read")||"{}");map[no]=Math.round(pct);localStorage.setItem("mk-read",JSON.stringify(map));};
+  document.addEventListener("scroll",save,{passive:true});
+  save();
+});
+</script></body>
 </html>
