@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,14 +43,14 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材</b>：《机械制图》（同济大学 编，机械工业出版社，第 6 版）—— 国标制图规范、投影理论、视图表达、尺寸标注、公差与配合标注、零件图与装配图的标准写法。<br>
 <b>CAD 教材</b>：《SolidWorks 官方教程》（达索系统官方培训资料）—— 草图建模、零件特征、装配体配合关系、工程图出图与 BOM 表。<br>
 <b>参考规范</b>：GB/T 4458 系列（机械制图图线/字体/比例）、GB/T 1184（几何公差）、GB/T 1800.1（极限与配合）、GB/T 1031（表面粗糙度）。本课所有图面与标注均按国标执行，与 06/07/08 三课严格衔接。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <ul>
   <li>掌握制图基本知识：图纸幅面、比例、字体、图线及 GB/T 4458 规范。</li>
   <li>理解投影基础：点、直线、平面的三面投影规律，能补画三视图。</li>
@@ -60,7 +61,7 @@
   <li>能用 SolidWorks 完成草图→零件→装配→工程图的完整操作流。</li>
 </ul>
 
-<h2>三、知识体系（章-节）</h2>
+<h2 class="acc-head">三、知识体系（章-节）</h2>
 <table>
   <tr><th>章</th><th>节</th><th>核心内容</th><th>难度</th></tr>
   <tr><td rowspan="4">第 1 章</td><td>图纸幅面与图框</td><td>A0-A4 系列、装订边、标题栏位置</td><td>▲</td></tr>
@@ -94,7 +95,7 @@
   <tr><td>工程图</td><td>投影视图、剖视、BOM 表、输出</td><td>★</td></tr>
 </table>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 
 <h3>4.1 第 1 章 制图基础（一）：图纸幅面与比例</h3>
 <p>工程背景：一张图纸就是一份"制造合同"。工人拿到图纸要能直接下料、加工、检验，所以图纸的大小、缩放方式必须全国统一——这就是国家标准 GB/T 4458.1 的由来。图纸太大浪费图幅，太小装不下图面，国标因此规定了 A0～A4 五个幅面，且相邻幅面之间满足"长边对折"关系：A1 是 A0 的长边对折所得，A2 是 A1 对折所得，以此类推，故 A0(841×1189)、A1(594×841)、A2(420×594)、A3(297×420)、A4(210×297)，面积逐级减半。</p>
@@ -466,7 +467,7 @@ BOM 表：自动提取序号/名称/数量/材料，与装配图序号对应
 <p>应用场景：出图按四规范校核；BOM 表自动生成是 CAD 效率优势；面试常考"工程图出图四规范"。</p>
 <p><b>小结</b>：工程图出图四规范——视图配置、尺寸公差、BOM 自动生成、技术要求；输出 PDF/DWG。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <p><b>题目1：</b>送料机构滚筒轴 Ø30 与轴承座孔配合，轴 Ø30 g6、孔 Ø30 H7，轴长 80，轴两端各有一个 Ø38 挡圈定位面（距端面 5），轴肩 Ø38 处 Ra1.6，其余外圆 Ra3.2。请写出该零件图的完整尺寸与公差标注，并计算配合间隙。</p>
 <p><b>分析：</b>配合尺寸 Ø30 g6 是功能尺寸（影响装配与转动精度），必须标公差带代号；轴肩 Ø38 是定位面，自由尺寸不标公差；轴长 80 与挡圈定位面 5 是功能尺寸（控制轴承间距与挡圈位置），标公差；粗糙度按表面功能选——轴肩定位面 Ra1.6（磨削），其余外圆 Ra3.2（精车）。</p>
@@ -550,7 +551,7 @@ BOM 表：自动提取序号/名称/数量/材料，与装配图序号对应
 修正：轴取 Ø30.010、孔取 Ø30.010（间隙 0）或轴 Ø30.007 孔 Ø30.014（间隙 0.007）
 建模间隙需按公差带留 0.007~0.047mm，出图前校核</div>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -580,7 +581,7 @@ BOM 表：自动提取序号/名称/数量/材料，与装配图序号对应
 </div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站推荐视频（搜索关键词）</h3>
 <div class="v"><i>1.</i> 机械制图三视图投影规律 <span class="kw">搜索：机械制图 三视图 投影规律</span></div>
@@ -595,7 +596,7 @@ BOM 表：自动提取序号/名称/数量/材料，与装配图序号对应
 <div class="v"><i>10.</i> SolidWorks 装配体与工程图 <span class="kw">搜索：SolidWorks 装配体 工程图 BOM 表</span></div>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>坑1：</b>剖视图把剖切面后方的结构也画出来 → 根因：分不清剖视图与断面图 → 防法：断面图只画截面轮廓，剖视图才画剖切面后方投影。</div>
 <div class="warn"><b>坑2：</b>H7/g6 写成 g6/H7 → 根因：不知道孔代号在前、轴代号在后 → 防法：配合代号永远"孔/轴"，H 是孔、g 是轴。</div>
 <div class="warn"><b>坑3：</b>尺寸链首尾相接成封闭环 → 根因：标注时同一方向每个面都给了尺寸 → 防法：同方向只留一个自由尺寸，其余定死。</div>
@@ -607,7 +608,7 @@ BOM 表：自动提取序号/名称/数量/材料，与装配图序号对应
 <div class="warn"><b>坑9：</b>同一机件各视图比例不一致 → 根因：局部放大图未单独标注比例 → 防法：同一机件统一比例，局部放大图在视图旁标注放大比例。</div>
 <div class="warn"><b>坑10：</b>几何公差框格漏标基准（方向/位置公差） → 根因：不知道方向、位置公差需要基准 → 防法：形状公差无基准，方向/位置公差必须标注基准三角形。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
   <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
   <tr><td>剖视图选择原则</td><td>给零件问用哪种剖法</td><td>外形简单内部复杂用全剖，对称内外都要用半剖，局部结构复杂用局部剖，多高度结构用阶梯剖，细小结构用局部放大。</td></tr>
@@ -648,6 +649,7 @@ BOM 表：自动提取序号/名称/数量/材料，与装配图序号对应
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
