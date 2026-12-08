@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">天翼知识库<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -43,21 +44,21 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材</b>：《机电一体化系统技术》（高等教育出版社）——机电专业核心集成课，64 学时。<br>
 <b>参考教材</b>：《机电一体化系统设计》《机电系统集成案例》、西门子 S7-1200 官方培训讲义。<br>
 <b>课程定位</b>：本课是全部专业课的"汇合层"——机械（05-08）、驱动（09-11）、控制（12-13）在此集成为一台完整机器。分拣线项目就是本课的实物作业。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <ul>
 <li><b>知识目标</b>：理解三层架构（感知-决策-执行）；掌握时序设计（节拍计算）、软硬联锁、故障注入方法论、测试分层 L1-L4</li>
 <li><b>能力目标</b>：能把单门课知识集成为完整系统——需求分析→方案→详细设计→调试测试全流程</li>
 <li><b>素养目标</b>：建立工程系统观——单点失效不停机、故障可定位、文档即证据</li>
 </ul>
 
-<h2>三、知识体系</h2>
+<h2 class="acc-head">三、知识体系</h2>
 <table>
 <tr><th>章</th><th>节</th><th>知识点</th><th>标注</th></tr>
 <tr><td>第 1 章 概论</td><td>1.1 概念与特征</td><td>机电一体化定义（机械+电子+信息三技术融合）</td><td>▲</td></tr>
@@ -77,7 +78,7 @@
 <tr><td></td><td>6.3 故障诊断</td><td>★排查五步：现象→假设→验证→根因→复现</td><td>★▲</td></tr>
 </table>
 
-<h2>四、核心理论精讲</h2>
+<h2 class="acc-head">四、核心理论精讲</h2>
 
 <h3>4.1 三层架构（感知-决策-执行）</h3>
 <p>机电系统的骨架分三层：<b>感知层</b>把物理量变成电信号——光电传感器检测工件到位、接近开关检测仓位满、编码器数脉冲；<b>决策层</b>按逻辑处理信号并发出指令——PLC 状态机接收传感器信号、按节拍推进状态、输出控制信号；<b>执行层</b>把电信号变成机械动作——步进电机驱动传送带、气缸完成分拣。</p>
@@ -125,14 +126,14 @@
 <div class="formula">排查五步：现象 → 假设 → 验证 → 根因 → 复现验证
 纪律：不蛮干 / 不跳步 / 必记录</div>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 <p><b>例 1</b>：节拍计算——送料 0.5+输送 2.3+识别 1+分拣 0.3+复位 0.5=4.6s。目标 8s 含 74% 余量。哪段可压缩：输送段缩短、识别并行化。</p>
 <p><b>例 2</b>：软硬联锁设计——传送带正反转：软联锁=状态机转移条件校验（上料完成才进输送）；硬联锁=KM1/KM2 辅助常闭互锁。急停：硬件常闭串主回路+软件 I0.7 反馈双通道。</p>
 <p><b>例 3</b>：故障注入项设计——"断到位光电"：预期=S2 停留 10s→报警码 3；注入=拔 I0.1 插头；记录=现象/排查/根因/修复/复现七栏。</p>
 <p><b>例 4</b>：测试分层排期——L1（接线当天 8 项 IO 逐点）→L2（PLC 分段调试单流程）→L3（联调 50 件连续）→L4（故障注入 10 项）。每层过验收才进下一层。</p>
 <p><b>例 5</b>：三层架构接口设计——感知层（光电 I0.0/到位 I0.1/仓位满 I0.2-4）→决策层（S7-1200 六状态机）→执行层（步进 PTO0/挡气缸 Q0.2-4）。IO 表定义接口、时序定义内部流转、帧格式定义视觉通信。</p>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <ol>
 <li>给分拣线画三层架构图（感知/决策/执行各列 3 个部件）</li>
@@ -149,7 +150,7 @@
 <div class="ans"><b>答案要点</b>：①三层=感知（光电/接近/相机）+决策（PLC 状态机）+执行（步进/气缸）②8s（4.6×1.74）③软=程序转移条件校验，硬=接触器常闭串联；急停双通道④信号类=断光电（报警码3）、动力类=断驱动器 24V（报警码3）、机械类=堵转（报警码3）⑤L1=IO 逐点、L2=单流程、L3=50 件连续、L4=10 项注入⑥多变量混淆归因，修对也不知哪个起效⑦报警码是定位锚点，先写预期再注入⑧复现验证排除偶然⑨输送段缩短+识别并行+双工位⑩四步产出=指标表/方案文档/图纸源码/测试报告。</div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <div class="v"><i>▶ 1</i> 机电一体化系统概论（B站搜"机电一体化 概论 系统组成"）<span class="kw">——三层架构建立全局观</span></div>
 <div class="v"><i>▶ 2</i> 机电系统集成案例（B站搜"机电一体化 集成 案例"）<span class="kw">——真实项目全流程</span></div>
@@ -158,7 +159,7 @@
 <div class="v"><i>▶ 5</i> 故障注入测试（B站搜"故障注入 测试 设备"）<span class="kw">——方法论落地</span></div>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>坑 1</b>：软硬联锁只做一边——程序互锁没硬件互锁，触点熔结照样正反同时通。</div>
 <div class="warn"><b>坑 2</b>：故障注入一次两个——多变量混淆归因，修对了也不知对在哪。</div>
 <div class="warn"><b>坑 3</b>：报警码不先行——注入前没写预期行为，报警出来不知对不对。</div>
@@ -170,7 +171,7 @@
 <div class="warn"><b>坑 9</b>：三层接口不清——IO 表没冻结就开发，信号对不上返工。</div>
 <div class="warn"><b>坑 10</b>：状态机写成顺序逻辑——状态可穿级，排障靠猜（CASE 结构防跳级）。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
 <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
 <tr><td>三层架构</td><td>系统描述</td><td>感知-决策-执行，接口=IO 表+时序+帧格式</td></tr>
@@ -206,6 +207,7 @@
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
