@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,7 +43,7 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
   <b>主教材</b>：《数字电子技术基础》（阎石主编，高等教育出版社，第 6 版）——课程主线教材，覆盖数制码制、逻辑代数、门电路、组合逻辑、触发器、时序逻辑与数模转换。<br>
   <b>参考教材</b>：《电子技术基础·数字部分》（康华光主编，高等教育出版社，第 6 版）——用于 CMOS 电路与 EDA 工具补充。<br>
@@ -50,7 +51,7 @@
   <b>课程定位</b>：机电一体化专业的<b>电类核心课</b>，与模电并列为两大支柱。它解决"逻辑怎么表示、怎么运算、怎么存储"的问题——PLC、单片机（17 课）、机器视觉（18 课）的底层语言。数字电路"0 和 1"的确定性让设计可以被数学严格验证，这是它区别于模电的本质。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <h3>知识目标</h3>
 <p>① 掌握二进制与 BCD、格雷码等码制的转换；② 掌握逻辑代数公式化简与卡诺图化简方法；③ 掌握与门、或门、非门、与非门结构及"与非门构造一切"证明；④ 掌握编码器、译码器、数据选择器原理；⑤ 掌握 RS、D 触发器特性表与边沿触发；⑥ 掌握异步/同步计数器分析步骤与移位寄存器；⑦ 掌握 D/A 权电阻网络与 A/D 逐次逼近概念。</p>
 <h3>能力目标</h3>
@@ -58,7 +59,7 @@
 <h3>素养目标</h3>
 <p>① 建立"抽象分层"思维——从物理开关到逻辑门到寄存器到处理器，层层封装；② 养成"先真值表、后电路"的设计习惯；③ 树立"时序电路要满足建立保持时间"的工程严谨观。</p>
 
-<h2>三、知识体系</h2>
+<h2 class="acc-head">三、知识体系</h2>
 <h3>第 1 章　数制与码制 ★</h3>
 <ul>
   <li>1.1 二进制：位权展开法与十进制互转</li>
@@ -102,7 +103,7 @@
   <li>7.2 A/D：逐次逼近概念与采样定理</li>
 </ul>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 <p>本章按教材正文深度展开：每小节按"概念引入 → 严格定义 → 原理推导 → 公式块 → 例题演算 → 应用场景 → 本节小结"组织，可直接当教材正文学习。</p>
 
 <h3>第 1 章　数制与码制——逻辑的"书写系统"</h3>
@@ -313,7 +314,7 @@
 <p><b>应用场景</b>：ADC 采集（单片机 SPI/I²C 接口）、音频数字化、 数据采集卡。</p>
 <p><b>本节小结</b>：① 逐次逼近=二分搜索硬件化；② n 位 n 次比较；③ 采样定理 f<sub>s</sub>≥2f<sub>max</sub>、量化误差±半 LSB。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <h3>例题 1　二进制与 BCD 转换</h3>
 <p><b>题目</b>：(110101)₂ 转十进制；(25)₁₀ 转 BCD 码。<b>分析</b>：位权展开；BCD 按十进制位分别编码。
@@ -346,7 +347,7 @@
 <p><b>题目</b>：3 位异步计数器（下降沿触发，Q₀ 输出做 Q₁ 时钟、Q₁ 做 Q₂ 时钟），初始 000，列出 8 个时钟后状态序列。<b>分析</b>：逐级进位逢二进一。
       <b>结论</b>：000→001→010→011→100→101→110→111→000——异步二进制计数器标准序列；第 8 个时钟回到 000。</p>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -364,7 +365,7 @@
 <div class="ans"><b>答案要点</b>：① 45；(100101)₂；② 96；(0110 0011)BCD；③ 格雷 1101；二进制 1010；④ F=A′+BC（A′ 项吸收 A′B、A′C′、A′C）；⑤ F=A′B′+BC′+AC（三个 2 格圈）；⑥ Y=B′D′+B′CD+ACD（无关项当 1 扩圈后 3 项）；⑦ F=((A·B)′·(C·C)′)′——3 个与非门；⑧ F=Y₁+Y₂+Y₃（译码器输出相或）；⑨ 0→1→0→1→0（反相反馈分频）；⑩ 1000（T₃=Q₀Q₁Q₂=1 翻转、T₂=Q₀Q₁=1 翻转、T₁=Q₀=1 翻转、T₀=1 翻转 → 0111→1000）。</div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站学习视频（按顺序看）</h3>
 <div class="v"><i>1</i><span>数制码制转换<span class="kw">　搜索关键词：二进制转换 BCD码 格雷码</span></span></div>
@@ -375,7 +376,7 @@
 <p><b>学习建议</b>：先看数制转换，把位权展开练熟；卡诺图必须动手画 10 张图，圈法形成肌肉记忆；触发器重点理解"边沿采样"与"特性表"；最后用面包板搭 74HC 系列电路实测——译码器点灯、计数器跳数、D/A 输出阶梯电压，数电立刻从抽象变具体。</p>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>① BCD 码按二进制换算</b>：BCD 是"每位十进制数独立编码"，不能把 4 位组当二进制权重换算（(0010 0101)BCD=25 不是 41）——显示电路最常见的错误。</div>
 <div class="warn"><b>② 卡诺图圈不合规则</b>：圈必须 2ᵏ 个且相邻（含首尾相邻）；圈可以重叠但每个 1 至少被圈一次；圈大优先——圈错会导致化简错误。</div>
 <div class="warn"><b>③ 无关项悬空</b>：无关项当 1 用必须圈进去、当 0 用必须在圈外，不能"半圈"——悬空的状态在电路里是随机的。</div>
@@ -387,7 +388,7 @@
 <div class="warn"><b>⑨ D/A 分辨率算错</b>：n 位 D/A 分辨率=V<sub>ref</sub>/2ⁿ（不是 2ⁿ−1）；量化误差±半 LSB——选型计算按 V<sub>ref</sub>/2ⁿ。</div>
 <div class="warn"><b>⑩ 三态门总线冲突</b>：同一总线上同一时刻只能一个三态门使能，其余必须高阻——两个使能同时有效会"总线打架"损坏芯片。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
 <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
 <tr><td>数制码制</td><td>二进制/BCD/格雷码转换</td><td>位权展开；BCD 每位独立编码；格雷码相邻差一位。</td></tr>
@@ -400,7 +401,7 @@
 <tr><td>面试追问</td><td>"格雷码为什么用"</td><td>计数跨码多位翻转会出错，格雷码相邻只变一位。</td></tr>
 </table>
 
-<h2>十、项目结合</h2>
+<h2 class="acc-head">十、项目结合</h2>
 <div class="project-box">
 <h3>分拣线项目中的数字电子技术</h3>
 <p>本项目（机电一体化分拣线）中至少 5 处用到本课知识：</p>
@@ -426,6 +427,7 @@
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
