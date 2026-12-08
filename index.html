@@ -95,6 +95,22 @@ p.secdesc{color:var(--dim);font-size:14px;margin-bottom:30px}
 .path-simple .ps:hover::before{transform:scaleX(1)}
 .path-simple .ps b{display:block;font-size:15.5px;margin-bottom:4px}
 .path-simple .ps small{color:var(--dim);font-size:12.5px}
+/* 推荐学习路径 */
+.learn-path{display:flex;flex-direction:column;gap:0;max-width:760px;margin:0 auto}
+.lp-stage{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.3s}
+.lp-stage:hover{border-color:var(--acc);box-shadow:0 8px 24px var(--shadow)}
+.lp-stage+.lp-stage{margin-top:8px}
+.lp-stage .stg{flex:none;width:86px;text-align:center}
+.lp-stage .stg .n{font-family:Consolas,monospace;font-size:11px;color:var(--dim);letter-spacing:1px}
+.lp-stage .stg b{display:block;font-size:14px;color:var(--gold)}
+.lp-stage .stg .arr{color:var(--acc2);font-size:12px;margin-top:2px}
+.lp-stage .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.lp-chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px;font-size:12.8px;text-decoration:none;color:var(--txt);transition:.25s}
+.lp-chip .no{font-family:Consolas,monospace;color:var(--acc);font-weight:800;font-size:11px}
+.lp-chip:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 6px 16px var(--shadow)}
+.lp-chip.cur{border-color:var(--acc2);background:rgba(34,211,167,.08)}
+.lp-chip.cur .no{color:var(--acc2)}
 /* 课程卡（3D 倾斜） */
 .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .course{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;
@@ -173,9 +189,12 @@ footer b{color:var(--txt)}
     <div class="step" data-href="courses/12-PLC应用技术.html"><div class="ico">🚨</div><b>满仓停机</b><small>接近开关 · 报警独立通道</small></div>
   </div>
 
-  <h2 class="sec" style="margin-top:70px">学习路径 · <span>从这开始</span></h2>
+  <h2 class="sec" style="margin-top:70px">推荐学习路径 · <span>按依赖顺序</span></h2>
+  <p class="secdesc">不知道先学哪门？按这条线走：地基 → 表达 → 本体 → 动力 → 控制 → 集成 → 方向 → 智能。点任意课程进入。</p>
+  <div class="learn-path" id="learnPath"></div>
+
+  <h2 class="sec" style="margin-top:50px">快捷入口</h2>
   <div class="path-simple">
-    <a class="ps" href="#courses"><b>📚 补课</b><small>19 门课知识库 · 卡哪点哪</small></a>
     <a class="ps" href="动手.html"><b>🔧 动手</b><small>6 个动手项目（分拣线/小车/机械臂…）</small></a>
     <a class="ps" href="quiz.html"><b>✅ 自测</b><small>103 题学科筛选题库</small></a>
     <a class="ps" href="interview.html"><b>💼 求职</b><small>20 题面试题库 · 简历模板</small></a>
@@ -424,6 +443,32 @@ COURSES.forEach(c=>{
   grid.appendChild(d);
 });
 
+/* ===== 推荐学习路径（按依赖顺序） ===== */
+const LEARN_PATH=[
+ {stage:"阶段 1",name:"地基",desc:"力学+电路",courses:["01-工程力学","02-电路分析"]},
+ {stage:"阶段 2",name:"表达",desc:"制图+电子",courses:["05-机械制图与CAD","03-模拟电子技术","04-数字电子技术"]},
+ {stage:"阶段 3",name:"本体",desc:"机械三大件",courses:["06-机械设计基础","07-机械制造技术","08-机械精度设计"]},
+ {stage:"阶段 4",name:"动力",desc:"电机+传感+气动",courses:["09-电机与拖动","10-传感器与检测","11-液压气压传动"]},
+ {stage:"阶段 5",name:"控制",desc:"PLC+电气",courses:["12-PLC应用技术","13-电气控制技术"]},
+ {stage:"阶段 6",name:"集成",desc:"机电一体化",courses:["14-机电一体化系统"]},
+ {stage:"阶段 7",name:"方向",desc:"数控+机器人",courses:["15-数控技术","16-机器人技术"]},
+ {stage:"阶段 8",name:"智能",desc:"单片机+视觉+HMI",courses:["17-C语言与单片机","18-机器视觉","19-组态与HMI"]},
+];
+const NAME2NO={"01":"01","02":"02","03":"03","04":"04","05":"05","06":"06","07":"07","08":"08","09":"09","10":"10","11":"11","12":"12","13":"13","14":"14","15":"15","16":"16","17":"17","18":"18","19":"19"};
+const ICO={"01":"🏗️","02":"⚡","03":"🔬","04":"🔢","05":"📐","06":"⚙️","07":"🏭","08":"📏","09":"🏃","10":"👁️","11":"💨","12":"🖥️","13":"🔌","14":"🔗","15":"🛠️","16":"🤖","17":"💻","18":"📸","19":"📱"};
+const NAME2SHORT={"工程力学":"力学","电路分析":"电路","模拟电子技术":"模电","数字电子技术":"数电","机械制图与CAD":"制图","机械设计基础":"机设","机械制造技术":"制造","机械精度设计":"精度","电机与拖动":"电机","传感器与检测":"传感","液压气压传动":"气动","PLC应用技术":"PLC","电气控制技术":"电控","机电一体化系统":"机电","数控技术":"数控","机器人技术":"机器人","C语言与单片机":"C/单片机","机器视觉":"视觉","组态与HMI":"HMI"};
+const lpBox=document.getElementById("learnPath");
+LEARN_PATH.forEach(st=>{
+  const d=document.createElement("div");d.className="lp-stage";
+  let h=`<div class="stg"><div class="n">${st.stage}</div><b>${st.name}</b><div class="arr">${st.desc}</div></div><div class="chips">`;
+  st.courses.forEach(c=>{
+    const no=c.split("-")[0];
+    h+=`<a class="lp-chip${no==="09"?" cur":""}" href="courses/${c}.html"><span class="no">${no}</span>${ICO[no]} ${NAME2SHORT[c.replace(/^\d+-/,``)]||c}</a>`;
+  });
+  h+=`</div>`;
+  d.innerHTML=h;lpBox.appendChild(d);
+});
+
 /* ===== 流程点击 + scrollspy + toTop ===== */
 document.querySelectorAll(".flow .step[data-href]").forEach(el=>{
   el.addEventListener("click",()=>location.href=el.dataset.href);
@@ -452,5 +497,5 @@ toTop.onclick=()=>scrollTo({top:0,behavior:"smooth"});
   document.querySelectorAll("#themeSwitch button").forEach(b=>b.onclick=()=>apply(b.dataset.t));
 })();
 </script>
-<!-- rebuild 20261208 --></body>
+</body>
 </html>
