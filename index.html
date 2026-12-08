@@ -95,6 +95,35 @@ p.secdesc{color:var(--dim);font-size:14px;margin-bottom:30px}
 .path-simple .ps:hover::before{transform:scaleX(1)}
 .path-simple .ps b{display:block;font-size:15.5px;margin-bottom:4px}
 .path-simple .ps small{color:var(--dim);font-size:12.5px}
+/* 全局搜索 */
+.search-bar{position:relative;margin-bottom:20px;max-width:560px}
+.search-bar input{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--txt);
+  border-radius:12px;padding:13px 18px;font-size:14.5px;outline:none;transition:.3s}
+.search-bar input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,140,255,.12)}
+.search-results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel2);
+  border:1px solid var(--line);border-radius:12px;padding:8px;display:none;z-index:50;max-height:320px;overflow-y:auto;box-shadow:0 14px 40px var(--shadow)}
+.search-results.show{display:block}
+.sr-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--txt);transition:.2s}
+.sr-item:hover{background:rgba(79,140,255,.1)}
+.sr-item .no{font-family:Consolas,monospace;color:var(--acc);font-weight:800;font-size:12px;flex:none}
+.sr-item .nm{font-size:13.5px;flex:1}
+.sr-item .tg{font-size:11px;color:var(--gold)}
+.sr-empty{padding:14px;text-align:center;color:var(--dim);font-size:13px}
+/* 电机计算器 */
+.calc-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:640px;margin:0 auto}
+.calc-box h3{color:var(--acc2);font-size:17px;margin-bottom:6px}
+.calc-box .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.calc-box label{font-size:12.5px;color:var(--dim);display:block;margin-bottom:5px}
+.calc-box input{border:1px solid var(--line);background:var(--panel2);color:var(--txt);
+  border-radius:9px;padding:9px 12px;font-size:14px;width:100%;outline:none}
+.calc-box input:focus{border-color:var(--acc)}
+.calc-out{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.calc-out .ol{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.calc-out .ol:last-child{border:none}
+.calc-out .ol b{color:var(--acc2);font-family:Consolas,monospace}
+.calc-verdict{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:700;
+  background:rgba(34,211,167,.1);border:1px solid rgba(34,211,167,.35);color:var(--acc2)}
+@media(max-width:640px){.calc-box .row{grid-template-columns:1fr}}
 /* 推荐学习路径 */
 .learn-path{display:flex;flex-direction:column;gap:0;max-width:760px;margin:0 auto}
 .lp-stage{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.3s}
@@ -201,9 +230,33 @@ footer b{color:var(--txt)}
   </div>
 </section>
 
+<section id="calc" class="rv">
+  <h2 class="sec">电机选型计算器 · <span>09 课程配套</span></h2>
+  <p class="secdesc">输入负载参数，按三步法算扭矩/转速/选型——和 09 号课程例题同款。</p>
+  <div class="calc-box">
+    <h3>🏃 步进电机选型三步法</h3>
+    <div class="row">
+      <div><label>滚筒直径 d (mm)</label><input id="cD" type="number" value="40" step="1"></div>
+      <div><label>工件数量 (个)</label><input id="cN1" type="number" value="2" step="1"></div>
+    </div>
+    <div class="row">
+      <div><label>单件质量 (kg)</label><input id="cN2" type="number" value="0.2" step="0.1"></div>
+      <div><label>皮带线速度 v (m/s)</label><input id="cV" type="number" value="0.15" step="0.01"></div>
+    </div>
+    <div class="row">
+      <div><label>安全系数（扭矩×）</label><input id="cS" type="number" value="1.5" step="0.1"></div>
+    </div>
+    <button onclick="runCalc()" style="border:none;border-radius:10px;padding:11px 28px;background:linear-gradient(90deg,var(--acc),#3a6fe0);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer">▶ 计算选型</button>
+    <div class="calc-out" id="calcOut" style="display:none"></div>
+  </div>
+</section>
+
 <section id="courses" class="rv">
   <h2 class="sec">19 门课 · <span>知识库索引</span></h2>
-  <p class="secdesc">每门课点开 = 完整知识页：教材依据 / 知识体系 / 理论推导 / 例题 / 作业 / 视频 / 易错 / 考点面试 / 项目落点。</p>
+  <div class="search-bar">
+    <input id="globalSearch" placeholder="🔍 全局搜索：输入关键词（如 公差、状态机、视野公式）直达课程">
+    <div class="search-results" id="searchResults"></div>
+  </div>
   <div class="course-grid" id="courseGrid"></div>
 </section>
 
@@ -486,6 +539,39 @@ function onScroll(){
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 toTop.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
+/* ===== 全局搜索 ===== */
+const gsInput=document.getElementById("globalSearch"),gsResults=document.getElementById("searchResults");
+gsInput.addEventListener("input",()=>{
+  const kw=gsInput.value.trim();
+  if(!kw){gsResults.classList.remove("show");gsResults.innerHTML="";return}
+  const hits=COURSES.filter(c=>(c.name+c.tags+c.peek+c.f).includes(kw));
+  if(!hits.length){gsResults.innerHTML='<div class="sr-empty">没有匹配「'+kw+'」的课程，试试：公差 / 状态机 / 视野 / 步进</div>'}
+  else{gsResults.innerHTML=hits.map(c=>`<a class="sr-item" href="${c.href}"><span class="no">课${c.no}</span><span class="nm">${c.ico} ${c.name}</span><span class="tg">${c.tags}</span></a>`).join("")}
+  gsResults.classList.add("show");
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".search-bar"))gsResults.classList.remove("show")});
+
+/* ===== 电机选型计算器 ===== */
+function runCalc(){
+  const d=+document.getElementById("cD").value/1000;      // m
+  const n=+document.getElementById("cN1").value,m=+document.getElementById("cN2").value; // 个数 × kg
+  const v=+document.getElementById("cV").value;            // m/s
+  const s=+document.getElementById("cS").value;
+  const G=n*m*9.8,F=G*1.15;                                // 重力×摩擦15%
+  const T=F*(d/2);                                        // 负载扭矩
+  const n_rpm=v/(Math.PI*d)*60;                            // 转速
+  const Td=T*s;
+  const ok=Td<=1.2;
+  document.getElementById("calcOut").style.display="block";
+  document.getElementById("calcOut").innerHTML=`
+    <div class="ol"><span>负载力 F（含摩擦 15%）</span><b>${F.toFixed(2)} N</b></div>
+    <div class="ol"><span>负载扭矩 T = F×r</span><b>${T.toFixed(4)} N·m</b></div>
+    <div class="ol"><span>所需转速 n = v/(πd)×60</span><b>${n_rpm.toFixed(1)} rpm</b></div>
+    <div class="ol"><span>安全扭矩（×${s}）</span><b>${Td.toFixed(4)} N·m</b></div>
+    <div class="calc-verdict">${ok
+      ? `✓ 57 步进（1.2 N·m 额定）余量 ${(1.2/Td).toFixed(1)} 倍——选型通过，配 1:2 同步带减速`
+      : `✗ 57 步进不够（需要 ${Td.toFixed(3)} N·m > 1.2）——升 86 步进（3 N·m）或降速`}</div>`;
+}
 /* ===== 主题切换 ===== */
 (function(){
   const apply=t=>{document.body.className=document.body.className.replace(/theme-\w+/g,"").trim();
