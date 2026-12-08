@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">天翼知识库<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -43,21 +44,21 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材</b>：西门子 S7-1200 官方培训教材 + 《PLC 应用技术》——机电专业控制核心课，64 学时。<br>
 <b>参考教材</b>：《PLC 原理及应用》、Codesys 编程手册。<br>
 <b>课程定位</b>：本课是"决策层"的理论与实操——把 10 号传感器的信号按逻辑处理，输出给 09/11 号执行器。项目里 S7-1200 六状态机源码、定时器、故障诊断子程序全在这门课。面试必问题最多的课：程序结构、状态机、定时器。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <ul>
 <li><b>知识目标</b>：掌握扫描周期三步（输入采样→程序执行→输出刷新）、位逻辑/定时器/计数器指令、状态机设计五步、结构化文本 CASE</li>
 <li><b>能力目标</b>：能独立编写状态机程序（TON/R_TRIG/CASE 熟练运用）、完成 PLC 硬件组态与 IO 表设计</li>
 <li><b>素养目标</b>：建立"报警独立通道"的工程观——故障不藏主流程，状态机卡哪一目了然</li>
 </ul>
 
-<h2>三、知识体系</h2>
+<h2 class="acc-head">三、知识体系</h2>
 <table>
 <tr><th>章</th><th>节</th><th>知识点</th><th>标注</th></tr>
 <tr><td>第 1 章</td><td>PLC 概述</td><td>发展/结构/★扫描周期三步详解</td><td>★</td></tr>
@@ -70,7 +71,7 @@
 <tr><td>第 8 章</td><td>通信基础</td><td>PROFINET/Modbus TCP 概念</td><td>▲</td></tr>
 </table>
 
-<h2>四、核心理论精讲</h2>
+<h2 class="acc-head">四、核心理论精讲</h2>
 
 <h3>4.1 扫描周期：PLC 的"心跳"</h3>
 <p>PLC 不像计算机那样"事件驱动"，它按固定节奏循环执行程序——这个节奏叫<b>扫描周期</b>。每个周期三步：<b>输入采样</b>（读取所有输入点的当前值锁存到输入过程映像区）→<b>程序执行</b>（按梯形图从左到右、从上到下逐条执行）→<b>输出刷新</b>（把输出过程映像区的值写到物理输出点）。三步循环往复——这就是 PLC 的"心跳"。</p>
@@ -124,14 +125,14 @@ FB 封装复用逻辑　　分工：控制梯形图、批量 ST</div>
 Modbus TCP：跨品牌通用协议（视觉→PLC 通信）
 选型：同生态 PROFINET / 跨品牌 Modbus</div>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 <p><b>例 1</b>：扫描周期 5ms，传感器脉冲宽度 2ms，PLC 能捕获吗？——<b>不能</b>（2ms&lt;5ms，周期中间变化下周期才看到）。用高速计数器或中断捕获。</p>
 <p><b>例 2</b>：TON 定时器 S5T#500ms，IN=1 持续 3s，Q 何时为 1？——500ms 后 Q=1；IN 变 0 再变 1，Q 重新计时（未复位时 IN 持续 1，Q 保持 1——<b>这就是不复位的 bug</b>）。正确做法：进状态置 IN=1，出状态 IN=0。</p>
 <p><b>例 3</b>：状态机 S2 输送状态，10s 无到位信号报警。用什么指令？——S2 进时启动 TON 10s（I0.1 到来清定时器），定时器到时报警码 3+冻结。</p>
 <p><b>例 4</b>：视觉结果 cls（1/2/3）如何映射挡气缸？——CASE cls OF 1:Q0.2 2:Q0.3 3:Q0.4——编码映射防单 bit 干扰直接触发错误仓位。</p>
 <p><b>例 5</b>：复位按钮按住 3s 触发 3 次复位逻辑？——R_TRIG 上升沿（按住 3s 只有一个上升沿）——边沿触发保证一次。</p>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <ol>
 <li>画出六状态分拣机状态流转图（S0-S5+S6 报警）</li>
@@ -148,7 +149,7 @@ Modbus TCP：跨品牌通用协议（视觉→PLC 通信）
 <div class="ans"><b>答案要点</b>：①S0→S1→S2→S3→S4→S5→S0，S6 满仓/急停独立 ②Q0.1 得电+TON(IN:=1,PT:=T#500ms)，I0.0 消失或 500ms 到回 S0 ③不复位→下次进状态 Q 直接 1（跳步）④顺序可穿级 vs CASE 不可跳级 ⑤能（15&gt;10）——但周期中段变化要下周期看到，要精确时基用定时器中断 ⑥报警藏主流程=排查找不到，独立通道=报警码定位锚点 ⑦CASE state OF 0:… 1:… END_VAR state ⑧PROFINET=西门子生态、Modbus=跨品牌 ⑨电平按住多次触发、R_TRIG 上升沿一次 ⑩TON 10s 无 I0.1→报警码 3。</div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <div class="v"><i>▶ 1</i> S7-1200 入门完整（B站搜"1200 入门 完整"）<span class="kw">——跟一个 UP 主走完</span></div>
 <div class="v"><i>▶ 2</i> 定时器指令详解（B站搜"TON TOF 定时器"）<span class="kw">——三指令区别</span></div>
@@ -157,7 +158,7 @@ Modbus TCP：跨品牌通用协议（视觉→PLC 通信）
 <div class="v"><i>▶ 5</i> PLC 调试实录（B站搜"PLC 调试 排故"）<span class="kw">——实战排查</span></div>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>坑 1</b>：TON 忘了复位 IN → 下次进状态直接跳步（最高频 bug）。</div>
 <div class="warn"><b>坑 2</b>：报警藏主流程 → 排查找不到，独立通道。</div>
 <div class="warn"><b>坑 3</b>：强制输出驱真实负载调试 → 烧驱动器，只强制输入测输出。</div>
@@ -169,7 +170,7 @@ Modbus TCP：跨品牌通用协议（视觉→PLC 通信）
 <div class="warn"><b>坑 9</b>：IO 表没冻结就开发 → 信号对不上返工。</div>
 <div class="warn"><b>坑 10</b>：梯形图与 ST 混用无分工 → 代码风格混乱难维护。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
 <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
 <tr><td>扫描周期</td><td>原理</td><td>输入采样→程序执行→输出刷新，读到的是周期开头锁存值</td></tr>
@@ -204,6 +205,7 @@ Modbus TCP：跨品牌通用协议（视觉→PLC 通信）
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
