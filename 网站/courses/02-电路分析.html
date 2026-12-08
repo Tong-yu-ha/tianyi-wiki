@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,7 +43,7 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
   <b>主教材</b>：《电路分析基础》（李瀚荪主编，高等教育出版社，第 4 版）——课程的主线教材，覆盖电路基本概念、电阻电路分析、电路定理、动态电路与正弦稳态。<br>
   <b>参考教材</b>：《电路》（邱关源主编，高等教育出版社，第 5 版）——用于深化网络图论与动态电路的系统处理。<br>
@@ -50,7 +51,7 @@
   <b>课程定位</b>：机电一体化专业的<b>电类基础平台课</b>，是模拟电子技术（03）、数字电子技术（04）、电机拖动（09）、PLC（12）四门课的先修课。它解决"电路里电压电流怎么算"的问题，是所有后续电类课程的语言——不懂电路分析，模拟与数字都是背公式。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <h3>知识目标</h3>
 <p>① 掌握电路基本物理量（电流、电压、功率）及其参考方向约定；② 掌握欧姆定律、串并联等效、Y-Δ 转换；③ 掌握 KCL/KVL 与支路法、节点法、网孔法三种系统分析方法；④ 掌握叠加定理、戴维南定理及其推导；⑤ 掌握电容、电感元件伏安特性与一阶电路三要素法；⑥ 掌握正弦量三要素、有效值与阻抗概念。</p>
 <h3>能力目标</h3>
@@ -58,7 +59,7 @@
 <h3>素养目标</h3>
 <p>① 建立"参考方向是人为约定、计算结果正负有物理含义"的严谨思维；② 养成"先画等效电路再列方程"的工程简化习惯；③ 树立安全用电意识——强电操作前必须断电验电。</p>
 
-<h2>三、知识体系</h2>
+<h2 class="acc-head">三、知识体系</h2>
 <h3>第 1 章　电路基本概念与定律 ★</h3>
 <ul>
   <li>1.1 电流参考方向：关联/非关联方向，功率 p=ui 的正负含义</li>
@@ -100,7 +101,7 @@
   <li>6.4 功率因数概念：P=UI·cosφ 与无功、视在功率</li>
 </ul>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 <p>本章按教材正文深度展开：每小节按"概念引入 → 严格定义 → 原理推导 → 公式块 → 例题演算 → 应用场景 → 本节小结"组织，可直接当教材正文学习。</p>
 
 <p><b>本章公式速查</b>：参考方向约定、欧姆定律、KCL/KVL——电路分析的公理层，全部计算的基础。</p>
@@ -406,7 +407,7 @@
       <b>过补偿风险</b>：电容过多会"容性超调"、末端电压抬升——补偿要留裕度、分组投切（电容组分组开关投退）。</p>
 <p><b>本节小结</b>：① P=UIcosφ 是做功部分；② cosφ 越接近 1 越好；③ 感性负载并联电容补偿。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <h3>例题 1　分压与传感器输出</h3>
 <p><b>题目</b>：热敏电阻 R<sub>T</sub>=10 kΩ 与 R=10 kΩ 串联接 5 V，R<sub>T</sub> 在下方。求 R<sub>T</sub>=20 kΩ 时的输出电压。
@@ -451,7 +452,7 @@
 <h3>例题 10　RC 电路对阶跃的响应（去抖设计）</h3>
 <p><b>题目</b>：按键去抖电路 R=10 kΩ、C=2.2 μF，按键抖动 ±5 ms。问 τ 是否足够滤除抖动；输出在 t=10 ms 时达到输入的百分之几。<b>分析</b>：τ=RC=22 ms &gt; 抖动时间 5 ms。<b>公式</b>：u<sub>C</sub>(t)=u<sub>∞</sub>(1−e<sup>−t/τ</sup>)。<b>代入</b>：t=10 ms 时 1−e<sup>−0.45</sup>=36%。<b>结论</b>：τ=22 ms 有效滤除 5 ms 抖动；10 ms 时信号只建立 36%——若要求 90% 建立需 t=2.3τ≈50 ms，配合施密特整形输出稳定逻辑。</p>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（12 题）</h3>
 <ol>
@@ -471,7 +472,7 @@
 <div class="ans"><b>答案要点</b>：① p=20 W 消耗；② u₁=6 V、u₂=9 V、i=1.5 mA；③ i₁=1.5 A、i₂=1 A；④ 按"两两乘积和÷对边 Δ 电阻"：节点 1 对边 R₂₃=6 Ω → R<sub>Y1</sub>=99/6=16.5 Ω；节点 2 对边 R₃₁=9 Ω → 11 Ω；节点 3 对边 R₁₂=3 Ω → 33 Ω；⑤ U<sub>oc</sub>=12×6/10=7.2 V、R<sub>eq</sub>=4×6/10=2.4 Ω；⑥ 各单独 6/9=0.67 A 与 3/9=0.33 A 同向，叠加 1 A；⑦ i=0.1cos(100t) A；⑧ τ=1 s，u=12e<sup>−t</sup> V；⑨ τ=0.05 s、i∞=2 A；⑩ Z=40−j30、|Z|=50 Ω、I=4.4 A、P=774.4 W、cosφ=0.8；⑪ R<sub>eq</sub>=2 Ω（测试源法：i<sub>t</sub>=0.25+0.25=0.5 A）；⑫ τ=22 ms 满足，t=10 ms 时建立 36%。</div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站学习视频（按顺序看）</h3>
 <div class="v"><i>1</i><span>参考方向与基尔霍夫定律<span class="kw">　搜索关键词：电路分析 参考方向 KCL KVL</span></span></div>
@@ -482,7 +483,7 @@
 <p><b>学习建议</b>：先看 KCL/KVL，把"参考方向"练成习惯；再跟推导视频手推 Y-Δ 与三要素法；最后每个定理配 2 道电路题。电路分析的公式都不难，难在"方向约定"与"等效思想"——这两样练熟了，后面的模电数电都轻松。</p>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>① 参考方向不统一</b>：列方程前先标参考方向；关联/非关联方向决定欧姆定律与功率公式的形式，p=ui 的正负含义完全不同。</div>
 <div class="warn"><b>② 叠加定理用于功率</b>：叠加只对电流电压成立；功率 p=i²R 是非线性量，不能叠加（p≠p₁+p₂）。</div>
 <div class="warn"><b>③ 戴维南等效电阻求错</b>：独立源置零（电压源短路、电流源开路）后再从端口看入；受控源必须保留，用测试源法求 R<sub>eq</sub>。</div>
@@ -494,7 +495,7 @@
 <div class="warn"><b>⑨ 节点法互导符号</b>：节点方程自导为正、互导为负；电流源注入节点为正、流出为负；参考节点不能参与方程。</div>
 <div class="warn"><b>⑩ 理想电源约束被违反</b>：理想电压源不能短路、理想电流源不能开路；等效变换只用于外部电路，内部电流分布不可比。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
 <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
 <tr><td>参考方向与功率</td><td>判断元件是源还是负载</td><td>关联方向 p=ui，p&gt;0 消耗，电源发出功率为负。</td></tr>
@@ -508,7 +509,7 @@
 <tr><td>面试追问</td><td>"去抖电路怎么设计"</td><td>RC 低通去抖，τ 取 10~20 ms 大于抖动时间。</td></tr>
 </table>
 
-<h2>十、项目结合</h2>
+<h2 class="acc-head">十、项目结合</h2>
 <div class="project-box">
 <h3>分拣线项目中的电路分析</h3>
 <p>本项目（机电一体化分拣线）中至少 5 处用到本课知识：</p>
@@ -534,6 +535,7 @@
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
