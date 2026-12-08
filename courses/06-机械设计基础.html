@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<div class="read-bar" id="readBar"></div>
 <aside class="sidebar">
   <div class="logo">机电知识全典<small>机械电子工程技术 · 19 门课</small></div>
   <nav>
@@ -42,14 +43,14 @@
   <span class="depth">深度档：浅（学校给）✓ 中（项目用到）✓ 深（面试能讲）✓</span>
 </div>
 
-<h2>一、教材依据</h2>
+<h2 class="acc-head">一、教材依据</h2>
 <div class="textbook">
 <b>主教材</b>：《机械设计》（濮良贵 主编，西北工业大学出版社，第 10 版）—— 螺纹连接、键连接、齿轮传动、蜗轮蜗杆、带传动、链传动、凸轮机构、连杆机构的设计理论与计算方法。<br>
 <b>参考教材</b>：《机械原理》（孙桓 主编，高等教育出版社）—— 机构分析与综合、连杆机构死点、凸轮运动规律。<br>
 <b>项目衔接</b>：本课选件定参数的方法直接用于分拣线送料机构：同步带轮选型、传动比计算、凸轮运动循环设计。
 </div>
 
-<h2>二、课程目标</h2>
+<h2 class="acc-head">二、课程目标</h2>
 <ul>
   <li>掌握螺纹连接：牙型、参数、预紧应力、防松方法。</li>
   <li>掌握键连接：平键/半圆键的选择与校核。</li>
@@ -60,7 +61,7 @@
   <li>掌握连杆机构类型与死点。</li>
 </ul>
 
-<h2>三、知识体系（章-节）</h2>
+<h2 class="acc-head">三、知识体系（章-节）</h2>
 <table>
   <tr><th>章</th><th>节</th><th>核心内容</th><th>难度</th></tr>
   <tr><td rowspan="3">第 1 章</td><td>螺纹参数</td><td>牙型角、大径、中径、小径、导程、螺距、线数</td><td>★</td></tr>
@@ -86,7 +87,7 @@
   <tr><td>急回特性</td><td>行程速比系数 K=(180°+θ)/(180°−θ)</td><td>▲</td></tr>
 </table>
 
-<h2>四、理论精讲</h2>
+<h2 class="acc-head">四、理论精讲</h2>
 
 <h3>4.1 第 1 章 螺纹连接（一）：螺纹参数</h3>
 <p>工程背景：螺栓连接是机械中最普遍的连接方式——送料机构的轴承座盖用 4 根 M8 螺栓固定在轴承座上。螺纹牙型决定连接的自锁性与密封性，螺纹参数决定拧紧力矩与预紧力。要校核螺栓强度，先得把螺纹参数读准。</p>
@@ -475,7 +476,7 @@ V 带：摩擦传动，有弹性滑动 ε≈1%~2%，传动比不精确
 <p>应用场景：四杆机构设计按六步；面试常考"曲柄摇杆颚式破碎机六步设计"。</p>
 <p><b>小结</b>：四杆机构设计六步——需求、类型、杆长、曲柄存在、传动角、死点急回；实例颚式破碎机。</p>
 
-<h2>五、典型例题</h2>
+<h2 class="acc-head">五、典型例题</h2>
 
 <p><b>题目1：</b>M10 普通螺纹，螺距 P=1.5mm。求中径 d₂、小径 d₁，并说明危险剖面面积计算依据。</p>
 <p><b>分析：</b>普通螺纹牙型等边三角形，牙型角 60°；中径处牙厚等于槽宽，小径为牙底；危险剖面按小径面积校核拉伸应力。</p>
@@ -541,7 +542,7 @@ V 带：摩擦传动有弹性滑动 ε≈1%~2%，传动比不精确</div>
 <div class="formula">φa=2(sinαa−sinα)/sinα=1.05（105%），αa=31.4°
 齿面滑动率大 → 齿面硬化（20CrMnTi 渗碳淬火表面 HRC58~63 心部韧）</div>
 
-<h2>六、课后作业</h2>
+<h2 class="acc-head">六、课后作业</h2>
 <div class="hw-box">
 <h3>作业（10 题）</h3>
 <ol>
@@ -571,7 +572,7 @@ V 带：摩擦传动有弹性滑动 ε≈1%~2%，传动比不精确</div>
 </div>
 </div>
 
-<h2>七、视频资源</h2>
+<h2 class="acc-head">七、视频资源</h2>
 <div class="video-box">
 <h3>B 站推荐视频（搜索关键词）</h3>
 <div class="v"><i>1.</i> 螺纹参数与牙型角 <span class="kw">搜索：机械设计 螺纹参数 牙型角 中径</span></div>
@@ -586,7 +587,7 @@ V 带：摩擦传动有弹性滑动 ε≈1%~2%，传动比不精确</div>
 <div class="v"><i>10.</i> 连杆机构死点与急回 <span class="kw">搜索：机械原理 连杆机构 死点 急回 行程速比</span></div>
 </div>
 
-<h2>八、易错警示</h2>
+<h2 class="acc-head">八、易错警示</h2>
 <div class="warn"><b>坑1：</b>中径与小径混淆 → 根因：不清楚大径/中径/小径定义 → 防法：大径 d 是公称尺寸，中径 d₂=d−0.6495P 是力矩有效直径，小径 d₁=d−1.0825P 是危险剖面直径。</div>
 <div class="warn"><b>坑2：</b>预紧力不控制直接拧紧 → 根因：不知道预紧力过大会拉断螺栓 → 防法：预紧力 F′=(0.5~0.7)F，用控制力矩扳手控制。</div>
 <div class="warn"><b>坑3：</b>剧烈振动用弹簧垫圈 → 根因：不知道防松方式按振动强度选 → 防法：轻振弹簧垫圈、较大振锁紧螺母、剧烈振槽端螺母+开口销。</div>
@@ -598,7 +599,7 @@ V 带：摩擦传动有弹性滑动 ε≈1%~2%，传动比不精确</div>
 <div class="warn"><b>坑9：</b>死点不消除直接工作 → 根因：不知道死点机构卡死 → 防法：飞轮惯性越过死点，或串联机构错位 90°。</div>
 <div class="warn"><b>坑10：</b>急回特性 K 公式分母分子记反 → 根因：K=(180°+θ)/(180°−θ) 记反 → 防法：推程时间 t₁ 长（180°+θ），回程 t₂ 短（180°−θ），K=t₁/t₂&gt;1。</div>
 
-<h2>九、考点与面试</h2>
+<h2 class="acc-head">九、考点与面试</h2>
 <table>
   <tr><th>考点</th><th>考法</th><th>一句话答</th></tr>
   <tr><td>螺纹参数</td><td>问大径中径小径关系</td><td>大径 d 公称尺寸，中径 d₂=d−0.6495P 力矩有效直径，小径 d₁=d−1.0825P 危险剖面直径。</td></tr>
@@ -640,6 +641,7 @@ V 带：摩擦传动有弹性滑动 ε≈1%~2%，传动比不精确</div>
   <button data-t="theme-gray"><span class="dot"></span>云朵灰</button>
   <button data-t="theme-dark"><span class="dot"></span>深夜</button>
 </div>
+document.addEventListener("DOMContentLoaded",()=>{document.addEventListener("scroll",()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById("readBar").style.width=p+"%"},{passive:true});document.querySelectorAll(".acc-head").forEach(h=>h.addEventListener("click",()=>h.classList.toggle("closed")));});
 <script>
 "use strict";
 (function(){
